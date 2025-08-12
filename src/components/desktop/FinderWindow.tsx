@@ -1,6 +1,7 @@
 import { Rnd } from "react-rnd";
 import { X, Minus, Maximize2 } from "lucide-react";
 import { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 interface FinderWindowProps {
   id: string;
@@ -11,6 +12,7 @@ interface FinderWindowProps {
   zIndex?: number;
   onClose: (id: string) => void;
   onFocus?: (id: string) => void;
+  contentClassName?: string;
 }
 
 export const FinderWindow = ({
@@ -22,6 +24,7 @@ export const FinderWindow = ({
   zIndex = 10,
   onClose,
   onFocus,
+  contentClassName,
 }: FinderWindowProps) => {
   return (
     <Rnd
@@ -51,7 +54,7 @@ export const FinderWindow = ({
             <X className="h-4 w-4 opacity-0" />
           </div>
         </header>
-        <main className="h-[calc(100%-2.5rem)] overflow-auto p-4 bg-card">
+        <main className={cn("h-[calc(100%-2.5rem)] overflow-auto p-4 bg-card", contentClassName)}>
           {children}
         </main>
       </div>
