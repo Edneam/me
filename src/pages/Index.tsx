@@ -127,7 +127,6 @@ const Index = () => {
         <InteractiveText 
             text="portfolio." 
             className="text-9xl font-serif italic text-foreground select-none"
-            useAccentColor={true}
         />
       </div>
 

@@ -4,7 +4,6 @@ import { cn } from '@/lib/utils';
 interface InteractiveTextProps {
   text: string;
   className?: string;
-  useAccentColor?: boolean;
 }
 
 // Configuration for the effect
@@ -12,18 +11,9 @@ const MAX_WEIGHT = 900;
 const MIN_WEIGHT = 300;
 const AFFECT_RADIUS = 150; // The radius in pixels around the cursor where the effect is active
 
-export const InteractiveText: React.FC<InteractiveTextProps> = ({ text, className, useAccentColor = false }) => {
+export const InteractiveText: React.FC<InteractiveTextProps> = ({ text, className }) => {
   const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [charStyles, setCharStyles] = useState<React.CSSProperties[]>([]);
-  const [accentColor, setAccentColor] = useState('');
-
-  // Effect to grab the CSS variable for the accent color once on mount
-  useEffect(() => {
-    if (useAccentColor) {
-      const color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-      setAccentColor(`hsl(${color})`);
-    }
-  }, [useAccentColor]);
 
   // Main effect for handling mouse movement
   useEffect(() => {
@@ -63,12 +53,9 @@ export const InteractiveText: React.FC<InteractiveTextProps> = ({ text, classNam
         // Map proximity to font weight
         const weight = MIN_WEIGHT + (MAX_WEIGHT - MIN_WEIGHT) * proximity;
         
-        // Determine color based on proximity
-        const color = useAccentColor && proximity > 0.5 ? accentColor : 'inherit';
-
         return {
           fontVariationSettings: `'wght' ${Math.round(weight)}`,
-          color,
+          color: 'inherit',
           transition: 'font-variation-settings 0.1s ease-out, color 0.1s ease-out',
         };
       });
@@ -82,7 +69,7 @@ export const InteractiveText: React.FC<InteractiveTextProps> = ({ text, classNam
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
     };
-  }, [text, useAccentColor, accentColor]);
+  }, [text]);
 
   return (
     <div className={cn("flex justify-center", className)}>
