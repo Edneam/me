@@ -9,7 +9,7 @@ interface InteractiveTextProps {
 // Configuration for the effect
 const MAX_WEIGHT = 900;
 const MIN_WEIGHT = 300;
-const AFFECT_RADIUS = 150; // The radius in pixels around the cursor where the effect is active
+const AFFECT_RADIUS = 75; // The radius in pixels around the cursor where the effect is active
 
 export const InteractiveText: React.FC<InteractiveTextProps> = ({ text, className }) => {
   const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
