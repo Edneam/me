@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Folder, FileText, User, Briefcase, Award, Wrench, GraduationCap, MessageSquare, Github, Linkedin, Globe, Trash2 } from "lucide-react";
+import { Folder, FileText, User, Briefcase, Github, Linkedin, Globe, Trash2 } from "lucide-react";
 import { DesktopIcon } from "@/components/desktop/DesktopIcon";
 import { FinderWindow } from "@/components/desktop/FinderWindow";
 import { Dock } from "@/components/desktop/Dock";
@@ -91,9 +91,9 @@ const Index = () => {
     () => [
       { id: "about" as AppId, label: "About Me", imgSrc: "/about.ico", Icon: undefined, pos: getPos(0.07, 0.20) },
       { id: "projects" as AppId, label: "Projects", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.32, 0.22) },
-      { id: "certs" as AppId, label: "Certifications", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.75, 0.26) },
-      { id: "skills" as AppId, label: "Skills", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.20, 0.56) },
-      { id: "education" as AppId, label: "Education", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.52, 0.62) },
+      { id: "certs" as AppId, label: "Certifications", imgSrc: "/certs.png", Icon: undefined, pos: getPos(0.75, 0.26) },
+      { id: "skills" as AppId, label: "Skills", imgSrc: "/settings.png", Icon: undefined, pos: getPos(0.20, 0.56) },
+      { id: "education" as AppId, label: "Education", imgSrc: "/edu.png", Icon: undefined, pos: getPos(0.52, 0.62) },
       { id: "resume" as AppId, label: "Resume.pdf", imgSrc: "/file.png", Icon: undefined, pos: getPos(0.84, 0.44) },
       { id: "socials" as AppId, label: "Socials", imgSrc: "/socials.png", Icon: undefined, pos: getPos(0.68, 0.74) },
     ], []
@@ -328,9 +328,9 @@ const Index = () => {
           items={[
             { id: "about", label: "About", imgSrc: "/about.ico", onClick: () => onOpen("about") },
             { id: "projects", label: "Projects", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", onClick: () => onOpen("projects") },
-            { id: "certs", label: "Certs", Icon: Award, onClick: () => onOpen("certs") },
-            { id: "skills", label: "Skills", Icon: Wrench, onClick: () => onOpen("skills") },
-            { id: "education", label: "Education", Icon: GraduationCap, onClick: () => onOpen("education") },
+            { id: "certs", label: "Certs", imgSrc: "/certs.png", onClick: () => onOpen("certs") },
+            { id: "skills", label: "Skills", imgSrc: "/settings.png", onClick: () => onOpen("skills") },
+            { id: "education", label: "Education", imgSrc: "/edu.png", onClick: () => onOpen("education") },
             { id: "resume", label: "Resume", Icon: FileText, onClick: () => onOpen("resume") },
             { id: "socials", label: "Socials", imgSrc: "/socials.png", onClick: () => onOpen("socials") },
           ]}
