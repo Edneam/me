@@ -10,6 +10,49 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+const projectsData = [
+  {
+    id: 'project-01',
+    name: 'Project 01',
+    title: 'AbsolutMess',
+    description: 'Visual Design & UI',
+    files: [
+      { name: 'TL;DR.txt', icon: FileText, color: 'text-gray-500' },
+      { name: 'absolutmess.com', icon: Globe, color: 'text-sky-600' },
+    ],
+  },
+  {
+    id: 'project-02',
+    name: 'Project 02',
+    title: 'E-commerce Platform',
+    description: 'Full-Stack Development',
+    files: [
+      { name: 'summary.txt', icon: FileText, color: 'text-gray-500' },
+      { name: 'live-demo.com', icon: Globe, color: 'text-green-500' },
+    ],
+  },
+  {
+    id: 'project-03',
+    name: 'Project 03',
+    title: 'Portfolio Website',
+    description: 'React & Tailwind CSS',
+    files: [
+      { name: 'README.md', icon: FileText, color: 'text-gray-500' },
+      { name: 'github.com/repo', icon: Github, color: 'text-purple-500' },
+    ],
+  },
+  {
+    id: 'project-04',
+    name: 'Project 04',
+    title: 'Mobile App Concept',
+    description: 'Figma & Prototyping',
+    files: [
+      { name: 'notes.txt', icon: FileText, color: 'text-gray-500' },
+      { name: 'figma-prototype', icon: Globe, color: 'text-pink-500' },
+    ],
+  },
+];
+
 const Index = () => {
   type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials";
 
@@ -62,8 +105,12 @@ const Index = () => {
     { name: 'Resume', icon: FileText },
     { name: 'Trash', icon: Trash2 },
   ];
-  const projectsList = ['Project 01', 'Project 02', 'Project 03', 'Project 04'];
-  const [activeProject, setActiveProject] = useState(projectsList[0]);
+  
+  const [activeProjectId, setActiveProjectId] = useState(projectsData[0].id);
+  const activeProject = useMemo(() => 
+    projectsData.find(p => p.id === activeProjectId) || projectsData[0],
+    [activeProjectId]
+  );
 
   return (
     <div className="min-h-screen desktop-grid relative overflow-hidden">
@@ -114,47 +161,38 @@ const Index = () => {
                 </ul>
                 <div className="text-xs uppercase tracking-wider text-muted-foreground mt-4 mb-2 px-2">Section Header</div>
                 <ul className="space-y-1">
-                  {projectsList.map((name) => (
+                  {projectsData.map((project) => (
                     <li
-                      key={name}
-                      onClick={() => setActiveProject(name)}
+                      key={project.id}
+                      onClick={() => setActiveProjectId(project.id)}
                       className={cn(
                         "flex items-center gap-2 px-2 py-1 rounded text-foreground cursor-pointer",
-                        activeProject === name ? 'bg-secondary font-semibold' : 'hover:bg-secondary/60 font-medium'
+                        activeProjectId === project.id ? 'bg-secondary font-semibold' : 'hover:bg-secondary/60 font-medium'
                       )}
                     >
                       <Folder className="h-4 w-4 text-muted-foreground" />
-                      <span className="text-sm">{name}</span>
+                      <span className="text-sm">{project.name}</span>
                     </li>
                   ))}
                 </ul>
               </aside>
               <div className="flex-1">
                 <div className="px-6 py-4 border-b border-border">
-                  <h3 className="text-xl font-semibold text-foreground">AbsolutMess (Project 01)</h3>
-                  <p className="text-sm text-muted-foreground">Visual Design & UI</p>
+                  <h3 className="text-xl font-semibold text-foreground">{activeProject.title} ({activeProject.name})</h3>
+                  <p className="text-sm text-muted-foreground">{activeProject.description}</p>
                 </div>
-                <div className="p-6 grid grid-cols-3 gap-8 md:gap-12 place-items-center content-start">
-                  <button className="text-center group space-y-2">
-                    <div className="w-24 h-20 flex items-center justify-center">
-                      <Folder className="h-12 w-12 text-sky-500" />
-                    </div>
-                    <span className="text-sm text-foreground">Full case study.fig</span>
-                  </button>
-
-                  <button className="text-center group space-y-2">
-                    <div className="w-24 h-20 flex items-center justify-center">
-                      <FileText className="h-12 w-12 text-gray-500" />
-                    </div>
-                    <span className="text-sm text-foreground">TL;DR.txt</span>
-                  </button>
-
-                  <button className="text-center group space-y-2">
-                    <div className="w-24 h-20 flex items-center justify-center">
-                      <Globe className="h-12 w-12 text-sky-600" />
-                    </div>
-                    <span className="text-sm text-foreground">absolutmess.com</span>
-                  </button>
+                <div className="p-6 grid grid-cols-2 gap-8 place-items-center content-start">
+                  {activeProject.files.map((file) => {
+                    const IconComponent = file.icon;
+                    return (
+                      <button key={file.name} className="text-center group space-y-2">
+                        <div className="w-24 h-20 flex items-center justify-center">
+                          <IconComponent className={cn("h-12 w-12", file.color)} />
+                        </div>
+                        <span className="text-sm text-foreground">{file.name}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </section>
