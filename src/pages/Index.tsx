@@ -9,6 +9,7 @@ import { TopBar } from "@/components/desktop/TopBar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { InteractiveText } from "@/components/desktop/InteractiveText";
 
 const projectsData = [
   {
@@ -118,9 +119,17 @@ const Index = () => {
       <h1 className="sr-only">Interactive Mac Desktop Portfolio</h1>
       <ParticleBackground />
 
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none z-0">
-        <h2 className="text-8xl font-cursive font-bold text-foreground/10 select-none">Edneam</h2>
-        <p className="text-2xl text-foreground/10 tracking-[0.2em] uppercase select-none">portfolio</p>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center z-0">
+        <InteractiveText 
+            text="Edneam" 
+            className="text-8xl font-cursive font-bold text-foreground/10 select-none"
+            charClassName="hover:text-foreground/40"
+        />
+        <InteractiveText 
+            text="portfolio" 
+            className="text-2xl tracking-[0.2em] uppercase text-foreground/10 select-none"
+            charClassName="hover:font-bold hover:text-foreground/40"
+        />
       </div>
 
       <div className="relative h-screen w-full">
