@@ -123,12 +123,11 @@ const Index = () => {
         <InteractiveText 
             text="welcome to my" 
             className="text-2xl text-foreground select-none mb-4"
-            charClassName="hover:font-bold"
         />
         <InteractiveText 
             text="portfolio." 
             className="text-9xl font-serif italic text-foreground select-none"
-            charClassName="hover:font-bold hover:text-accent"
+            useAccentColor={true}
         />
       </div>
 
