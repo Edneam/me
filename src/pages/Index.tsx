@@ -89,7 +89,7 @@ const Index = () => {
 
   const icons = useMemo(
     () => [
-      { id: "about" as AppId, label: "About Me", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.07, 0.20) },
+      { id: "about" as AppId, label: "About Me", imgSrc: "/about.png", Icon: undefined, pos: getPos(0.07, 0.20) },
       { id: "projects" as AppId, label: "Projects", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.32, 0.22) },
       { id: "certs" as AppId, label: "Certifications", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.75, 0.26) },
       { id: "skills" as AppId, label: "Skills", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.20, 0.56) },
@@ -326,13 +326,13 @@ const Index = () => {
 
         <Dock
           items={[
-            { id: "about", label: "About", Icon: User, onClick: () => onOpen("about") },
+            { id: "about", label: "About", imgSrc: "/about.png", onClick: () => onOpen("about") },
             { id: "projects", label: "Projects", Icon: Folder, onClick: () => onOpen("projects") },
             { id: "certs", label: "Certs", Icon: Award, onClick: () => onOpen("certs") },
             { id: "skills", label: "Skills", Icon: Wrench, onClick: () => onOpen("skills") },
             { id: "education", label: "Education", Icon: GraduationCap, onClick: () => onOpen("education") },
             { id: "resume", label: "Resume", Icon: FileText, onClick: () => onOpen("resume") },
-            { id: "socials", label: "Socials", Icon: MessageSquare, onClick: () => onOpen("socials") },
+            { id: "socials", label: "Socials", imgSrc: "/socials.png", onClick: () => onOpen("socials") },
           ]}
         />
       </div>
