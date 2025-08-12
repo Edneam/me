@@ -278,25 +278,47 @@ const Index = () => {
         )}
 
         {open.socials && (
-          <FinderWindow id="socials" title="Socials" onClose={onClose} onFocus={onFocus} zIndex={zIndexFor("socials")}>
-            <section className="space-y-4">
-              <p className="text-sm text-muted-foreground">Find me online at these links:</p>
-              <div className="flex flex-wrap gap-3">
-                <Button asChild>
-                  <a href="#" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                    <Linkedin className="h-4 w-4 mr-2" /> LinkedIn
-                  </a>
-                </Button>
-                <Button variant="secondary" asChild>
-                  <a href="#" target="_blank" rel="noreferrer" aria-label="GitHub">
-                    <Github className="h-4 w-4 mr-2" /> GitHub
-                  </a>
-                </Button>
-                <Button variant="secondary" asChild>
-                  <a href="#" target="_blank" rel="noreferrer" aria-label="Website">
-                    <Globe className="h-4 w-4 mr-2" /> Website
-                  </a>
-                </Button>
+          <FinderWindow
+            id="socials"
+            title="Socials"
+            onClose={onClose}
+            onFocus={onFocus}
+            zIndex={zIndexFor("socials")}
+            contentClassName="p-0"
+          >
+            <section className="flex h-full">
+              <aside className="w-56 bg-secondary/20 border-r border-border p-2 rounded-bl-md hidden sm:block">
+                <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2 px-2">Favorites</div>
+                <ul className="space-y-1">
+                  {sidebarFavorites.map((item) => (
+                    <li key={item.name} className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer">
+                      <item.icon className="h-4 w-4 text-muted-foreground" />
+                      <span className="text-sm font-medium">{item.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+              <div className="flex-1 p-6">
+                <section className="space-y-4">
+                  <p className="text-sm text-muted-foreground">Find me online at these links:</p>
+                  <div className="flex flex-wrap gap-3">
+                    <Button asChild>
+                      <a href="#" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                        <Linkedin className="h-4 w-4 mr-2" /> LinkedIn
+                      </a>
+                    </Button>
+                    <Button variant="secondary" asChild>
+                      <a href="#" target="_blank" rel="noreferrer" aria-label="GitHub">
+                        <Github className="h-4 w-4 mr-2" /> GitHub
+                      </a>
+                    </Button>
+                    <Button variant="secondary" asChild>
+                      <a href="#" target="_blank" rel="noreferrer" aria-label="Website">
+                        <Globe className="h-4 w-4 mr-2" /> Website
+                      </a>
+                    </Button>
+                  </div>
+                </section>
               </div>
             </section>
           </FinderWindow>
