@@ -126,16 +126,38 @@ const Index = () => {
         <StickyNote />
 
         {open.about && (
-          <FinderWindow id="about" title="About Me" onClose={onClose} onFocus={onFocus} zIndex={zIndexFor("about")}>
-            <article className="prose prose-invert max-w-none">
-              <h2 className="text-xl font-semibold">Hello! 👋</h2>
-              <p>
-                I'm a multidisciplinary creator who loves building delightful digital experiences. This portfolio mimics a macOS desktop—drag icons, open windows, and explore.
-              </p>
-              <p>
-                I focus on clean interfaces, smooth motion, and a premium feel. Have a look around and reach out if you'd like to collaborate.
-              </p>
-            </article>
+          <FinderWindow
+            id="about"
+            title="About Me"
+            onClose={onClose}
+            onFocus={onFocus}
+            zIndex={zIndexFor("about")}
+            contentClassName="p-0"
+          >
+            <section className="flex h-full">
+              <aside className="w-56 bg-secondary/20 border-r border-border p-2 rounded-bl-md hidden sm:block">
+                <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2 px-2">Favorites</div>
+                <ul className="space-y-1">
+                  {sidebarFavorites.map((item) => (
+                    <li key={item.name} className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer">
+                      <item.icon className="h-4 w-4 text-muted-foreground" />
+                      <span className="text-sm font-medium">{item.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+              <div className="flex-1 p-6">
+                <article className="prose prose-invert max-w-none">
+                  <h2 className="text-xl font-semibold">Hello! 👋</h2>
+                  <p>
+                    I'm a multidisciplinary creator who loves building delightful digital experiences. This portfolio mimics a macOS desktop—drag icons, open windows, and explore.
+                  </p>
+                  <p>
+                    I focus on clean interfaces, smooth motion, and a premium feel. Have a look around and reach out if you'd like to collaborate.
+                  </p>
+                </article>
+              </div>
+            </section>
           </FinderWindow>
         )}
 
@@ -150,7 +172,7 @@ const Index = () => {
           >
             <section className="flex h-full">
               <aside className="w-56 bg-secondary/20 border-r border-border p-2 rounded-bl-md hidden sm:block">
-                <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2 px-2">Section Header</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2 px-2">Favorites</div>
                 <ul className="space-y-1">
                   {sidebarFavorites.map((item) => (
                     <li key={item.name} className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer">
@@ -159,7 +181,7 @@ const Index = () => {
                     </li>
                   ))}
                 </ul>
-                <div className="text-xs uppercase tracking-wider text-muted-foreground mt-4 mb-2 px-2">Section Header</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground mt-4 mb-2 px-2">Projects</div>
                 <ul className="space-y-1">
                   {projectsData.map((project) => (
                     <li
