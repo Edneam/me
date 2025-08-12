@@ -52,10 +52,6 @@ export const Dock = ({ items, withDefaults = true }: DockProps) => {
                   Icon && <Icon className="h-7 w-7 text-foreground" />
                 )}
               </div>
-              <span
-                className="pointer-events-none absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-2 w-8 rounded-full bg-black/50 dark:bg-black/70 blur-md opacity-50"
-                style={{ transform: `translateX(-50%) scaleX(${Math.max(1, scale)})`, transition: "transform 180ms cubic-bezier(0.22,1.2,0.36,1), opacity 150ms ease" }}
-              />
             </button>
           );
         })}
