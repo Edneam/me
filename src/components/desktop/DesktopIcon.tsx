@@ -15,7 +15,7 @@ export const DesktopIcon = ({ id, label, Icon, imgSrc, defaultPosition = { x: 60
   return (
     <Rnd
       // EDIT: Starting position/size of each desktop icon (drag to move at runtime)
-      default={{ x: defaultPosition.x, y: defaultPosition.y, width: 90, height: 100 }}
+      default={{ x: defaultPosition.x, y: defaultPosition.y, width: 100, height: 110 }}
       bounds="parent"
       enableResizing={false}
       onDragStop={(_, data) => onDragStop?.(id, data.x, data.y)}
@@ -26,20 +26,20 @@ export const DesktopIcon = ({ id, label, Icon, imgSrc, defaultPosition = { x: 60
         className="group relative rounded-md px-2 py-3"
         aria-label={label}
       >
-        <div className="relative mx-auto h-12 w-12">
+        <div className="relative mx-auto h-14 w-14">
           <div className="pointer-events-none absolute inset-0 rounded-md border border-foreground/20 bg-foreground/10 opacity-0 transition group-hover:opacity-100" />
           <div className="flex items-center justify-center h-full w-full">
             {imgSrc ? (
               <img
                 src={imgSrc}
                 alt={`${label} folder icon`}
-                className="h-10 w-10 object-contain"
+                className="h-12 w-12 object-contain"
                 loading="lazy"
-                width={40}
-                height={40}
+                width={48}
+                height={48}
               />
             ) : (
-              Icon && <Icon className="h-7 w-7 text-foreground" />
+              Icon && <Icon className="h-8 w-8 text-foreground" />
             )}
           </div>
         </div>
