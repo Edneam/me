@@ -43,15 +43,14 @@ export const Dock = ({ items, withDefaults = true }: DockProps) => {
               style={{ transform: `translateY(${-lift}px)`, transition: "transform 180ms cubic-bezier(0.22,1.2,0.36,1)" }}
             >
               <div
-                className="relative h-12 w-12 rounded-[22%] bg-secondary/60 border border-border/50 flex items-center justify-center shadow-md will-change-transform overflow-hidden"
+                className="relative h-12 w-12 flex items-center justify-center will-change-transform"
                 style={{ transform: `scale(${scale})`, transition: "transform 180ms cubic-bezier(0.22,1.2,0.36,1)" }}
               >
                 {imgSrc ? (
-                  <img src={imgSrc} alt={label} className="h-full w-full object-cover" />
+                  <img src={imgSrc} alt={label} className="h-full w-full object-contain" />
                 ) : (
-                  Icon && <Icon className="h-6 w-6 text-foreground" />
+                  Icon && <Icon className="h-7 w-7 text-foreground" />
                 )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/25 to-white/0 opacity-40 mix-blend-screen" />
               </div>
               <span
                 className="pointer-events-none absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-2 w-8 rounded-full bg-black/50 dark:bg-black/70 blur-md opacity-50"
