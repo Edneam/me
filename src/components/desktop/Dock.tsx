@@ -22,11 +22,15 @@ const DockItem = ({ children, mouseX }: { children: React.ReactNode; mouseX: Mot
     return val ? val - bounds.x - bounds.width / 2 : 0;
   });
 
-  const widthSync = useTransform(distance, [-150, 0, 150], [48, 80, 48]);
-  const width = useSpring(widthSync, { mass: 0.1, stiffness: 150, damping: 12 });
+  const scaleSync = useTransform(distance, [-100, 0, 100], [1, 1.75, 1]);
+  const scale = useSpring(scaleSync, { mass: 0.1, stiffness: 150, damping: 12 });
 
   return (
-    <motion.div ref={ref} style={{ width }} className="aspect-square flex items-center justify-center">
+    <motion.div
+      ref={ref}
+      style={{ scale }}
+      className="w-12 h-12 flex items-center justify-center"
+    >
       {children}
     </motion.div>
   );
