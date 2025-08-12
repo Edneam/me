@@ -118,6 +118,11 @@ const Index = () => {
       <h1 className="sr-only">Interactive Mac Desktop Portfolio</h1>
       <ParticleBackground />
 
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center pointer-events-none z-0">
+        <h2 className="text-8xl font-cursive font-bold text-foreground/10 select-none">Edneam</h2>
+        <p className="text-2xl text-foreground/10 tracking-[0.2em] uppercase select-none">portfolio</p>
+      </div>
+
       <div className="relative h-screen w-full">
         {icons.map((it) => (
           <DesktopIcon key={it.id} id={it.id} label={it.label} Icon={it.Icon} imgSrc={(it as any).imgSrc} defaultPosition={it.pos} onOpen={() => onOpen(it.id)} />
