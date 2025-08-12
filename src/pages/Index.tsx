@@ -94,7 +94,7 @@ const Index = () => {
       { id: "certs" as AppId, label: "Certifications", imgSrc: "/certs.png", Icon: undefined, pos: getPos(0.75, 0.26) },
       { id: "skills" as AppId, label: "Skills", imgSrc: "/settings.png", Icon: undefined, pos: getPos(0.20, 0.56) },
       { id: "education" as AppId, label: "Education", imgSrc: "/edu.png", Icon: undefined, pos: getPos(0.52, 0.62) },
-      { id: "resume" as AppId, label: "Resume.pdf", imgSrc: "/file.png", Icon: undefined, pos: getPos(0.84, 0.44) },
+      { id: "resume" as AppId, label: "Resume.pdf", imgSrc: "/resu.png", Icon: undefined, pos: getPos(0.84, 0.44) },
       { id: "socials" as AppId, label: "Socials", imgSrc: "/socials.png", Icon: undefined, pos: getPos(0.68, 0.74) },
     ], []
   );
@@ -331,7 +331,7 @@ const Index = () => {
             { id: "certs", label: "Certs", imgSrc: "/certs.png", onClick: () => onOpen("certs") },
             { id: "skills", label: "Skills", imgSrc: "/settings.png", onClick: () => onOpen("skills") },
             { id: "education", label: "Education", imgSrc: "/edu.png", onClick: () => onOpen("education") },
-            { id: "resume", label: "Resume", Icon: FileText, onClick: () => onOpen("resume") },
+            { id: "resume", label: "Resume", imgSrc: "/resu.png", onClick: () => onOpen("resume") },
             { id: "socials", label: "Socials", imgSrc: "/socials.png", onClick: () => onOpen("socials") },
           ]}
         />
