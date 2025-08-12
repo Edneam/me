@@ -56,9 +56,6 @@ export const Dock = ({ items, withDefaults = true }: DockProps) => {
                 className="pointer-events-none absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-2 w-8 rounded-full bg-black/50 dark:bg-black/70 blur-md opacity-50"
                 style={{ transform: `translateX(-50%) scaleX(${Math.max(1, scale)})`, transition: "transform 180ms cubic-bezier(0.22,1.2,0.36,1), opacity 150ms ease" }}
               />
-              <span className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-foreground/10 px-2 py-1 text-xs text-foreground opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
-                {label}
-              </span>
             </button>
           );
         })}
