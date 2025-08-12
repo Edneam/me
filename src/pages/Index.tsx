@@ -13,40 +13,40 @@ import { InteractiveText } from "@/components/desktop/InteractiveText";
 
 const projectsData = [
   {
-    id: 'project-aura',
-    name: 'Aura Meditation',
-    title: 'Aura - AI Meditation App',
-    description: 'Lead UI/UX design and front-end development for a mobile-first meditation app.',
+    id: 'project-01',
+    name: 'Project 01',
+    title: 'AbsolutMess',
+    description: 'Visual Design & UI',
     files: [
-      { name: 'case-study.pdf', type: 'file' },
+      { name: 'TL;DR.txt', type: 'file' },
+      { name: 'absolutmess.com', type: 'site' },
+    ],
+  },
+  {
+    id: 'project-02',
+    name: 'Project 02',
+    title: 'E-commerce Platform',
+    description: 'Full-Stack Development',
+    files: [
+      { name: 'summary.txt', type: 'file' },
       { name: 'live-demo.com', type: 'site' },
     ],
   },
   {
-    id: 'project-quantum',
-    name: 'QuantumLeap E-com',
-    title: 'QuantumLeap - E-commerce Platform',
-    description: 'Full-stack development of a scalable e-commerce solution using Next.js and Supabase.',
+    id: 'project-03',
+    name: 'Project 03',
+    title: 'Portfolio Website',
+    description: 'React & Tailwind CSS',
     files: [
-      { name: 'tech-spec.txt', type: 'file' },
+      { name: 'README.md', type: 'file' },
       { name: 'github.com/repo', type: 'site' },
     ],
   },
   {
-    id: 'project-portfolio',
-    name: 'Portfolio OS',
-    title: 'Portfolio OS - Interactive Portfolio',
-    description: 'This portfolio, built with React and TypeScript to mimic a desktop OS.',
-    files: [
-      { name: 'README.md', type: 'file' },
-      { name: 'source-code.link', type: 'site' },
-    ],
-  },
-  {
-    id: 'project-concept',
-    name: 'Mobile App Concept',
-    title: 'Helios - Mobile App Concept',
-    description: 'Designed and prototyped a social travel app concept in Figma.',
+    id: 'project-04',
+    name: 'Project 04',
+    title: 'Mobile App Concept',
+    description: 'Figma & Prototyping',
     files: [
       { name: 'notes.txt', type: 'file' },
       { name: 'figma-prototype', type: 'site' },
@@ -212,7 +212,7 @@ const Index = () => {
               </aside>
               <div className="flex-1">
                 <div className="px-6 py-4 border-b border-border">
-                  <h3 className="text-xl font-semibold text-foreground">{activeProject.title}</h3>
+                  <h3 className="text-xl font-semibold text-foreground">{activeProject.title} ({activeProject.name})</h3>
                   <p className="text-sm text-muted-foreground">{activeProject.description}</p>
                 </div>
                 <div className="p-6 grid grid-cols-2 gap-8 place-items-center content-start">
