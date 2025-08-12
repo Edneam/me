@@ -121,14 +121,14 @@ const Index = () => {
 
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center z-0">
         <InteractiveText 
-            text="Edneam" 
-            className="text-8xl font-cursive font-bold text-foreground/10 select-none"
-            charClassName="hover:text-foreground/40"
+            text="welcome to my" 
+            className="text-2xl text-foreground select-none mb-4"
+            charClassName="hover:font-bold"
         />
         <InteractiveText 
-            text="portfolio" 
-            className="text-2xl tracking-[0.2em] uppercase text-foreground/10 select-none"
-            charClassName="hover:font-bold hover:text-foreground/40"
+            text="portfolio." 
+            className="text-9xl font-serif italic font-bold text-foreground select-none"
+            charClassName="hover:text-accent"
         />
       </div>
 

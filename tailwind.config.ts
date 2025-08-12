@@ -20,6 +20,7 @@ export default {
 		extend: {
 			fontFamily: {
         cursive: ['"Dancing Script"', 'cursive'],
+        serif: ['"Playfair Display"', 'serif'],
       },
 			colors: {
 				border: 'hsl(var(--border))',
