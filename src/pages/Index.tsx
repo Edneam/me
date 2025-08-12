@@ -137,21 +137,21 @@ const Index = () => {
                 <div className="p-6 grid grid-cols-3 gap-8 md:gap-12 place-items-center content-start">
                   <button className="text-center group space-y-2">
                     <div className="w-24 h-20 flex items-center justify-center">
-                      <Folder className="h-14 w-14 text-sky-500" />
+                      <Folder className="h-12 w-12 text-sky-500" />
                     </div>
                     <span className="text-sm text-foreground">Full case study.fig</span>
                   </button>
 
                   <button className="text-center group space-y-2">
                     <div className="w-24 h-20 flex items-center justify-center">
-                      <FileText className="h-14 w-14 text-gray-500" />
+                      <FileText className="h-12 w-12 text-gray-500" />
                     </div>
                     <span className="text-sm text-foreground">TL;DR.txt</span>
                   </button>
 
                   <button className="text-center group space-y-2">
                     <div className="w-24 h-20 flex items-center justify-center">
-                      <Globe className="h-14 w-14 text-sky-600" />
+                      <Globe className="h-12 w-12 text-sky-600" />
                     </div>
                     <span className="text-sm text-foreground">absolutmess.com</span>
                   </button>
