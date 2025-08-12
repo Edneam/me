@@ -95,7 +95,7 @@ const Index = () => {
       { id: "skills" as AppId, label: "Skills", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.20, 0.56) },
       { id: "education" as AppId, label: "Education", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.52, 0.62) },
       { id: "resume" as AppId, label: "Resume.pdf", imgSrc: "/file.png", Icon: undefined, pos: getPos(0.84, 0.44) },
-      { id: "socials" as AppId, label: "Socials", Icon: MessageSquare, pos: getPos(0.68, 0.74) },
+      { id: "socials" as AppId, label: "Socials", imgSrc: "/socials.png", Icon: undefined, pos: getPos(0.68, 0.74) },
     ], []
   );
 
