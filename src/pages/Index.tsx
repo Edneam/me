@@ -89,13 +89,13 @@ const Index = () => {
 
   const icons = useMemo(
     () => [
-      { id: "about" as AppId, label: "About Me", imgSrc: "/about.ico", Icon: undefined, pos: getPos(0.07, 0.20) },
+      { id: "about" as AppId, label: "About Me", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.07, 0.20) },
       { id: "projects" as AppId, label: "Projects", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.32, 0.22) },
-      { id: "certs" as AppId, label: "Certifications", imgSrc: "/certs.png", Icon: undefined, pos: getPos(0.75, 0.26) },
-      { id: "skills" as AppId, label: "Skills", imgSrc: "/settings.png", Icon: undefined, pos: getPos(0.20, 0.56) },
-      { id: "education" as AppId, label: "Education", imgSrc: "/edu.png", Icon: undefined, pos: getPos(0.52, 0.62) },
-      { id: "resume" as AppId, label: "Resume.pdf", imgSrc: "/resu.png", Icon: undefined, pos: getPos(0.84, 0.44) },
-      { id: "socials" as AppId, label: "Socials", imgSrc: "/socials.png", Icon: undefined, pos: getPos(0.68, 0.74) },
+      { id: "certs" as AppId, label: "Certifications", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.75, 0.26) },
+      { id: "skills" as AppId, label: "Skills", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.20, 0.56) },
+      { id: "education" as AppId, label: "Education", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.52, 0.62) },
+      { id: "resume" as AppId, label: "Resume.pdf", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.84, 0.44) },
+      { id: "socials" as AppId, label: "Socials", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.68, 0.74) },
     ], []
   );
 
