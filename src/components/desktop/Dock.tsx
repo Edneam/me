@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { LucideIcon, Folder } from "lucide-react";
+import { LucideIcon } from "lucide-react";
 
 interface DockItem {
   id: string;
@@ -20,7 +20,7 @@ export const Dock = ({ items, withDefaults = true }: DockProps) => {
   const [hovered, setHovered] = useState<number | null>(null);
 
   const allItems = useMemo(() => {
-    return withDefaults ? [...items, { id: "_folder", label: "Folder", Icon: Folder, onClick: () => console.log("Folder clicked") }, { id: "_trash", label: "Trash", imgSrc: "/trash.png", onClick: () => console.log("Trash clicked") }] : items;
+    return withDefaults ? [...items, { id: "_folder", label: "Folder", imgSrc: "/folder.png", onClick: () => console.log("Folder clicked") }, { id: "_trash", label: "Trash", imgSrc: "/trash.png", onClick: () => console.log("Trash clicked") }] : items;
   }, [items, withDefaults]);
 
   const handleLeave = () => setHovered(null);

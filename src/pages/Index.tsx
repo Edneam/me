@@ -327,7 +327,7 @@ const Index = () => {
         <Dock
           items={[
             { id: "about", label: "About", imgSrc: "/about.ico", onClick: () => onOpen("about") },
-            { id: "projects", label: "Projects", Icon: Folder, onClick: () => onOpen("projects") },
+            { id: "projects", label: "Projects", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", onClick: () => onOpen("projects") },
             { id: "certs", label: "Certs", Icon: Award, onClick: () => onOpen("certs") },
             { id: "skills", label: "Skills", Icon: Wrench, onClick: () => onOpen("skills") },
             { id: "education", label: "Education", Icon: GraduationCap, onClick: () => onOpen("education") },
