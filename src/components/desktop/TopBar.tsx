@@ -29,7 +29,7 @@ export const TopBar = ({ onOpen }: TopBarProps) => {
     <header className="fixed top-0 left-0 right-0 z-[70]">
       <div className="w-full backdrop-blur-2xl bg-card/70 border-b border-border/60 px-4 h-9 flex items-center justify-between">
         <div className="flex items-center gap-4 text-sm">
-          <img src="/appulu.svg" alt="Logo" className="h-4 w-4" />
+          <img src="/apple.ico" alt="Logo" className="h-4 w-4" />
           {menuItems.map((item) => (
             <button key={item.label} onClick={item.action} className="font-semibold text-foreground/90 hover:text-foreground transition-colors">
               {item.label}
