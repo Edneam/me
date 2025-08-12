@@ -17,8 +17,8 @@ const projectsData = [
     title: 'AbsolutMess',
     description: 'Visual Design & UI',
     files: [
-      { name: 'TL;DR.txt' },
-      { name: 'absolutmess.com' },
+      { name: 'TL;DR.txt', type: 'file' },
+      { name: 'absolutmess.com', type: 'site' },
     ],
   },
   {
@@ -27,8 +27,8 @@ const projectsData = [
     title: 'E-commerce Platform',
     description: 'Full-Stack Development',
     files: [
-      { name: 'summary.txt' },
-      { name: 'live-demo.com' },
+      { name: 'summary.txt', type: 'file' },
+      { name: 'live-demo.com', type: 'site' },
     ],
   },
   {
@@ -37,8 +37,8 @@ const projectsData = [
     title: 'Portfolio Website',
     description: 'React & Tailwind CSS',
     files: [
-      { name: 'README.md' },
-      { name: 'github.com/repo' },
+      { name: 'README.md', type: 'file' },
+      { name: 'github.com/repo', type: 'site' },
     ],
   },
   {
@@ -47,8 +47,8 @@ const projectsData = [
     title: 'Mobile App Concept',
     description: 'Figma & Prototyping',
     files: [
-      { name: 'notes.txt' },
-      { name: 'figma-prototype' },
+      { name: 'notes.txt', type: 'file' },
+      { name: 'figma-prototype', type: 'site' },
     ],
   },
 ];
@@ -183,10 +183,11 @@ const Index = () => {
                 </div>
                 <div className="p-6 grid grid-cols-2 gap-8 place-items-center content-start">
                   {activeProject.files.map((file) => {
+                    const iconSrc = file.type === 'site' ? '/site.png' : '/file.png';
                     return (
                       <button key={file.name} className="text-center group space-y-2">
                         <div className="w-24 h-20 flex items-center justify-center">
-                          <img src="/file.png" alt="file icon" className="h-12 w-12 object-contain" />
+                          <img src={iconSrc} alt="file icon" className="h-12 w-12 object-contain" />
                         </div>
                         <span className="text-sm text-foreground">{file.name}</span>
                       </button>
