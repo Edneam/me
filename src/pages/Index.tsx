@@ -99,61 +99,61 @@ const Index = () => {
             onClose={onClose}
             onFocus={onFocus}
             zIndex={zIndexFor("projects")}
-            contentClassName="p-0 bg-white text-black"
+            contentClassName="p-0"
           >
             <section className="flex h-full">
-              <aside className="w-56 bg-neutral-100/80 border-r border-neutral-200/80 p-2 rounded-bl-md hidden sm:block">
-                <div className="text-xs uppercase tracking-wider text-neutral-500 mb-2 px-2">Section Header</div>
+              <aside className="w-56 bg-secondary/20 border-r border-border p-2 rounded-bl-md hidden sm:block">
+                <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2 px-2">Section Header</div>
                 <ul className="space-y-1">
                   {sidebarFavorites.map((item) => (
-                    <li key={item.name} className="flex items-center gap-2 px-2 py-1 rounded hover:bg-neutral-200/60 text-neutral-700 cursor-pointer">
-                      <item.icon className="h-4 w-4 text-neutral-600" />
+                    <li key={item.name} className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer">
+                      <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="text-xs uppercase tracking-wider text-neutral-500 mt-4 mb-2 px-2">Section Header</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground mt-4 mb-2 px-2">Section Header</div>
                 <ul className="space-y-1">
                   {projectsList.map((name) => (
                     <li
                       key={name}
                       onClick={() => setActiveProject(name)}
                       className={cn(
-                        "flex items-center gap-2 px-2 py-1 rounded text-neutral-800 cursor-pointer",
-                        activeProject === name ? 'bg-neutral-300/80 font-semibold' : 'hover:bg-neutral-200/60 font-medium'
+                        "flex items-center gap-2 px-2 py-1 rounded text-foreground cursor-pointer",
+                        activeProject === name ? 'bg-secondary font-semibold' : 'hover:bg-secondary/60 font-medium'
                       )}
                     >
-                      <Folder className="h-4 w-4 text-neutral-600" />
+                      <Folder className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm">{name}</span>
                     </li>
                   ))}
                 </ul>
               </aside>
               <div className="flex-1">
-                <div className="px-6 py-4 border-b border-neutral-200/80">
-                  <h3 className="text-xl font-semibold text-black">AbsolutMess (Project 01)</h3>
-                  <p className="text-sm text-neutral-500">Visual Design & UI</p>
+                <div className="px-6 py-4 border-b border-border">
+                  <h3 className="text-xl font-semibold text-foreground">AbsolutMess (Project 01)</h3>
+                  <p className="text-sm text-muted-foreground">Visual Design & UI</p>
                 </div>
                 <div className="p-6 grid grid-cols-3 gap-8 md:gap-12 place-items-center content-start">
                   <button className="text-center group space-y-2">
                     <div className="w-24 h-20 flex items-center justify-center">
-                      <Folder className="h-16 w-16 text-sky-500" />
+                      <Folder className="h-14 w-14 text-sky-500" />
                     </div>
-                    <span className="text-sm text-black">Full case study.fig</span>
+                    <span className="text-sm text-foreground">Full case study.fig</span>
                   </button>
 
                   <button className="text-center group space-y-2">
                     <div className="w-24 h-20 flex items-center justify-center">
-                      <FileText className="h-16 w-16 text-gray-500" />
+                      <FileText className="h-14 w-14 text-gray-500" />
                     </div>
-                    <span className="text-sm text-black">TL;DR.txt</span>
+                    <span className="text-sm text-foreground">TL;DR.txt</span>
                   </button>
 
                   <button className="text-center group space-y-2">
                     <div className="w-24 h-20 flex items-center justify-center">
-                      <Globe className="h-16 w-16 text-sky-600" />
+                      <Globe className="h-14 w-14 text-sky-600" />
                     </div>
-                    <span className="text-sm text-black">absolutmess.com</span>
+                    <span className="text-sm text-foreground">absolutmess.com</span>
                   </button>
                 </div>
               </div>
