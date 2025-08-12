@@ -4,7 +4,8 @@ import { LucideIcon, Folder, Trash2 } from "lucide-react";
 interface DockItem {
   id: string;
   label: string;
-  Icon: LucideIcon;
+  Icon?: LucideIcon;
+  imgSrc?: string;
   onClick: (id: string) => void;
 }
 
@@ -27,7 +28,7 @@ export const Dock = ({ items, withDefaults = true }: DockProps) => {
   return (
     <div className="pointer-events-auto fixed left-1/2 -translate-x-1/2 bottom-4 z-[60]" onMouseLeave={handleLeave} ref={containerRef}>
       <div className="rounded-[28px] px-3 py-2 border border-border/60 shadow-2xl backdrop-blur-2xl bg-card/70 flex items-end gap-2">
-        {allItems.map(({ id, label, Icon, onClick }, i) => {
+        {allItems.map(({ id, label, Icon, imgSrc, onClick }, i) => {
           const scale = hovered === i ? 1.22 : 1;
           const lift = hovered === i ? 5 : 0;
           return (
@@ -45,7 +46,11 @@ export const Dock = ({ items, withDefaults = true }: DockProps) => {
                 className="relative h-12 w-12 rounded-[22%] bg-secondary/60 border border-border/50 flex items-center justify-center shadow-md will-change-transform overflow-hidden"
                 style={{ transform: `scale(${scale})`, transition: "transform 180ms cubic-bezier(0.22,1.2,0.36,1)" }}
               >
-                <Icon className="h-6 w-6 text-foreground" />
+                {imgSrc ? (
+                  <img src={imgSrc} alt={label} className="h-full w-full object-cover" />
+                ) : (
+                  Icon && <Icon className="h-6 w-6 text-foreground" />
+                )}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/25 to-white/0 opacity-40 mix-blend-screen" />
               </div>
               <span
