@@ -127,8 +127,8 @@ const Index = () => {
         />
         <InteractiveText 
             text="portfolio." 
-            className="text-9xl font-serif italic font-bold text-foreground select-none"
-            charClassName="hover:text-accent"
+            className="text-9xl font-serif italic text-foreground select-none"
+            charClassName="hover:font-bold hover:text-accent"
         />
       </div>
 
