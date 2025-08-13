@@ -130,7 +130,7 @@ const Index = () => {
     if (id === 'spotify' && event) {
       const rect = event.currentTarget.getBoundingClientRect();
       const x = rect.left + rect.width / 2 - SPOTIFY_WINDOW_SIZE.width / 2;
-      const y = rect.top - SPOTIFY_WINDOW_SIZE.height + 40; // Move it closer to the dock
+      const y = rect.top - SPOTIFY_WINDOW_SIZE.height + 60; // Move it even closer to the dock
       setSpotifyPosition({ x, y });
     }
 
@@ -373,7 +373,7 @@ const Index = () => {
                 <div key={i} className="glass-panel rounded-lg p-3 flex flex-col gap-3">
                   <img src="/placeholder.svg" alt={`Certificate ${i}`} className="w-full aspect-video object-cover rounded" loading="lazy" />
                   <div className="flex items-center justify-between">
-                    <span className="font-medium">Certificate {i}</span>
+                    <span className="font-medium">Certificate ${i}</span>
                     <Button size="sm" variant="secondary" asChild>
                       <a href="#" download>Download</a>
                     </Button>
