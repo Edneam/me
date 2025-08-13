@@ -108,7 +108,7 @@ const Index = () => {
   type AboutView = 'about' | 'education' | 'resume';
 
   const [open, setOpen] = useState<Record<AppId, boolean>>({
-    about: true,
+    about: false,
     projects: false,
     certs: false,
     skills: false,
@@ -118,7 +118,7 @@ const Index = () => {
     spotify: false,
   });
 
-  const [zOrder, setZOrder] = useState<AppId[]>(["about"]);
+  const [zOrder, setZOrder] = useState<AppId[]>([]);
   const [aboutView, setAboutView] = useState<AboutView>('about');
   const [spotifyPosition, setSpotifyPosition] = useState<Position>();
 
