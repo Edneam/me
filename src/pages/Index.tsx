@@ -44,7 +44,7 @@ const skillsData = {
   "Software & Systems": [
     { name: "Linux System Administration", level: 85 },
     { name: "Basics of Python", level: 75 },
-    { name: "API Development", level: 70 },
+    { name: "Application Program Interface", level: 70 },
   ],
   "Professional Skills": [
     { name: "Project Management & Planning", level: 80 },
