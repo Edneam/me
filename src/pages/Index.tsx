@@ -120,7 +120,7 @@ const Index = () => {
     certs: 'Certifications',
     skills: 'Skills',
     education: 'Education',
-    resume: 'Resume.pdf',
+    resume: 'Chethas-CV.pdf',
     socials: 'Socials',
   };
 
@@ -131,7 +131,7 @@ const Index = () => {
       { id: "certs" as AppId, label: "Certifications", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
       { id: "skills" as AppId, label: "Skills", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
       { id: "education" as AppId, label: "Education", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
-      { id: "resume" as AppId, label: "Resume.pdf", imgSrc: "/pdf.ico" },
+      { id: "resume" as AppId, label: "Chethas-CV.pdf", imgSrc: "/pdf.ico" },
       { id: "socials" as AppId, label: "Socials", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
     ];
     const positions: Position[] = [];
@@ -148,7 +148,7 @@ const Index = () => {
     { id: 'certs', name: 'Certifications', icon: Star },
     { id: 'skills', name: 'Skills', icon: Settings },
     { id: 'education', name: 'Education', icon: GraduationCap },
-    { id: 'resume', name: 'Resume', icon: FileText },
+    { id: 'resume', name: 'Chethas-CV', icon: FileText },
     { id: 'socials', name: 'Socials', icon: Globe },
   ];
 
@@ -199,7 +199,7 @@ const Index = () => {
               <div className="flex-1 bg-card">
                 {activeView === 'about' && <div className="p-6"><article className="prose prose-invert max-w-none"><h2>Hello! 👋</h2><p>I'm a multidisciplinary creator who loves building delightful digital experiences. This portfolio mimics a macOS desktop—drag icons, open windows, and explore.</p><p>I focus on clean interfaces, smooth motion, and a premium feel. Have a look around and reach out if you'd like to collaborate.</p></article></div>}
                 {activeView === 'education' && <div className="p-6"><section className="space-y-6"><div className="relative pl-6"><span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" /><h3>M.S. in Design</h3><p className="text-sm text-muted-foreground">University Name • 2022 – 2024</p></div><div className="relative pl-6"><span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" /><h3>B.S. in Computer Science</h3><p className="text-sm text-muted-foreground">University Name • 2018 – 2022</p></div></section></div>}
-                {activeView === 'resume' && <div className="h-full w-full p-1"><iframe title="Resume" src="/resume.pdf" className="w-full h-full rounded-md" /></div>}
+                {activeView === 'resume' && <div className="h-full w-full p-1"><iframe title="Resume" src="/Chethas-CV.pdf" className="w-full h-full rounded-md" /></div>}
                 {activeView === 'projects' && (
                   <section className="h-full overflow-y-auto">
                     {!drilledDownProjectId ? (
