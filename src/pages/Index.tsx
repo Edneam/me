@@ -12,7 +12,6 @@ import { InteractiveText } from "@/components/desktop/InteractiveText";
 import { Rnd } from "react-rnd";
 import { SkillsView } from "@/components/views/SkillsView";
 import { Spotlight } from "@/components/desktop/Spotlight";
-import { FinderCommand } from "@/components/desktop/FinderCommand";
 
 const projectsData = [
   { id: 'project-01', name: 'Enigma', title: 'Enigma', description: 'Open-source ESP32 cybersecurity toolkit (Wi-Fi, BLE, RFID testing).', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
@@ -162,16 +161,6 @@ const Index = () => {
   const onFocus = (id: WindowId) => setZOrder(prev => [...prev.filter(w => w !== id), id]);
   const zIndexFor = (id: WindowId) => 20 + zOrder.indexOf(id);
 
-  const viewTitles: Record<AppId, string> = {
-    about: 'About Me',
-    projects: 'Projects',
-    certs: 'Certifications',
-    skills: 'Skills',
-    education: 'Education',
-    resume: 'Chethas-CV.pdf',
-    socials: 'Socials',
-  };
-
   const desktopIcons = useMemo(() => {
     const iconData = [
       { id: "about" as AppId, label: "About Me", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
@@ -240,15 +229,28 @@ const Index = () => {
         <StickyNote />
 
         {openWindows.finder && (
-          <FinderWindow id="finder" title={viewTitles[activeView]} onClose={() => onClose('finder')} onFocus={() => onFocus('finder')} zIndex={zIndexFor("finder")} contentClassName="p-0" defaultSize={{ width: 800, height: 520 }}>
-            <section className="flex flex-col h-full">
-              <div className="border-b border-white/10 shrink-0">
-                <FinderCommand
-                  items={sidebarItems}
-                  initialViewId={activeView}
-                  onViewChange={(id) => setActiveView(id as AppId)}
-                />
-              </div>
+          <FinderWindow id="finder" onClose={() => onClose('finder')} onFocus={() => onFocus('finder')} zIndex={zIndexFor("finder")} contentClassName="p-0" defaultSize={{ width: 800, height: 520 }}>
+            <div className="flex h-full">
+              <aside className="w-48 bg-black/10 p-2 border-r border-white/10 flex-shrink-0">
+                <h2 className="px-2 pt-2 pb-3 text-xs font-semibold text-muted-foreground">Favorites</h2>
+                <nav className="flex flex-col gap-1">
+                  {sidebarItems.map(item => (
+                    <button
+                      key={item.id}
+                      onClick={() => setActiveView(item.id)}
+                      className={cn(
+                        "w-full text-left flex items-center gap-2 px-2 py-1.5 rounded-md text-sm transition-colors",
+                        activeView === item.id
+                          ? "bg-blue-600 text-white"
+                          : "hover:bg-white/10 text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      <item.icon className="h-4 w-4" />
+                      <span>{item.name}</span>
+                    </button>
+                  ))}
+                </nav>
+              </aside>
               <div className="flex-1 overflow-y-auto">
                 {activeView === 'about' && <div className="p-6"><article className="prose prose-invert max-w-none"><h2>Hello! 👋</h2><p>Enthusiastic entry-level penetration tester with certifications in networking, penetration testing, and vulnerability management. Completed Google Cybersecurity course and Penetration Tester certification. Strong communicator with an analytical mindset, eager to contribute to securing IT environments.</p></article></div>}
                 {activeView === 'education' && (
@@ -345,7 +347,7 @@ const Index = () => {
                 {activeView === 'skills' && <SkillsView skills={skillsData} />}
                 {activeView === 'socials' && <div className="p-6"><section className="space-y-4"><p className="text-sm text-muted-foreground">Find me online at these links:</p><div className="flex flex-wrap gap-3"><Button variant="ghost" asChild><a href="#" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4 mr-2" /> LinkedIn</a></Button><Button variant="ghost" asChild><a href="#" target="_blank" rel="noreferrer"><Github className="h-4 w-4 mr-2" /> GitHub</a></Button><Button variant="ghost" asChild><a href="#" target="_blank" rel="noreferrer"><Globe className="h-4 w-4 mr-2" /> Website</a></Button></div></section></div>}
               </div>
-            </section>
+            </div>
           </FinderWindow>
         )}
 

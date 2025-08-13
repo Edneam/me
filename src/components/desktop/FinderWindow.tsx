@@ -1,11 +1,10 @@
 import { Rnd } from "react-rnd";
-import { X, Minus, Maximize2 } from "lucide-react";
+import { X } from "lucide-react";
 import { ReactNode, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface FinderWindowProps {
   id: string;
-  title: string;
   children: ReactNode;
   defaultPosition?: { x: number; y: number };
   defaultSize?: { width: number | string; height: number | string };
@@ -17,7 +16,6 @@ interface FinderWindowProps {
 
 export const FinderWindow = ({
   id,
-  title,
   children,
   defaultPosition,
   defaultSize = { width: 700, height: 460 },
@@ -46,29 +44,20 @@ export const FinderWindow = ({
       minWidth={420}
       minHeight={280}
       bounds="parent"
-      dragHandleClassName="finder-drag"
       enableResizing={{ top:true, right:true, bottom:true, left:true, topRight:true, bottomRight:true, bottomLeft:true, topLeft:true }}
       style={{ zIndex }}
       onMouseDown={() => onFocus?.(id)}
-      className="bg-black/10 backdrop-blur-2xl border border-white/10 rounded-xl shadow-2xl overflow-hidden"
+      className="bg-black/10 backdrop-blur-2xl border border-white/10 rounded-xl shadow-2xl overflow-hidden cursor-move active:cursor-grabbing"
     >
-      <div className="h-full w-full animate-fade-in">
-        <header className="finder-drag h-9 flex items-center gap-2 px-3 border-b border-white/10 cursor-pointer active:cursor-grabbing">
-          <div className="flex items-center gap-2">
-            <button aria-label="Close" onClick={() => onClose(id)} className="h-3 w-3 rounded-full bg-red-500/90 hover:brightness-110 transition" />
-            <button aria-label="Minimize" className="h-3 w-3 rounded-full bg-yellow-400/90" />
-            <button aria-label="Zoom" className="h-3 w-3 rounded-full bg-green-500/90" />
-          </div>
-          <div className="mx-auto text-sm text-muted-foreground select-none">
-            {title}
-          </div>
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Minus className="h-4 w-4 opacity-0" />
-            <Maximize2 className="h-4 w-4 opacity-0" />
-            <X className="h-4 w-4 opacity-0" />
-          </div>
-        </header>
-        <main className={cn("h-[calc(100%-2.25rem)] overflow-auto bg-transparent", contentClassName)}>
+      <div className="h-full w-full animate-fade-in relative">
+        <button 
+          aria-label="Close" 
+          onClick={() => onClose(id)} 
+          className="absolute top-2 right-2 h-6 w-6 rounded-full bg-red-500/80 hover:bg-red-500 flex items-center justify-center z-10 transition-colors"
+        >
+          <X className="h-4 w-4 text-black/70" />
+        </button>
+        <main className={cn("h-full overflow-auto bg-transparent", contentClassName)}>
           {children}
         </main>
       </div>
