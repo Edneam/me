@@ -233,12 +233,12 @@ const Index = () => {
                 <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2 px-2">Favorites</div>
                 <ul className="space-y-1">
                   {sidebarItems.map((item) => (
-                    <li key={item.id} onClick={() => setActiveView(item.id)} className={cn("flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-white/5 cursor-pointer", activeView === item.id && "bg-white/10 font-semibold")}>
+                    <li key={item.id} onClick={() => setActiveView(item.id)} className={cn("flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-white/10 cursor-pointer transition-colors duration-150", activeView === item.id && "bg-blue-500/20 text-white font-semibold")}>
                       <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
                     </li>
                   ))}
-                  <li className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-white/5 cursor-pointer">
+                  <li className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-white/10 cursor-pointer">
                     <Trash2 className="h-4 w-4 text-muted-foreground" />
                     <span className="text-sm font-medium">Trash</span>
                   </li>
@@ -320,8 +320,8 @@ const Index = () => {
                   <div className="p-6 h-full overflow-y-auto">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       {certificationsData.map((cert, index) => (
-                        <div key={index} className="group rounded-lg overflow-hidden bg-secondary/20 border border-border/50 transition-transform duration-300 hover:scale-105 hover:shadow-xl">
-                          <div className="aspect-video bg-muted flex items-center justify-center">
+                        <div key={index} className="group rounded-lg overflow-hidden border border-white/10 transition-transform duration-300 hover:scale-105 hover:shadow-xl hover:border-white/20">
+                          <div className="aspect-video bg-black/10 flex items-center justify-center">
                             <img 
                               src={cert.imgSrc} 
                               alt={`${cert.title} preview`} 
@@ -350,7 +350,7 @@ const Index = () => {
                                   <span className="font-medium text-foreground/90">{skill.name}</span>
                                   <span className="text-sm text-muted-foreground">{skill.level}%</span>
                                 </div>
-                                <Progress value={skill.level} className="h-2 [&>div]:bg-accent" />
+                                <Progress value={skill.level} className="h-2 bg-white/10 [&>div]:bg-gradient-to-r [&>div]:from-blue-400 [&>div]:to-purple-500" />
                               </div>
                             ))}
                           </div>
@@ -359,7 +359,7 @@ const Index = () => {
                     </div>
                   </div>
                 )}
-                {activeView === 'socials' && <div className="p-6"><section className="space-y-4"><p className="text-sm text-muted-foreground">Find me online at these links:</p><div className="flex flex-wrap gap-3"><Button asChild><a href="#" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4 mr-2" /> LinkedIn</a></Button><Button variant="secondary" asChild><a href="#" target="_blank" rel="noreferrer"><Github className="h-4 w-4 mr-2" /> GitHub</a></Button><Button variant="secondary" asChild><a href="#" target="_blank" rel="noreferrer"><Globe className="h-4 w-4 mr-2" /> Website</a></Button></div></section></div>}
+                {activeView === 'socials' && <div className="p-6"><section className="space-y-4"><p className="text-sm text-muted-foreground">Find me online at these links:</p><div className="flex flex-wrap gap-3"><Button variant="ghost" asChild><a href="#" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4 mr-2" /> LinkedIn</a></Button><Button variant="ghost" asChild><a href="#" target="_blank" rel="noreferrer"><Github className="h-4 w-4 mr-2" /> GitHub</a></Button><Button variant="ghost" asChild><a href="#" target="_blank" rel="noreferrer"><Globe className="h-4 w-4 mr-2" /> Website</a></Button></div></section></div>}
               </div>
             </section>
           </FinderWindow>
