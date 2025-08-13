@@ -103,6 +103,10 @@ const Index = () => {
   const [drilledDownProjectId, setDrilledDownProjectId] = useState<string | null>(null);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
 
+  const aboutTextRef = useRef<Rnd | null>(null);
+  const image1Ref = useRef<Rnd | null>(null);
+  const image2Ref = useRef<Rnd | null>(null);
+  const finderRef = useRef<Rnd | null>(null);
   const spotifyRef = useRef<Rnd | null>(null);
   const dockRef = useRef<HTMLDivElement | null>(null);
 
@@ -124,16 +128,38 @@ const Index = () => {
   }, [activeView]);
 
   useEffect(() => {
-    if (!openWindows.spotify) return;
     const handleClickOutside = (event: MouseEvent) => {
-      const spotifyNode = spotifyRef.current?.resizableElement?.current;
-      const dockNode = dockRef.current;
-      if (dockNode?.contains(event.target as Node)) return;
-      if (spotifyNode && !spotifyNode.contains(event.target as Node)) onClose('spotify');
+      const target = event.target as Node;
+
+      if (dockRef.current?.contains(target)) {
+        return;
+      }
+
+      if (openWindows.aboutText) {
+        const aboutNodes = [
+          aboutTextRef.current?.resizableElement?.current,
+          image1Ref.current?.resizableElement?.current,
+          image2Ref.current?.resizableElement?.current,
+          spotifyRef.current?.resizableElement?.current,
+        ];
+        const isClickInsideAbout = aboutNodes.some(node => node && node.contains(target));
+        if (!isClickInsideAbout) {
+          onClose('aboutText');
+        }
+        return;
+      }
+
+      if (openWindows.spotify) {
+        const spotifyNode = spotifyRef.current?.resizableElement?.current;
+        if (spotifyNode && !spotifyNode.contains(target)) {
+          onClose('spotify');
+        }
+      }
     };
+
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [openWindows.spotify]);
+  }, [openWindows]);
 
   const onOpen = (id: AppId | WindowId, event?: React.MouseEvent<HTMLButtonElement>) => {
     if (id === 'spotify') {
@@ -244,7 +270,7 @@ const Index = () => {
         <StickyNote />
 
         {openWindows.finder && (
-          <FinderWindow id="finder" onClose={() => onClose('finder')} onFocus={() => onFocus('finder')} zIndex={zIndexFor("finder")} contentClassName="p-0" defaultSize={{ width: 800, height: 520 }}>
+          <FinderWindow ref={finderRef} id="finder" onClose={() => onClose('finder')} onFocus={() => onFocus('finder')} zIndex={zIndexFor("finder")} contentClassName="p-0" defaultSize={{ width: 800, height: 520 }}>
             <div className="flex h-full">
               <aside className="w-48 bg-black/10 p-2 border-r border-white/10 flex-shrink-0">
                 <h2 className="px-2 pt-2 pb-3 text-xs font-semibold text-muted-foreground">Favorites</h2>
@@ -368,6 +394,7 @@ const Index = () => {
 
         {openWindows.aboutText && (
           <FinderWindow
+            ref={aboutTextRef}
             id="aboutText"
             onClose={() => onClose('aboutText')}
             onFocus={() => onFocus('aboutText')}
@@ -386,6 +413,7 @@ const Index = () => {
 
         {openWindows.image1 && (
           <FinderWindow
+            ref={image1Ref}
             id="image1"
             onClose={() => onClose('image1')}
             onFocus={() => onFocus('image1')}
@@ -400,6 +428,7 @@ const Index = () => {
 
         {openWindows.image2 && (
           <FinderWindow
+            ref={image2Ref}
             id="image2"
             onClose={() => onClose('image2')}
             onFocus={() => onFocus('image2')}

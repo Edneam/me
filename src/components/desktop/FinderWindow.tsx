@@ -1,6 +1,6 @@
 import { Rnd } from "react-rnd";
 import { X, Maximize2 } from "lucide-react";
-import { ReactNode, useState } from "react";
+import { ReactNode, useState, forwardRef } from "react";
 import { cn } from "@/lib/utils";
 
 interface FinderWindowProps {
@@ -14,7 +14,7 @@ interface FinderWindowProps {
   contentClassName?: string;
 }
 
-export const FinderWindow = ({
+export const FinderWindow = forwardRef<Rnd, FinderWindowProps>(({
   id,
   children,
   defaultPosition,
@@ -23,7 +23,7 @@ export const FinderWindow = ({
   onClose,
   onFocus,
   contentClassName,
-}: FinderWindowProps) => {
+}, ref) => {
   const [initialPosition] = useState(() => {
     if (defaultPosition) {
       return defaultPosition;
@@ -40,6 +40,7 @@ export const FinderWindow = ({
 
   return (
     <Rnd
+      ref={ref}
       default={{ x: initialPosition.x, y: initialPosition.y, width: defaultSize.width, height: defaultSize.height }}
       minWidth={420}
       minHeight={280}
@@ -85,4 +86,6 @@ export const FinderWindow = ({
       </div>
     </Rnd>
   );
-};
+});
+
+FinderWindow.displayName = "FinderWindow";
