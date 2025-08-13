@@ -58,7 +58,7 @@ export const Spotlight = ({ commands, ...props }: SpotlightProps) => {
   }
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'ArrowRight' && suggestion) {
+    if ((e.key === 'Tab' || e.key === 'ArrowRight') && suggestion) {
       e.preventDefault();
       setInputValue(suggestion);
       setSuggestion('');

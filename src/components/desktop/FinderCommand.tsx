@@ -51,7 +51,7 @@ export const FinderCommand = ({ items, onViewChange, initialViewId }: FinderComm
         }
     }
 
-    if (e.key === 'ArrowRight' && suggestion) {
+    if ((e.key === 'Tab' || e.key === 'ArrowRight') && suggestion) {
       e.preventDefault();
       completeSuggestion();
     } else if (e.key === 'Enter') {
