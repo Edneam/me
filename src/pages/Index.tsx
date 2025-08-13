@@ -229,7 +229,7 @@ const Index = () => {
         {openWindows.finder && (
           <FinderWindow id="finder" title={viewTitles[activeView]} onClose={() => onClose('finder')} onFocus={() => onFocus('finder')} zIndex={zIndexFor("finder")} contentClassName="p-0" defaultSize={{ width: 800, height: 520 }}>
             <section className="flex h-full">
-              <aside className="w-56 bg-white/5 border-r border-white/10 p-2 rounded-bl-md hidden sm:block">
+              <aside className="w-56 shrink-0 border-r border-white/10 p-2 hidden sm:block">
                 <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2 px-2">Favorites</div>
                 <ul className="space-y-1">
                   {sidebarItems.map((item) => (
@@ -244,7 +244,7 @@ const Index = () => {
                   </li>
                 </ul>
               </aside>
-              <div className="flex-1 bg-transparent">
+              <div className="flex-1 overflow-y-auto">
                 {activeView === 'about' && <div className="p-6"><article className="prose prose-invert max-w-none"><h2>Hello! 👋</h2><p>Enthusiastic entry-level penetration tester with certifications in networking, penetration testing, and vulnerability management. Completed Google Cybersecurity course and Penetration Tester certification. Strong communicator with an analytical mindset, eager to contribute to securing IT environments.</p></article></div>}
                 {activeView === 'education' && (
                   <div className="p-6">
@@ -317,7 +317,7 @@ const Index = () => {
                   </section>
                 )}
                 {activeView === 'certs' && (
-                  <div className="p-8 h-full overflow-y-auto">
+                  <div className="p-6 h-full overflow-y-auto">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       {certificationsData.map((cert, index) => (
                         <div key={index} className="group rounded-lg overflow-hidden bg-secondary/20 border border-border/50 transition-transform duration-300 hover:scale-105 hover:shadow-xl">
@@ -338,7 +338,7 @@ const Index = () => {
                   </div>
                 )}
                 {activeView === 'skills' && (
-                  <div className="p-8 h-full overflow-y-auto">
+                  <div className="p-6 h-full overflow-y-auto">
                     <div className="space-y-10">
                       {Object.entries(skillsData).map(([category, skills]) => (
                         <div key={category}>
