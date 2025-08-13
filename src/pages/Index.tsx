@@ -100,11 +100,13 @@ const Index = () => {
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  const [hasAnimatedIn, setHasAnimatedIn] = useState(false);
 
   useEffect(() => {
     const hasVisited = localStorage.getItem('hasVisited');
     if (hasVisited === 'true') {
       setIsLoggedIn(true);
+      setHasAnimatedIn(true);
     }
     setTimeout(() => setIsCheckingAuth(false), 200);
   }, []);
@@ -298,7 +300,18 @@ const Index = () => {
   }
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url(/wallpaper.png)" }}>
+    <div
+      className={cn(
+        "min-h-screen relative overflow-hidden bg-cover bg-center",
+        !hasAnimatedIn && "animate-zoom-in"
+      )}
+      onAnimationEnd={() => {
+        if (!hasAnimatedIn) {
+          setHasAnimatedIn(true);
+        }
+      }}
+      style={{ backgroundImage: "url(/wallpaper.png)" }}
+    >
       <TopBar onOpen={(id) => onOpen(id as any)} />
       <h1 className="sr-only">Interactive Mac Desktop Portfolio</h1>
       <ParticleBackground />
