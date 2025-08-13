@@ -12,6 +12,7 @@ import { InteractiveText } from "@/components/desktop/InteractiveText";
 import { Rnd } from "react-rnd";
 import { SkillsView } from "@/components/views/SkillsView";
 import { Spotlight } from "@/components/desktop/Spotlight";
+import { AboutWindow } from "@/components/windows/AboutWindow";
 
 const projectsData = [
   { id: 'project-01', name: 'Enigma', title: 'Enigma', description: 'Open-source ESP32 cybersecurity toolkit (Wi-Fi, BLE, RFID testing).', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
@@ -93,9 +94,9 @@ const generateRandomPosition = (existingPositions: Position[]): Position => {
 
 const Index = () => {
   type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials";
-  type WindowId = "finder" | "spotify";
+  type WindowId = "finder" | "spotify" | "about";
 
-  const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false });
+  const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false, about: false });
   const [activeView, setActiveView] = useState<AppId>('about');
   const [zOrder, setZOrder] = useState<WindowId[]>([]);
   const [spotifyPosition, setSpotifyPosition] = useState<Position>();
@@ -146,6 +147,9 @@ const Index = () => {
       }
       setOpenWindows(prev => ({ ...prev, spotify: true }));
       onFocus('spotify');
+    } else if (id === 'about') {
+      setOpenWindows(prev => ({ ...prev, about: true }));
+      onFocus('about');
     } else {
       setActiveView(id as AppId);
       setOpenWindows(prev => ({ ...prev, finder: true }));
@@ -349,6 +353,14 @@ const Index = () => {
               </div>
             </div>
           </FinderWindow>
+        )}
+
+        {openWindows.about && (
+          <AboutWindow 
+            onClose={() => onClose('about')}
+            onFocus={() => onFocus('about')}
+            zIndex={zIndexFor('about')}
+          />
         )}
 
         {openWindows.spotify && (
