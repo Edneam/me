@@ -58,7 +58,7 @@ const STICKY_NOTE_RECT = { x: 40, y: 50, width: 260, height: 280 };
 const ICON_SIZE = { width: 100, height: 110 };
 const TOP_BAR_HEIGHT = 40;
 const DOCK_HEIGHT = 100;
-const SPOTIFY_WINDOW_SIZE = { width: 300, height: 380 };
+const SPOTIFY_WINDOW_SIZE = { width: 300, height: 300 };
 
 type Rect = { x: number; y: number; width: number; height: number };
 type Position = { x: number; y: number };
