@@ -149,7 +149,7 @@ const Index = () => {
       setOpenWindows(prev => ({ ...prev, spotify: true }));
       onFocus('spotify');
     } else if (id === 'about') {
-      setSpotifySrc("https://open.spotify.com/embed/track/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0");
+      setSpotifySrc("https://open.spotify.com/embed/track/2X485T9Z5Ly0xyaghN73ed?utm_source=generator&theme=0");
       setSpotifyPosition({ x: (window.innerWidth / 2) - 160, y: (window.innerHeight / 2) + 100 });
       setOpenWindows(prev => ({ ...prev, aboutText: true, image1: true, image2: true, spotify: true }));
       onFocus('aboutText');
