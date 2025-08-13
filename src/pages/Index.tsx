@@ -1,5 +1,5 @@
 import { useMemo, useState, useRef, useEffect } from "react";
-import { Folder, FileText, User, Github, Linkedin, Globe, Trash2, GraduationCap, X, Compass, Star, Settings, ArrowLeft } from "lucide-react";
+import { Folder, FileText, User, Github, Linkedin, Globe, Trash2, GraduationCap, X, Compass, Star, Settings, ArrowLeft, Music } from "lucide-react";
 import { DesktopIcon } from "@/components/desktop/DesktopIcon";
 import { FinderWindow } from "@/components/desktop/FinderWindow";
 import { Dock } from "@/components/desktop/Dock";
@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { InteractiveText } from "@/components/desktop/InteractiveText";
 import { Rnd } from "react-rnd";
 import { Progress } from "@/components/ui/progress";
+import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 
 const projectsData = [
   { id: 'project-01', name: 'Enigma', title: 'Enigma', description: 'Open-source ESP32 cybersecurity toolkit (Wi-Fi, BLE, RFID testing).', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
@@ -100,9 +101,21 @@ const Index = () => {
   const [zOrder, setZOrder] = useState<WindowId[]>([]);
   const [spotifyPosition, setSpotifyPosition] = useState<Position>();
   const [drilledDownProjectId, setDrilledDownProjectId] = useState<string | null>(null);
+  const [openCommand, setOpenCommand] = useState(false);
 
   const spotifyRef = useRef<Rnd | null>(null);
   const dockRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => {
+      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault()
+        setOpenCommand((open) => !open)
+      }
+    }
+    document.addEventListener("keydown", down)
+    return () => document.removeEventListener("keydown", down)
+  }, [])
 
   useEffect(() => {
     if (activeView !== 'projects') {
@@ -127,6 +140,10 @@ const Index = () => {
       if (event) {
         const rect = event.currentTarget.getBoundingClientRect();
         setSpotifyPosition({ x: rect.left + rect.width / 2 - SPOTIFY_WINDOW_SIZE.width / 2, y: rect.top - SPOTIFY_WINDOW_SIZE.height + 130 });
+      } else {
+        const x = (window.innerWidth - SPOTIFY_WINDOW_SIZE.width) / 2;
+        const y = (window.innerHeight - SPOTIFY_WINDOW_SIZE.height) / 2;
+        setSpotifyPosition({ x, y });
       }
       setOpenWindows(prev => ({ ...prev, spotify: true }));
       onFocus('spotify');
@@ -365,7 +382,45 @@ const Index = () => {
           { id: "spotify", label: "Spotify", imgSrc: "/spot.ico", onClick: (id, e) => onOpen(id as WindowId, e) },
           ...randomDockItems,
         ]} />
+        
+        <div className="absolute bottom-28 left-1/2 -translate-x-1/2 text-xs text-muted-foreground/80 pointer-events-none">
+          Press <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
+            <span className="text-xs">⌘</span>K
+          </kbd> to search
+        </div>
       </div>
+
+      <CommandDialog open={openCommand} onOpenChange={setOpenCommand}>
+        <CommandInput placeholder="Type a command or search..." />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Navigation">
+            {sidebarItems.map((item) => (
+              <CommandItem
+                key={item.id}
+                onSelect={() => {
+                  onOpen(item.id);
+                  setOpenCommand(false);
+                }}
+              >
+                <item.icon className="mr-2 h-4 w-4" />
+                <span>{item.name}</span>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+          <CommandGroup heading="Actions">
+              <CommandItem
+                onSelect={() => {
+                  onOpen('spotify');
+                  setOpenCommand(false);
+                }}
+              >
+                <Music className="mr-2 h-4 w-4" />
+                <span>Open Spotify</span>
+              </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </CommandDialog>
     </div>
   );
 };
