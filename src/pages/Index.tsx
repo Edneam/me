@@ -29,7 +29,7 @@ const certificationsData = [
   {
     title: 'Google Cybersecurity Specialisation',
     date: 'Jun–Jul 2025',
-    imgSrc: '/placeholder.svg',
+    imgSrc: '/google.png',
   },
 ];
 
