@@ -475,7 +475,7 @@ const Index = () => {
         {open.spotify && (
           <FinderWindow
             id="spotify"
-            title="Lofi Beats"
+            title="vibey hindi"
             onClose={onClose}
             onFocus={onFocus}
             zIndex={zIndexFor("spotify")}
@@ -484,7 +484,7 @@ const Index = () => {
           >
             <iframe
               title="Spotify Playlist"
-              src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8Uebhn9wzrS?utm_source=generator&theme=0"
+              src="https://open.spotify.com/embed/playlist/37i9dQZF1DX0XUfTFmNBRM?utm_source=generator&theme=0"
               width="100%"
               height="100%"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
