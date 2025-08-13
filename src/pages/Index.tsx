@@ -198,7 +198,22 @@ const Index = () => {
               </aside>
               <div className="flex-1 bg-card">
                 {activeView === 'about' && <div className="p-6"><article className="prose prose-invert max-w-none"><h2>Hello! 👋</h2><p>Enthusiastic entry-level penetration tester with certifications in networking, penetration testing, and vulnerability management. Completed Google Cybersecurity course and Penetration Tester certification. Strong communicator with an analytical mindset, eager to contribute to securing IT environments.</p></article></div>}
-                {activeView === 'education' && <div className="p-6"><section className="space-y-6"><div className="relative pl-6"><span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" /><h3>M.S. in Design</h3><p className="text-sm text-muted-foreground">University Name • 2022 – 2024</p></div><div className="relative pl-6"><span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" /><h3>B.S. in Computer Science</h3><p className="text-sm text-muted-foreground">University Name • 2018 – 2022</p></div></section></div>}
+                {activeView === 'education' && (
+                  <div className="p-6">
+                    <section className="space-y-6">
+                      <div className="relative pl-6">
+                        <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" />
+                        <h3>BCA</h3>
+                        <p className="text-sm text-muted-foreground">Yenepoya University, Bengaluru • Sep 2023 – Sep 2026</p>
+                      </div>
+                      <div className="relative pl-6">
+                        <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" />
+                        <h3>Higher Secondary Education (91% in Computer Science)</h3>
+                        <p className="text-sm text-muted-foreground">Palora Higher Secondary School, Kerala • Jun 2021 – Apr 2023</p>
+                      </div>
+                    </section>
+                  </div>
+                )}
                 {activeView === 'resume' && <div className="h-full w-full p-1"><iframe title="Resume" src="/Chethas-CV.pdf" className="w-full h-full rounded-md" /></div>}
                 {activeView === 'projects' && (
                   <section className="h-full overflow-y-auto">
