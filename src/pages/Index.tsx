@@ -200,7 +200,7 @@ const Index = () => {
       { id: "certs" as AppId, label: "Certifications", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
       { id: "skills" as AppId, label: "Skills", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
       { id: "education" as AppId, label: "Education", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
-      { id: "resume" as AppId, label: "Resume.pdf", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
+      { id: "resume" as AppId, label: "Resume.pdf", imgSrc: "/file.png" },
       { id: "socials" as AppId, label: "Socials", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
     ];
 
@@ -548,7 +548,7 @@ const Index = () => {
             { id: "certs", label: "Certs", imgSrc: "/certs.png", onClick: (id) => onOpen(id as AppId) },
             { id: "skills", label: "Skills", imgSrc: "/settings.png", onClick: (id) => onOpen(id as AppId) },
             { id: "education", label: "Education", imgSrc: "/edu.png", onClick: (id) => onOpen(id as AppId) },
-            { id: "resume", label: "Resume", imgSrc: "/resu.png", onClick: (id) => onOpen(id as AppId) },
+            { id: "resume", label: "Resume", imgSrc: "/file.png", onClick: (id) => onOpen(id as AppId) },
             { id: "socials", label: "Socials", imgSrc: "/socials.png", onClick: (id) => onOpen(id as AppId) },
             { id: "spotify", label: "Spotify", imgSrc: "/spot.ico", onClick: (id, e) => onOpen(id as AppId, e) },
             ...randomDockItems,
