@@ -1,4 +1,4 @@
-import { Github, Linkedin, Globe, ArrowUpRight } from 'lucide-react';
+import { Github, Linkedin, Globe, ArrowUpRight, Mail } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
@@ -36,6 +36,14 @@ const socialLinks: SocialLink[] = [
     description: 'You are here! This is my interactive portfolio website.',
     icon: Globe,
   },
+  {
+    id: 'email',
+    platform: 'Email',
+    username: 'chethas@edneam.site',
+    url: 'mailto:chethas@edneam.site',
+    description: 'Reach out to me directly via email for any inquiries.',
+    icon: Mail,
+  },
 ];
 
 export const SocialsView = () => {
@@ -53,7 +61,7 @@ export const SocialsView = () => {
                 <link.icon className="h-8 w-8 text-muted-foreground" />
                 <div>
                   <CardTitle>{link.platform}</CardTitle>
-                  <CardDescription className="text-xs">@{link.username}</CardDescription>
+                  <CardDescription className="text-xs">{link.id === 'email' ? link.username : `@${link.username}`}</CardDescription>
                 </div>
               </div>
             </CardHeader>
@@ -62,8 +70,8 @@ export const SocialsView = () => {
             </CardContent>
             <div className="p-6 pt-0">
               <Button asChild className="w-full bg-white/10 hover:bg-white/20 text-foreground">
-                <a href={link.url} target="_blank" rel="noopener noreferrer">
-                  Visit Profile <ArrowUpRight className="h-4 w-4 ml-2" />
+                <a href={link.url} target={link.id === 'email' ? '_self' : '_blank'} rel="noopener noreferrer">
+                  {link.id === 'email' ? 'Send Email' : 'Visit Profile'} <ArrowUpRight className="h-4 w-4 ml-2" />
                 </a>
               </Button>
             </div>
