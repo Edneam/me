@@ -486,15 +486,8 @@ const Index = () => {
             bounds="parent"
             style={{ zIndex: zIndexFor("spotify") }}
             onMouseDown={() => onFocus("spotify")}
-            className="glass-panel rounded-lg shadow-xl border overflow-hidden group"
+            className="rounded-lg overflow-hidden shadow-xl"
           >
-            <button
-              onClick={() => onClose("spotify")}
-              className="absolute top-2 right-2 z-10 h-5 w-5 bg-red-500 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity"
-              aria-label="Close Spotify"
-            >
-              <X size={14} />
-            </button>
             <iframe
               title="Spotify Playlist"
               src="https://open.spotify.com/embed/playlist/37i9dQZF1DX0XUfTFmNBRM?utm_source=generator&theme=0"
@@ -502,7 +495,7 @@ const Index = () => {
               height="100%"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               loading="lazy"
-              className="rounded-md"
+              className="block"
             ></iframe>
           </Rnd>
         )}
@@ -516,7 +509,7 @@ const Index = () => {
             { id: "education", label: "Education", imgSrc: "/edu.png", onClick: (id) => onOpen(id as AppId) },
             { id: "resume", label: "Resume", imgSrc: "/resu.png", onClick: (id) => onOpen(id as AppId) },
             { id: "socials", label: "Socials", imgSrc: "/socials.png", onClick: (id) => onOpen(id as AppId) },
-            { id: "spotify", label: "Spotify", imgSrc: "/spot.ico", onClick: (id, e) => onOpen(id as AppId, e) },
+            { id: "spotify", label: "Music", imgSrc: "/apple.ico", onClick: (id, e) => onOpen(id as AppId, e) },
             ...randomDockItems,
           ]}
         />
