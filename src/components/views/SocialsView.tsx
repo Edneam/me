@@ -1,11 +1,10 @@
 import { Github, Linkedin, Globe, ArrowUpRight } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 
 interface SocialLink {
   id: string;
   platform: string;
-  username: string;
   url: string;
   description: string;
   icon: React.ElementType;
@@ -15,61 +14,55 @@ const socialLinks: SocialLink[] = [
   {
     id: 'linkedin',
     platform: 'LinkedIn',
-    username: 'chethas-dileep',
     url: 'https://www.linkedin.com/in/chethas-dileep-530722211/',
-    description: 'Connect with me for professional networking and opportunities.',
+    description: 'Professional networking and opportunities.',
     icon: Linkedin,
   },
   {
     id: 'github',
     platform: 'GitHub',
-    username: 'Dawn-Fighter',
     url: 'https://github.com/Dawn-Fighter',
-    description: 'Explore my projects, code, and contributions on GitHub.',
+    description: 'My projects, code, and contributions.',
     icon: Github,
   },
   {
     id: 'website',
     platform: 'Personal Site',
-    username: 'edneam.site',
     url: '#',
-    description: 'You are here! This is my interactive portfolio website.',
+    description: 'You are here! My interactive portfolio.',
     icon: Globe,
   },
 ];
 
 export const SocialsView = () => {
   return (
-    <div className="h-full w-full p-6">
-      <div className="mb-6">
+    <div className="h-full w-full p-4 md:p-6">
+      <div className="mb-4 md:mb-6">
         <h2 className="text-xl font-bold">Connect With Me</h2>
-        <p className="text-muted-foreground text-sm">Find me on the web. I'm always open to new connections and collaborations.</p>
+        <p className="text-muted-foreground text-sm">Find me on the web. I'm always open to new connections.</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {socialLinks.map((link) => (
-          <Card key={link.id} className="flex flex-col justify-between bg-black/10 border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
-            <CardHeader>
-              <div className="flex items-center gap-4">
-                <link.icon className="h-8 w-8 text-muted-foreground" />
-                <div>
-                  <CardTitle>{link.platform}</CardTitle>
-                  <CardDescription className="text-xs">@{link.username}</CardDescription>
+      <Card className="bg-black/10 border-white/10">
+        <CardContent className="p-0">
+          <ul className="divide-y divide-white/10">
+            {socialLinks.map((link) => (
+              <li key={link.id} className="flex items-center justify-between p-3 md:p-4 hover:bg-white/5 transition-colors">
+                <div className="flex items-center gap-4">
+                  <link.icon className="h-6 w-6 text-muted-foreground" />
+                  <div>
+                    <p className="font-semibold">{link.platform}</p>
+                    <p className="text-xs text-muted-foreground">{link.description}</p>
+                  </div>
                 </div>
-              </div>
-            </CardHeader>
-            <CardContent className="flex-grow">
-              <p className="text-sm text-muted-foreground">{link.description}</p>
-            </CardContent>
-            <div className="p-6 pt-0">
-              <Button asChild className="w-full bg-white/10 hover:bg-white/20 text-foreground">
-                <a href={link.url} target="_blank" rel="noopener noreferrer">
-                  Visit Profile <ArrowUpRight className="h-4 w-4 ml-2" />
-                </a>
-              </Button>
-            </div>
-          </Card>
-        ))}
-      </div>
+                <Button asChild variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
+                  <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit my ${link.platform} profile`}>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
     </div>
   );
 };
