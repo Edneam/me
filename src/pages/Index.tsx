@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { InteractiveText } from "@/components/desktop/InteractiveText";
 import { Rnd } from "react-rnd";
+import { Progress } from "@/components/ui/progress";
 
 const projectsData = [
   { id: 'project-01', name: 'Enigma', title: 'Enigma', description: 'Open-source ESP32 cybersecurity toolkit (Wi-Fi, BLE, RFID testing).', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
@@ -32,6 +33,22 @@ const certificationsData = [
     imgSrc: '/google.png',
   },
 ];
+
+const skillsData = {
+  "Cybersecurity": [
+    { name: "Pentesting", level: 90 },
+    { name: "Vulnerability Management", level: 85 },
+    { name: "Networking", level: 80 },
+  ],
+  "Software & Systems": [
+    { name: "Linux System Administration", level: 85 },
+    { name: "Basics of Python", level: 75 },
+    { name: "API Development", level: 70 },
+  ],
+  "Professional Skills": [
+    { name: "Project Management & Planning", level: 80 },
+  ]
+};
 
 const STICKY_NOTE_RECT = { x: 40, y: 50, width: 320, height: 240 };
 const ICON_SIZE = { width: 100, height: 110 };
@@ -303,7 +320,28 @@ const Index = () => {
                     </div>
                   </div>
                 )}
-                {activeView === 'skills' && <div className="p-6"><section className="space-y-4"><div className="flex flex-wrap gap-2">{['Networking', 'Basics of Python', 'API Development', 'Vulnerability Management', 'Linux System Administration', 'Pentesting', 'Project Management & Planning'].map(s => <Badge key={s} className="bg-secondary text-foreground border-border">{s}</Badge>)}</div></section></div>}
+                {activeView === 'skills' && (
+                  <div className="p-8 h-full overflow-y-auto">
+                    <div className="space-y-10">
+                      {Object.entries(skillsData).map(([category, skills]) => (
+                        <div key={category}>
+                          <h3 className="text-lg font-bold tracking-widest uppercase text-muted-foreground mb-4">{category}</h3>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                            {skills.map(skill => (
+                              <div key={skill.name}>
+                                <div className="flex justify-between items-baseline mb-1">
+                                  <span className="font-medium text-foreground/90">{skill.name}</span>
+                                  <span className="text-sm text-muted-foreground">{skill.level}%</span>
+                                </div>
+                                <Progress value={skill.level} className="h-2 [&>div]:bg-accent" />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 {activeView === 'socials' && <div className="p-6"><section className="space-y-4"><p className="text-sm text-muted-foreground">Find me online at these links:</p><div className="flex flex-wrap gap-3"><Button asChild><a href="#" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4 mr-2" /> LinkedIn</a></Button><Button variant="secondary" asChild><a href="#" target="_blank" rel="noreferrer"><Github className="h-4 w-4 mr-2" /> GitHub</a></Button><Button variant="secondary" asChild><a href="#" target="_blank" rel="noreferrer"><Globe className="h-4 w-4 mr-2" /> Website</a></Button></div></section></div>}
               </div>
             </section>
