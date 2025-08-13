@@ -54,7 +54,7 @@ const STICKY_NOTE_RECT = { x: 40, y: 50, width: 320, height: 240 };
 const ICON_SIZE = { width: 100, height: 110 };
 const TOP_BAR_HEIGHT = 40;
 const DOCK_HEIGHT = 100;
-const SPOTIFY_WINDOW_SIZE = { width: 400, height: 300 };
+const SPOTIFY_WINDOW_SIZE = { width: 500, height: 300 };
 const CENTRAL_TEXT_WIDTH = 600;
 const CENTRAL_TEXT_HEIGHT = 250;
 
@@ -450,7 +450,7 @@ const Index = () => {
             position={spotifyPosition}
             onDragStop={(e, d) => setSpotifyPosition({ x: d.x, y: d.y })}
             size={{ width: SPOTIFY_WINDOW_SIZE.width, height: SPOTIFY_WINDOW_SIZE.height }}
-            minWidth={400}
+            minWidth={500}
             minHeight={300}
             bounds="parent"
             style={{ zIndex: zIndexFor("spotify") }}
