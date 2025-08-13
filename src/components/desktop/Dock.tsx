@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, forwardRef } from "react";
 import { LucideIcon } from "lucide-react";
 
 interface DockItem {
@@ -14,8 +14,7 @@ interface DockProps {
   withDefaults?: boolean; // add a generic folder + trash like macOS
 }
 
-export const Dock = ({ items, withDefaults = true }: DockProps) => {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+export const Dock = forwardRef<HTMLDivElement, DockProps>(({ items, withDefaults = true }, ref) => {
   const btnRefs = useRef<HTMLButtonElement[]>([]);
   const [hovered, setHovered] = useState<number | null>(null);
 
@@ -27,7 +26,7 @@ export const Dock = ({ items, withDefaults = true }: DockProps) => {
   const handleLeave = () => setHovered(null);
 
   return (
-    <div className="pointer-events-auto fixed left-1/2 -translate-x-1/2 bottom-4 z-[60]" onMouseLeave={handleLeave} ref={containerRef}>
+    <div ref={ref} className="pointer-events-auto fixed left-1/2 -translate-x-1/2 bottom-4 z-[60]" onMouseLeave={handleLeave}>
       <div className="rounded-[28px] px-3 py-2 border border-border/60 shadow-2xl backdrop-blur-2xl bg-card/70 flex items-end gap-2">
         {allItems.map(({ id, label, Icon, imgSrc, onClick }, i) => {
           const scale = hovered === i ? 1.22 : 1;
@@ -59,4 +58,6 @@ export const Dock = ({ items, withDefaults = true }: DockProps) => {
       </div>
     </div>
   );
-};
+});
+
+Dock.displayName = "Dock";

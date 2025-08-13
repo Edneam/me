@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useRef, useEffect } from "react";
 import { Folder, FileText, User, Github, Linkedin, Globe, Trash2, GraduationCap, X } from "lucide-react";
 import { DesktopIcon } from "@/components/desktop/DesktopIcon";
 import { FinderWindow } from "@/components/desktop/FinderWindow";
@@ -121,6 +121,31 @@ const Index = () => {
   const [zOrder, setZOrder] = useState<AppId[]>(["about"]);
   const [aboutView, setAboutView] = useState<AboutView>('about');
   const [spotifyPosition, setSpotifyPosition] = useState<Position>();
+
+  const spotifyRef = useRef<Rnd | null>(null);
+  const dockRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!open.spotify) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      const spotifyNode = spotifyRef.current?.resizableElement?.current;
+      const dockNode = dockRef.current;
+
+      if (dockNode && dockNode.contains(event.target as Node)) {
+        return;
+      }
+
+      if (spotifyNode && !spotifyNode.contains(event.target as Node)) {
+        onClose('spotify');
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [open.spotify]);
 
   const onOpen = (id: AppId, event?: React.MouseEvent<HTMLButtonElement>) => {
     if (id === 'about') {
@@ -475,6 +500,7 @@ const Index = () => {
 
         {open.spotify && (
           <Rnd
+            ref={spotifyRef}
             default={{
               x: spotifyPosition?.x ?? 100,
               y: spotifyPosition?.y ?? 100,
@@ -501,6 +527,7 @@ const Index = () => {
         )}
 
         <Dock
+          ref={dockRef}
           items={[
             { id: "about", label: "About", imgSrc: "/about.ico", onClick: (id) => onOpen(id as AppId) },
             { id: "projects", label: "Projects", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", onClick: (id) => onOpen(id as AppId) },
