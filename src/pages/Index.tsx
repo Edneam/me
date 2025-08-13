@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Folder, FileText, User, Briefcase, Github, Linkedin, Globe, Trash2 } from "lucide-react";
+import { Folder, FileText, User, Github, Linkedin, Globe, Trash2, GraduationCap } from "lucide-react";
 import { DesktopIcon } from "@/components/desktop/DesktopIcon";
 import { FinderWindow } from "@/components/desktop/FinderWindow";
 import { Dock } from "@/components/desktop/Dock";
@@ -100,11 +100,11 @@ const Index = () => {
     ], []
   );
 
-  const sidebarFavorites = [
-    { name: 'Work', icon: Briefcase },
-    { name: 'About Me', icon: User },
-    { name: 'Resume', icon: FileText },
-    { name: 'Trash', icon: Trash2 },
+  const sidebarFavorites: { name: string; icon: any; id: AppId | 'trash' }[] = [
+    { name: 'About Me', icon: User, id: 'about' },
+    { name: 'Education', icon: GraduationCap, id: 'education' },
+    { name: 'Resume', icon: FileText, id: 'resume' },
+    { name: 'Trash', icon: Trash2, id: 'trash' },
   ];
   
   const [activeProjectId, setActiveProjectId] = useState(projectsData[0].id);
@@ -174,7 +174,11 @@ const Index = () => {
                 <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2 px-2">Favorites</div>
                 <ul className="space-y-1">
                   {sidebarFavorites.map((item) => (
-                    <li key={item.name} className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer">
+                    <li 
+                      key={item.name} 
+                      onClick={() => { if (item.id !== 'trash') { onOpen(item.id as AppId) } }}
+                      className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer"
+                    >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
                     </li>
@@ -210,7 +214,11 @@ const Index = () => {
                 <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2 px-2">Favorites</div>
                 <ul className="space-y-1">
                   {sidebarFavorites.map((item) => (
-                    <li key={item.name} className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer">
+                    <li 
+                      key={item.name} 
+                      onClick={() => { if (item.id !== 'trash') { onOpen(item.id as AppId) } }}
+                      className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer"
+                    >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
                     </li>
@@ -326,7 +334,11 @@ const Index = () => {
                 <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2 px-2">Favorites</div>
                 <ul className="space-y-1">
                   {sidebarFavorites.map((item) => (
-                    <li key={item.name} className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer">
+                    <li 
+                      key={item.name} 
+                      onClick={() => { if (item.id !== 'trash') { onOpen(item.id as AppId) } }}
+                      className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer"
+                    >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
                     </li>
