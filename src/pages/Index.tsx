@@ -253,7 +253,22 @@ const Index = () => {
                     })()}
                   </section>
                 )}
-                {activeView === 'certs' && <div className="p-6"><section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{[1, 2, 3].map(i => <div key={i} className="glass-panel rounded-lg p-3 flex flex-col gap-3"><img src="/placeholder.svg" alt={`Certificate ${i}`} className="w-full aspect-video object-cover rounded" loading="lazy" /><div className="flex items-center justify-between"><span className="font-medium">Certificate ${i}</span></div></div>)}</section></div>}
+                {activeView === 'certs' && (
+                  <div className="p-6">
+                    <section className="space-y-6">
+                      <div className="relative pl-6">
+                        <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" />
+                        <h3>Certified Penetration Tester</h3>
+                        <p className="text-sm text-muted-foreground">Red Team Academy • Jun–Jul 2025</p>
+                      </div>
+                      <div className="relative pl-6">
+                        <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" />
+                        <h3>Google Cybersecurity Specialisation</h3>
+                        <p className="text-sm text-muted-foreground">Coursera • Jun–Jul 2025</p>
+                      </div>
+                    </section>
+                  </div>
+                )}
                 {activeView === 'skills' && <div className="p-6"><section className="space-y-4"><div className="flex flex-wrap gap-2">{['Networking', 'Basics of Python', 'API Development', 'Vulnerability Management', 'Linux System Administration', 'Pentesting', 'Project Management & Planning'].map(s => <Badge key={s} className="bg-secondary text-foreground border-border">{s}</Badge>)}</div></section></div>}
                 {activeView === 'socials' && <div className="p-6"><section className="space-y-4"><p className="text-sm text-muted-foreground">Find me online at these links:</p><div className="flex flex-wrap gap-3"><Button asChild><a href="#" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4 mr-2" /> LinkedIn</a></Button><Button variant="secondary" asChild><a href="#" target="_blank" rel="noreferrer"><Github className="h-4 w-4 mr-2" /> GitHub</a></Button><Button variant="secondary" asChild><a href="#" target="_blank" rel="noreferrer"><Globe className="h-4 w-4 mr-2" /> Website</a></Button></div></section></div>}
               </div>
