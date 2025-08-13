@@ -13,10 +13,11 @@ import { InteractiveText } from "@/components/desktop/InteractiveText";
 import { Rnd } from "react-rnd";
 
 const projectsData = [
-  { id: 'project-01', name: 'Project 01', title: 'AbsolutMess', description: 'Visual Design & UI', files: [{ name: 'TL;DR.txt', type: 'file' }, { name: 'absolutmess.com', type: 'site' }] },
-  { id: 'project-02', name: 'Project 02', title: 'E-commerce Platform', description: 'Full-Stack Development', files: [{ name: 'summary.txt', type: 'file' }, { name: 'live-demo.com', type: 'site' }] },
-  { id: 'project-03', name: 'Project 03', title: 'Portfolio Website', description: 'React & Tailwind CSS', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
-  { id: 'project-04', name: 'Project 04', title: 'Mobile App Concept', description: 'Figma & Prototyping', files: [{ name: 'notes.txt', type: 'file' }, { name: 'figma-prototype', type: 'site' }] },
+  { id: 'project-01', name: 'Enigma', title: 'Enigma', description: 'Open-source ESP32 cybersecurity toolkit (Wi-Fi, BLE, RFID testing).', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
+  { id: 'project-02', name: 'WPT', title: 'Web Penetration Testing Tool (WPT)', description: 'Advanced web app security scanner.', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
+  { id: 'project-03', name: 'ForgeVault', title: 'ForgeVault', description: 'File recovery, encryption, and analysis tool.', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
+  { id: 'project-04', name: 'Keylogger', title: 'Keylogger', description: 'Python-based Windows keystroke logger.', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
+  { id: 'project-05', name: 'Password Extractor', title: 'Password Extractor', description: 'Python script for credential and clipboard data extraction.', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
 ];
 
 const STICKY_NOTE_RECT = { x: 40, y: 50, width: 320, height: 240 };
@@ -249,7 +250,7 @@ const Index = () => {
                               <ArrowLeft className="h-4 w-4" />
                             </Button>
                             <div>
-                              <h3 className="font-semibold">{project.title} ({project.name})</h3>
+                              <h3 className="font-semibold">{project.title}</h3>
                               <p className="text-sm text-muted-foreground">{project.description}</p>
                             </div>
                           </div>
