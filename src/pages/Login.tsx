@@ -1,14 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Loader2, ArrowRight } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 
 interface LoginPageProps {
   onLogin: () => void;
 }
 
 export const LoginPage = ({ onLogin }: LoginPageProps) => {
-  const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleLoginAttempt = () => {
@@ -42,32 +40,19 @@ export const LoginPage = ({ onLogin }: LoginPageProps) => {
           className="h-28 w-28 rounded-full border-4 border-white/50 shadow-2xl mb-4"
         />
         <h1 className="text-3xl font-semibold">Chethas Dileep</h1>
-        <p className="text-sm text-white/80 mb-6">Enter password to continue</p>
+        <p className="text-sm text-white/80 mb-6">Press Enter to continue</p>
         
-        <form onSubmit={(e) => { e.preventDefault(); handleLoginAttempt(); }} className="w-64">
-          <div className="relative">
-            <Input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="bg-white/10 border-white/20 text-white placeholder:text-white/50 rounded-full h-12 pl-6 pr-14"
-              autoFocus
-            />
-            <Button 
-              type="submit"
-              size="icon"
-              className="absolute top-1/2 -translate-y-1/2 right-2 rounded-full bg-white/20 hover:bg-white/30"
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <Loader2 className="h-5 w-5 animate-spin" />
-              ) : (
-                <ArrowRight className="h-5 w-5" />
-              )}
-            </Button>
-          </div>
-        </form>
+        <Button 
+          onClick={handleLoginAttempt}
+          className="mt-4 bg-white/10 hover:bg-white/20 text-white rounded-full h-12 px-8"
+          disabled={isLoading}
+        >
+          {isLoading ? (
+            <Loader2 className="h-5 w-5 animate-spin" />
+          ) : (
+            'Enter'
+          )}
+        </Button>
       </div>
     </div>
   );
