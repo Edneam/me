@@ -436,7 +436,7 @@ const Index = () => {
             onClose={() => onClose('image2')}
             onFocus={() => onFocus('image2')}
             zIndex={zIndexFor('image2')}
-            defaultSize={{ width: 350, height: 250 }}
+            defaultSize={{ width: 350, height: 350 }}
             defaultPosition={{ x: (window.innerWidth / 2) + 120, y: (window.innerHeight / 2) + 20 }}
             contentClassName="p-0"
           >
