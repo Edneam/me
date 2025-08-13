@@ -310,7 +310,7 @@ const Index = () => {
                     <section className="space-y-6">
                       <div className="relative pl-6">
                         <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" />
-                        <h3>BCA</h3>
+                        <h3>Bachelor in Computer Application</h3>
                         <p className="text-sm text-muted-foreground">Yenepoya University, Bengaluru • Sep 2023 – Sep 2026</p>
                       </div>
                       <div className="relative pl-6">
