@@ -99,20 +99,9 @@ const Index = () => {
   type OpenableId = AppId | WindowId | 'about-splash';
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const [hasAnimatedIn, setHasAnimatedIn] = useState(false);
 
-  useEffect(() => {
-    const hasVisited = localStorage.getItem('hasVisited');
-    if (hasVisited === 'true') {
-      setIsLoggedIn(true);
-      setHasAnimatedIn(true);
-    }
-    setTimeout(() => setIsCheckingAuth(false), 200);
-  }, []);
-
   const handleLogin = () => {
-    localStorage.setItem('hasVisited', 'true');
     setIsLoggedIn(true);
   };
 
@@ -285,15 +274,6 @@ const Index = () => {
     const shuffled = allRandomImages.sort(() => 0.5 - Math.random());
     return shuffled.slice(0, 4).map(item => ({ ...item, onClick: () => console.log(`${item.label} clicked`) }));
   }, []);
-
-  if (isCheckingAuth) {
-    return (
-      <div className="min-h-screen w-full flex items-center justify-center bg-cover bg-center" style={{ backgroundImage: "url(/wallpaper.png)" }}>
-        <div className="absolute inset-0 bg-black/20 backdrop-blur-2xl" />
-        <Loader2 className="h-12 w-12 text-white animate-spin z-10" />
-      </div>
-    );
-  }
 
   if (!isLoggedIn) {
     return <LoginPage onLogin={handleLogin} />;
