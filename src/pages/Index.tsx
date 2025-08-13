@@ -357,7 +357,7 @@ const Index = () => {
                             {project.files.map(f => (
                               <button key={f.name} className="text-center group space-y-2">
                                 <div className="w-24 h-20 flex items-center justify-center">
-                                  {f.type === 'site' ? <Compass className="h-12 w-12 text-blue-500" /> : <img src="/file.png" alt="file icon" className="h-12 w-12 object-contain" />}
+                                  {f.type === 'site' ? <img src="/site.png" alt="site icon" className="h-12 w-12 object-contain" /> : <img src="/file.png" alt="file icon" className="h-12 w-12 object-contain" />}
                                 </div>
                                 <span className="text-sm text-foreground">{f.name}</span>
                               </button>
