@@ -49,10 +49,10 @@ export const SkillsView = ({ skills }: SkillsViewProps) => {
               onClick={() => handleSelectCategory(category)}
               className="group flex items-center gap-4 rounded-lg border border-border bg-card/50 p-4 text-left transition-all hover:bg-white/10 hover:border-primary/50"
             >
-              <div className="rounded-md bg-blue-500/20 p-2">
+              <div className="rounded-md bg-blue-500/20 p-2 shrink-0">
                 <Icon className="h-6 w-6 text-blue-300" />
               </div>
-              <div>
+              <div className="flex-1">
                 <h3 className="font-semibold text-foreground">{category}</h3>
               </div>
             </button>
