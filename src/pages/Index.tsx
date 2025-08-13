@@ -58,6 +58,7 @@ const STICKY_NOTE_RECT = { x: 40, y: 50, width: 260, height: 280 };
 const ICON_SIZE = { width: 100, height: 110 };
 const TOP_BAR_HEIGHT = 40;
 const DOCK_HEIGHT = 100;
+const SPOTIFY_WINDOW_SIZE = { width: 300, height: 380 };
 
 type Rect = { x: number; y: number; width: number; height: number };
 type Position = { x: number; y: number };
@@ -118,11 +119,20 @@ const Index = () => {
 
   const [zOrder, setZOrder] = useState<AppId[]>(["about"]);
   const [aboutView, setAboutView] = useState<AboutView>('about');
+  const [spotifyPosition, setSpotifyPosition] = useState<Position>();
 
-  const onOpen = (id: AppId) => {
+  const onOpen = (id: AppId, event?: React.MouseEvent<HTMLButtonElement>) => {
     if (id === 'about') {
       setAboutView('about');
     }
+
+    if (id === 'spotify' && event) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const x = rect.left + rect.width / 2 - SPOTIFY_WINDOW_SIZE.width / 2;
+      const y = rect.top - SPOTIFY_WINDOW_SIZE.height - 10; // 10px gap
+      setSpotifyPosition({ x, y });
+    }
+
     setOpen((prev) => ({ ...prev, [id]: true }));
     setZOrder((prev) => [...prev.filter((w) => w !== id), id]);
   };
@@ -469,7 +479,8 @@ const Index = () => {
             onClose={onClose}
             onFocus={onFocus}
             zIndex={zIndexFor("spotify")}
-            defaultSize={{ width: 380, height: 460 }}
+            defaultPosition={spotifyPosition}
+            defaultSize={SPOTIFY_WINDOW_SIZE}
           >
             <iframe
               title="Spotify Playlist"
@@ -485,14 +496,14 @@ const Index = () => {
 
         <Dock
           items={[
-            { id: "about", label: "About", imgSrc: "/about.ico", onClick: () => onOpen("about") },
-            { id: "projects", label: "Projects", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", onClick: () => onOpen("projects") },
-            { id: "certs", label: "Certs", imgSrc: "/certs.png", onClick: () => onOpen("certs") },
-            { id: "skills", label: "Skills", imgSrc: "/settings.png", onClick: () => onOpen("skills") },
-            { id: "education", label: "Education", imgSrc: "/edu.png", onClick: () => onOpen("education") },
-            { id: "resume", label: "Resume", imgSrc: "/resu.png", onClick: () => onOpen("resume") },
-            { id: "socials", label: "Socials", imgSrc: "/socials.png", onClick: () => onOpen("socials") },
-            { id: "spotify", label: "Spotify", imgSrc: "/spotify.ico", onClick: () => onOpen("spotify") },
+            { id: "about", label: "About", imgSrc: "/about.ico", onClick: (id) => onOpen(id as AppId) },
+            { id: "projects", label: "Projects", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", onClick: (id) => onOpen(id as AppId) },
+            { id: "certs", label: "Certs", imgSrc: "/certs.png", onClick: (id) => onOpen(id as AppId) },
+            { id: "skills", label: "Skills", imgSrc: "/settings.png", onClick: (id) => onOpen(id as AppId) },
+            { id: "education", label: "Education", imgSrc: "/edu.png", onClick: (id) => onOpen(id as AppId) },
+            { id: "resume", label: "Resume", imgSrc: "/resu.png", onClick: (id) => onOpen(id as AppId) },
+            { id: "socials", label: "Socials", imgSrc: "/socials.png", onClick: (id) => onOpen(id as AppId) },
+            { id: "spotify", label: "Spotify", imgSrc: "/spotify.ico", onClick: (id, e) => onOpen(id as AppId, e) },
             ...randomDockItems,
           ]}
         />

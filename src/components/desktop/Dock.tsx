@@ -6,7 +6,7 @@ interface DockItem {
   label: string;
   Icon?: LucideIcon;
   imgSrc?: string;
-  onClick: (id: string) => void;
+  onClick: (id: string, event?: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
 interface DockProps {
@@ -20,7 +20,8 @@ export const Dock = ({ items, withDefaults = true }: DockProps) => {
   const [hovered, setHovered] = useState<number | null>(null);
 
   const allItems = useMemo(() => {
-    return withDefaults ? [...items, { id: "_trash", label: "Trash", imgSrc: "/trash.png", onClick: () => console.log("Trash clicked") }] : items;
+    const defaultItems: DockItem[] = withDefaults ? [{ id: "_trash", label: "Trash", imgSrc: "/trash.png", onClick: (id) => console.log(`${id} clicked`) }] : [];
+    return [...items, ...defaultItems];
   }, [items, withDefaults]);
 
   const handleLeave = () => setHovered(null);
@@ -37,7 +38,7 @@ export const Dock = ({ items, withDefaults = true }: DockProps) => {
               ref={(el) => { if (el) btnRefs.current[i] = el; }}
               onMouseEnter={() => setHovered(i)}
               onMouseLeave={() => setHovered(null)}
-              onClick={() => onClick(id)}
+              onClick={(e) => onClick(id, e)}
               className="group relative flex flex-col items-center gap-1 outline-none"
               aria-label={label}
               style={{ transform: `translateY(${-lift}px)`, transition: "transform 180ms cubic-bezier(0.22,1.2,0.36,1)" }}
