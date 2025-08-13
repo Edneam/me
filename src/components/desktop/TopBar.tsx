@@ -7,15 +7,18 @@ interface TopBarProps {
 
 export const TopBar = ({ onOpen }: TopBarProps) => {
   const [currentTime, setCurrentTime] = useState('');
+  const [currentDate, setCurrentDate] = useState('');
 
   useEffect(() => {
-    const updateTime = () => {
+    const updateDateTime = () => {
       const now = new Date();
       const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const dateString = now.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
       setCurrentTime(timeString);
+      setCurrentDate(dateString);
     };
-    updateTime();
-    const intervalId = setInterval(updateTime, 1000);
+    updateDateTime();
+    const intervalId = setInterval(updateDateTime, 1000);
     return () => clearInterval(intervalId);
   }, []);
 
@@ -43,7 +46,7 @@ export const TopBar = ({ onOpen }: TopBarProps) => {
           <button aria-label="Control Center">
             <img src="/control.ico" alt="Control Center" className="h-5 w-5" />
           </button>
-          <span>{currentTime}</span>
+          <span>{currentDate} {currentTime}</span>
         </div>
       </div>
     </header>
