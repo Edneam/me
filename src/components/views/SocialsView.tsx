@@ -15,7 +15,7 @@ const socialLinks: SocialLink[] = [
   {
     id: 'linkedin',
     platform: 'LinkedIn',
-    username: 'chethas-dileep-530722211',
+    username: 'chethas-dileep',
     url: 'https://www.linkedin.com/in/chethas-dileep-530722211/',
     description: 'Connect with me for professional networking and opportunities.',
     icon: Linkedin,
