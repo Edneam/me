@@ -20,6 +20,19 @@ const projectsData = [
   { id: 'project-05', name: 'Password Extractor', title: 'Password Extractor', description: 'Python script for credential and clipboard data extraction.', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
 ];
 
+const certificationsData = [
+  {
+    title: 'Certified Penetration Tester',
+    issuer: 'Red Team Academy',
+    date: 'Jun–Jul 2025',
+  },
+  {
+    title: 'Google Cybersecurity Specialisation',
+    issuer: 'Coursera',
+    date: 'Jun–Jul 2025',
+  },
+];
+
 const STICKY_NOTE_RECT = { x: 40, y: 50, width: 320, height: 240 };
 const ICON_SIZE = { width: 100, height: 110 };
 const TOP_BAR_HEIGHT = 40;
@@ -270,19 +283,18 @@ const Index = () => {
                   </section>
                 )}
                 {activeView === 'certs' && (
-                  <div className="p-6">
-                    <section className="space-y-6">
-                      <div className="relative pl-6">
-                        <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" />
-                        <h3>Certified Penetration Tester</h3>
-                        <p className="text-sm text-muted-foreground">Red Team Academy • Jun–Jul 2025</p>
-                      </div>
-                      <div className="relative pl-6">
-                        <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" />
-                        <h3>Google Cybersecurity Specialisation</h3>
-                        <p className="text-sm text-muted-foreground">Coursera • Jun–Jul 2025</p>
-                      </div>
-                    </section>
+                  <div className="p-8 h-full overflow-y-auto">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {certificationsData.map((cert, index) => (
+                        <div key={index} className="flex items-start gap-4 p-4 rounded-lg bg-secondary/40 border border-border/50">
+                          <img src="/certs.png" alt="Certificate Icon" className="h-10 w-10 mt-1 flex-shrink-0" />
+                          <div>
+                            <h3 className="font-semibold text-base">{cert.title}</h3>
+                            <p className="text-sm text-muted-foreground">{cert.issuer} • {cert.date}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
                 {activeView === 'skills' && <div className="p-6"><section className="space-y-4"><div className="flex flex-wrap gap-2">{['Networking', 'Basics of Python', 'API Development', 'Vulnerability Management', 'Linux System Administration', 'Pentesting', 'Project Management & Planning'].map(s => <Badge key={s} className="bg-secondary text-foreground border-border">{s}</Badge>)}</div></section></div>}
