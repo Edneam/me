@@ -129,8 +129,8 @@ const Index = () => {
 
     if (id === 'spotify' && event) {
       const rect = event.currentTarget.getBoundingClientRect();
-      const x = rect.right - 120; // Move a bit right
-      const y = rect.top - SPOTIFY_WINDOW_SIZE.height + 130; // Move a bit lower
+      const x = rect.left + rect.width / 2 - SPOTIFY_WINDOW_SIZE.width / 2;
+      const y = rect.top - SPOTIFY_WINDOW_SIZE.height + 130;
       setSpotifyPosition({ x, y });
     }
 
