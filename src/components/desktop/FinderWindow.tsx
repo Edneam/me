@@ -1,6 +1,6 @@
 import { Rnd } from "react-rnd";
 import { X, Minus, Maximize2 } from "lucide-react";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface FinderWindowProps {
@@ -19,16 +19,30 @@ export const FinderWindow = ({
   id,
   title,
   children,
-  defaultPosition = { x: 180, y: 120 },
+  defaultPosition,
   defaultSize = { width: 700, height: 460 },
   zIndex = 10,
   onClose,
   onFocus,
   contentClassName,
 }: FinderWindowProps) => {
+  const [initialPosition] = useState(() => {
+    if (defaultPosition) {
+      return defaultPosition;
+    }
+    
+    const width = typeof defaultSize.width === 'number' ? defaultSize.width : 700;
+    const height = typeof defaultSize.height === 'number' ? defaultSize.height : 460;
+    
+    const x = Math.floor(Math.random() * Math.max(0, window.innerWidth - width - 40));
+    const y = Math.floor(Math.random() * Math.max(0, window.innerHeight - height - 120));
+    
+    return { x: x + 20, y: y + 40 };
+  });
+
   return (
     <Rnd
-      default={{ x: defaultPosition.x, y: defaultPosition.y, width: defaultSize.width, height: defaultSize.height }}
+      default={{ x: initialPosition.x, y: initialPosition.y, width: defaultSize.width, height: defaultSize.height }}
       minWidth={420}
       minHeight={280}
       bounds="parent"
