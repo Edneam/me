@@ -25,11 +25,13 @@ const certificationsData = [
     title: 'Certified Penetration Tester',
     issuer: 'Red Team Academy',
     date: 'Jun–Jul 2025',
+    imgSrc: '/placeholder.svg',
   },
   {
     title: 'Google Cybersecurity Specialisation',
     issuer: 'Coursera',
     date: 'Jun–Jul 2025',
+    imgSrc: '/placeholder.svg',
   },
 ];
 
@@ -284,11 +286,17 @@ const Index = () => {
                 )}
                 {activeView === 'certs' && (
                   <div className="p-8 h-full overflow-y-auto">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       {certificationsData.map((cert, index) => (
-                        <div key={index} className="flex items-start gap-4 p-4 rounded-lg bg-secondary/40 border border-border/50">
-                          <img src="/certs.png" alt="Certificate Icon" className="h-10 w-10 mt-1 flex-shrink-0" />
-                          <div>
+                        <div key={index} className="group rounded-lg overflow-hidden bg-secondary/20 border border-border/50 transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+                          <div className="aspect-video bg-muted flex items-center justify-center">
+                            <img 
+                              src={cert.imgSrc} 
+                              alt={`${cert.title} preview`} 
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <div className="p-4">
                             <h3 className="font-semibold text-base">{cert.title}</h3>
                             <p className="text-sm text-muted-foreground">{cert.issuer} • {cert.date}</p>
                           </div>
