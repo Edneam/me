@@ -176,7 +176,8 @@ const Index = () => {
                   {sidebarFavorites.map((item) => (
                     <li 
                       key={item.name}
-                      className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90"
+                      onClick={() => { if (item.id !== 'trash') { onOpen(item.id as AppId) } }}
+                      className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-secondary/60 cursor-pointer"
                     >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
@@ -215,7 +216,8 @@ const Index = () => {
                   {sidebarFavorites.map((item) => (
                     <li 
                       key={item.name}
-                      className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90"
+                      onClick={() => { if (item.id !== 'trash') { onOpen(item.id as AppId) } }}
+                      className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-secondary/60 cursor-pointer"
                     >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
@@ -334,7 +336,8 @@ const Index = () => {
                   {sidebarFavorites.map((item) => (
                     <li 
                       key={item.name}
-                      className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90"
+                      onClick={() => { if (item.id !== 'trash') { onOpen(item.id as AppId) } }}
+                      className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-secondary/60 cursor-pointer"
                     >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
