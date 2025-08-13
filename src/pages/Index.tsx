@@ -1,5 +1,5 @@
 import { useMemo, useState, useRef, useEffect } from "react";
-import { Folder, FileText, User, Github, Linkedin, Globe, Trash2, GraduationCap, X } from "lucide-react";
+import { Folder, FileText, User, Github, Linkedin, Globe, Trash2, GraduationCap, X, Compass } from "lucide-react";
 import { DesktopIcon } from "@/components/desktop/DesktopIcon";
 import { FinderWindow } from "@/components/desktop/FinderWindow";
 import { Dock } from "@/components/desktop/Dock";
@@ -292,10 +292,10 @@ const Index = () => {
                   {sidebarFavorites.map((item) => (
                     <li 
                       key={item.name}
-                      onClick={() => { if (item.id !== 'trash') { onOpen(item.id as AppId) } }}
+                      onClick={() => { if (item.id !== 'trash') { setAboutView(item.id as AboutView) } }}
                       className={cn(
                         "flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-secondary/60 cursor-pointer",
-                        aboutView === item.id && "bg-secondary/80"
+                        aboutView === item.id && "bg-secondary font-semibold"
                       )}
                     >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
@@ -392,11 +392,14 @@ const Index = () => {
                 </div>
                 <div className="p-6 grid grid-cols-2 gap-8 place-items-center content-start">
                   {activeProject.files.map((file) => {
-                    const iconSrc = file.type === 'site' ? '/site.png' : '/file.png';
                     return (
                       <button key={file.name} className="text-center group space-y-2">
                         <div className="w-24 h-20 flex items-center justify-center">
-                          <img src={iconSrc} alt="file icon" className="h-12 w-12 object-contain" />
+                          {file.type === 'site' ? (
+                            <Compass className="h-12 w-12 text-blue-500" />
+                          ) : (
+                            <img src="/file.png" alt="file icon" className="h-12 w-12 object-contain" />
+                          )}
                         </div>
                         <span className="text-sm text-foreground">{file.name}</span>
                       </button>
