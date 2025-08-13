@@ -93,9 +93,10 @@ const generateRandomPosition = (existingPositions: Position[]): Position => {
 
 const Index = () => {
   type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials";
-  type WindowId = "finder" | "spotify";
+  type WindowId = "finder" | "spotify" | "aboutText" | "image1" | "image2";
+  type OpenableId = AppId | WindowId | 'about-splash';
 
-  const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false });
+  const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false, aboutText: false, image1: false, image2: false });
   const [activeView, setActiveView] = useState<AppId>('about');
   const [zOrder, setZOrder] = useState<WindowId[]>([]);
   const [spotifyPosition, setSpotifyPosition] = useState<Position>({ x: 100, y: 100 });
@@ -104,6 +105,9 @@ const Index = () => {
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [isSpotifyLoading, setIsSpotifyLoading] = useState(false);
 
+  const aboutTextRef = useRef<Rnd | null>(null);
+  const image1Ref = useRef<Rnd | null>(null);
+  const image2Ref = useRef<Rnd | null>(null);
   const finderRef = useRef<Rnd | null>(null);
   const spotifyRef = useRef<Rnd | null>(null);
   const dockRef = useRef<HTMLDivElement | null>(null);
@@ -133,6 +137,20 @@ const Index = () => {
         return;
       }
 
+      if (openWindows.aboutText) {
+        const aboutNodes = [
+          aboutTextRef.current?.resizableElement?.current,
+          image1Ref.current?.resizableElement?.current,
+          image2Ref.current?.resizableElement?.current,
+          spotifyRef.current?.resizableElement?.current,
+        ];
+        const isClickInsideAbout = aboutNodes.some(node => node && node.contains(target));
+        if (!isClickInsideAbout) {
+          onClose('aboutText');
+        }
+        return;
+      }
+
       if (openWindows.spotify) {
         const spotifyNode = spotifyRef.current?.resizableElement?.current;
         if (spotifyNode && !spotifyNode.contains(target)) {
@@ -145,8 +163,17 @@ const Index = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [openWindows]);
 
-  const onOpen = (id: AppId | WindowId, event?: React.MouseEvent<HTMLButtonElement>) => {
-    if (id === 'spotify') {
+  const onOpen = (id: OpenableId, event?: React.MouseEvent<HTMLButtonElement>) => {
+    if (id === 'about-splash') {
+      setSpotifySrc("https://open.spotify.com/embed/track/2X485T9Z5Ly0xyaghN73ed?utm_source=generator&theme=0");
+      setIsSpotifyLoading(true);
+      setSpotifyPosition({ x: (window.innerWidth / 2) - 160, y: (window.innerHeight / 2) + 100 });
+      setOpenWindows(prev => ({ ...prev, aboutText: true, image1: true, image2: true, spotify: true }));
+      onFocus('aboutText');
+      onFocus('image1');
+      onFocus('image2');
+      onFocus('spotify');
+    } else if (id === 'spotify') {
       if (event) {
         const rect = event.currentTarget.getBoundingClientRect();
         setSpotifyPosition({ x: rect.left + rect.width / 2 - SPOTIFY_WINDOW_SIZE.width / 2, y: rect.top - SPOTIFY_WINDOW_SIZE.height + 130 });
@@ -167,8 +194,13 @@ const Index = () => {
   };
 
   const onClose = (id: WindowId) => {
-    setOpenWindows(prev => ({ ...prev, [id]: false }));
-    setZOrder(prev => prev.filter(w => w !== id));
+    if (id === 'aboutText' || id === 'image1' || id === 'image2') {
+      setOpenWindows(prev => ({ ...prev, aboutText: false, image1: false, image2: false, spotify: false }));
+      setZOrder(prev => prev.filter(w => !['aboutText', 'image1', 'image2', 'spotify'].includes(w)));
+    } else {
+      setOpenWindows(prev => ({ ...prev, [id]: false }));
+      setZOrder(prev => prev.filter(w => w !== id));
+    }
   };
 
   const onFocus = (id: WindowId) => setZOrder(prev => [...prev.filter(w => w !== id), id]);
@@ -238,7 +270,7 @@ const Index = () => {
         <InteractiveText text="portfolio." className="text-9xl font-serif italic text-foreground select-none" />
       </div>
       <div className="relative h-screen w-full">
-        {desktopIcons.map((it) => <DesktopIcon key={it.id} id={it.id} label={it.label} imgSrc={it.imgSrc} defaultPosition={it.pos} onOpen={() => onOpen(it.id)} />)}
+        {desktopIcons.map((it) => <DesktopIcon key={it.id} id={it.id} label={it.label} imgSrc={it.imgSrc} defaultPosition={it.pos} onOpen={() => onOpen(it.id === 'about' ? 'about-splash' : it.id)} />)}
         <StickyNote />
 
         {openWindows.finder && (
@@ -361,6 +393,55 @@ const Index = () => {
                 {activeView === 'socials' && <div className="p-6"><section className="space-y-4"><p className="text-sm text-muted-foreground">Find me online at these links:</p><div className="flex flex-wrap gap-3"><Button variant="ghost" asChild><a href="#" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4 mr-2" /> LinkedIn</a></Button><Button variant="ghost" asChild><a href="#" target="_blank" rel="noreferrer"><Github className="h-4 w-4 mr-2" /> GitHub</a></Button><Button variant="ghost" asChild><a href="#" target="_blank" rel="noreferrer"><Globe className="h-4 w-4 mr-2" /> Website</a></Button></div></section></div>}
               </div>
             </div>
+          </FinderWindow>
+        )}
+
+        {openWindows.aboutText && (
+          <FinderWindow
+            ref={aboutTextRef}
+            id="aboutText"
+            onClose={() => onClose('aboutText')}
+            onFocus={() => onFocus('aboutText')}
+            zIndex={zIndexFor('aboutText')}
+            defaultSize={{ width: 500, height: 300 }}
+            defaultPosition={{ x: (window.innerWidth / 2) - 450, y: (window.innerHeight / 2) - 150 }}
+          >
+            <div className="p-6">
+              <article className="prose prose-invert max-w-none">
+                <h2>Hello! 👋</h2>
+                <p>Enthusiastic entry-level penetration tester with certifications in networking, penetration testing, and vulnerability management. Completed Google Cybersecurity course and Penetration Tester certification. Strong communicator with an analytical mindset, eager to contribute to securing IT environments.</p>
+              </article>
+            </div>
+          </FinderWindow>
+        )}
+
+        {openWindows.image1 && (
+          <FinderWindow
+            ref={image1Ref}
+            id="image1"
+            onClose={() => onClose('image1')}
+            onFocus={() => onFocus('image1')}
+            zIndex={zIndexFor('image1')}
+            defaultSize={{ width: 350, height: 250 }}
+            defaultPosition={{ x: (window.innerWidth / 2) + 60, y: (window.innerHeight / 2) - 200 }}
+            contentClassName="p-0"
+          >
+            <img src="/img1.jpg" alt="Image 1" className="w-full h-full object-cover" />
+          </FinderWindow>
+        )}
+
+        {openWindows.image2 && (
+          <FinderWindow
+            ref={image2Ref}
+            id="image2"
+            onClose={() => onClose('image2')}
+            onFocus={() => onFocus('image2')}
+            zIndex={zIndexFor('image2')}
+            defaultSize={{ width: 350, height: 400 }}
+            defaultPosition={{ x: (window.innerWidth / 2) + 120, y: (window.innerHeight / 2) + 20 }}
+            contentClassName="p-0"
+          >
+            <img src="/img2.jpg" alt="Image 2" className="w-full h-full object-cover" />
           </FinderWindow>
         )}
 
