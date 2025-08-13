@@ -59,7 +59,7 @@ const STICKY_NOTE_RECT = { x: 40, y: 50, width: 260, height: 280 };
 const ICON_SIZE = { width: 100, height: 110 };
 const TOP_BAR_HEIGHT = 40;
 const DOCK_HEIGHT = 100;
-const SPOTIFY_WINDOW_SIZE = { width: 300, height: 300 };
+const SPOTIFY_WINDOW_SIZE = { width: 320, height: 300 };
 
 type Rect = { x: number; y: number; width: number; height: number };
 type Position = { x: number; y: number };
@@ -481,7 +481,7 @@ const Index = () => {
               width: SPOTIFY_WINDOW_SIZE.width,
               height: SPOTIFY_WINDOW_SIZE.height,
             }}
-            minWidth={300}
+            minWidth={320}
             minHeight={300}
             bounds="parent"
             style={{ zIndex: zIndexFor("spotify") }}
