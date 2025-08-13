@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Folder, FileText, User, Github, Linkedin, Globe, Trash2, GraduationCap } from "lucide-react";
+import { Folder, FileText, User, Github, Linkedin, Globe, Trash2, GraduationCap, X } from "lucide-react";
 import { DesktopIcon } from "@/components/desktop/DesktopIcon";
 import { FinderWindow } from "@/components/desktop/FinderWindow";
 import { Dock } from "@/components/desktop/Dock";
@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { InteractiveText } from "@/components/desktop/InteractiveText";
+import { Rnd } from "react-rnd";
 
 const projectsData = [
   {
@@ -473,15 +474,27 @@ const Index = () => {
         )}
 
         {open.spotify && (
-          <FinderWindow
-            id="spotify"
-            title="vibey hindi"
-            onClose={onClose}
-            onFocus={onFocus}
-            zIndex={zIndexFor("spotify")}
-            defaultPosition={spotifyPosition}
-            defaultSize={SPOTIFY_WINDOW_SIZE}
+          <Rnd
+            default={{
+              x: spotifyPosition?.x ?? 100,
+              y: spotifyPosition?.y ?? 100,
+              width: SPOTIFY_WINDOW_SIZE.width,
+              height: SPOTIFY_WINDOW_SIZE.height,
+            }}
+            minWidth={300}
+            minHeight={300}
+            bounds="parent"
+            style={{ zIndex: zIndexFor("spotify") }}
+            onMouseDown={() => onFocus("spotify")}
+            className="glass-panel rounded-lg shadow-xl border overflow-hidden group"
           >
+            <button
+              onClick={() => onClose("spotify")}
+              className="absolute top-2 right-2 z-10 h-5 w-5 bg-red-500 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity"
+              aria-label="Close Spotify"
+            >
+              <X size={14} />
+            </button>
             <iframe
               title="Spotify Playlist"
               src="https://open.spotify.com/embed/playlist/37i9dQZF1DX0XUfTFmNBRM?utm_source=generator&theme=0"
@@ -491,7 +504,7 @@ const Index = () => {
               loading="lazy"
               className="rounded-md"
             ></iframe>
-          </FinderWindow>
+          </Rnd>
         )}
 
         <Dock
