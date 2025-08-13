@@ -56,11 +56,10 @@ export const StickyNote = () => {
         <div className="mb-2 font-semibold">To‑Do</div>
         <ul className="text-sm space-y-1 list-disc list-inside">
           <li>Ship this portfolio</li>
-          <li>Drink water</li>
+          <li>Drink Black Coffee</li>
           <li>Update projects</li>
-          <li>Create new case study</li>
           <li>Explore new tools</li>
-          <li>Girlfriend</li>
+          <li>My Girlfriend</li>
           <li>69 seconds of thinking</li>
         </ul>
       </div>
