@@ -13,6 +13,7 @@ import { Rnd } from "react-rnd";
 import { SkillsView } from "@/components/views/SkillsView";
 import { SocialsView } from "@/components/views/SocialsView";
 import { Spotlight } from "@/components/desktop/Spotlight";
+import { SecureDeletionView } from "@/components/views/SecureDeletionView";
 
 const projectsData = [
   { id: 'project-01', name: 'Enigma', title: 'Enigma', description: 'An open-source, portable cybersecurity toolkit built on ESP32 for ethical wireless security testing. Supports Wi-Fi monitoring, iPhone BLE spamming, RFID/NFC access control, and real-time CLI control for researchers and students.', files: [{ name: 'README.md', type: 'file' }, { name: 'https://github.com/Akashcp111/Enigma', type: 'site' }] },
@@ -94,10 +95,10 @@ const generateRandomPosition = (existingPositions: Position[]): Position => {
 
 const Index = () => {
   type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials";
-  type WindowId = "finder" | "spotify" | "aboutText" | "image1" | "image2" | "readme";
+  type WindowId = "finder" | "spotify" | "aboutText" | "image1" | "image2" | "readme" | "secure-delete";
   type OpenableId = AppId | WindowId | 'about-splash';
 
-  const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false, aboutText: false, image1: false, image2: false, readme: false });
+  const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false, aboutText: false, image1: false, image2: false, readme: false, "secure-delete": false });
   const [activeView, setActiveView] = useState<AppId>('about');
   const [zOrder, setZOrder] = useState<WindowId[]>([]);
   const [spotifyPosition, setSpotifyPosition] = useState<Position>({ x: 100, y: 100 });
@@ -113,6 +114,7 @@ const Index = () => {
   const finderRef = useRef<Rnd | null>(null);
   const spotifyRef = useRef<Rnd | null>(null);
   const readmeRef = useRef<Rnd | null>(null);
+  const secureDeleteRef = useRef<Rnd | null>(null);
   const dockRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -189,6 +191,9 @@ const Index = () => {
       setIsSpotifyLoading(true);
       setOpenWindows(prev => ({ ...prev, spotify: true }));
       onFocus('spotify');
+    } else if (id === 'secure-delete') {
+      setOpenWindows(prev => ({ ...prev, 'secure-delete': true }));
+      onFocus('secure-delete');
     } else {
       setActiveView(id as AppId);
       setOpenWindows(prev => ({ ...prev, finder: true }));
@@ -251,6 +256,11 @@ const Index = () => {
         id: 'spotify',
         name: 'Open Spotify',
         action: () => onOpen('spotify'),
+    },
+    {
+        id: 'secure-delete',
+        name: 'Open Secure Deletion Chamber',
+        action: () => onOpen('secure-delete'),
     }
   ];
 
@@ -414,6 +424,20 @@ const Index = () => {
           </FinderWindow>
         )}
 
+        {openWindows['secure-delete'] && (
+          <FinderWindow
+            ref={secureDeleteRef}
+            id="secure-delete"
+            onClose={() => onClose('secure-delete')}
+            onFocus={() => onFocus('secure-delete')}
+            zIndex={zIndexFor('secure-delete')}
+            defaultSize={{ width: 640, height: 420 }}
+            contentClassName="p-0"
+          >
+            <SecureDeletionView />
+          </FinderWindow>
+        )}
+
         {openWindows.aboutText && (
           <FinderWindow
             ref={aboutTextRef}
@@ -522,7 +546,8 @@ const Index = () => {
           { id: "socials", label: "Socials", imgSrc: "/socials.png", onClick: (id) => onOpen(id as AppId) },
           { id: "spotify", label: "Spotify", imgSrc: "/spot.ico", onClick: (id, e) => onOpen(id as WindowId, e) },
           ...randomDockItems,
-        ]} />
+          { id: "secure-delete", label: "Secure Deletion", imgSrc: "/trash.png", onClick: (id) => onOpen(id as WindowId) },
+        ]} withDefaults={false} />
         
         <div className="absolute bottom-28 left-1/2 -translate-x-1/2 text-xs text-muted-foreground/80 pointer-events-none">
           Press <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
