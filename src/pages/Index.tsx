@@ -14,11 +14,11 @@ import { SkillsView } from "@/components/views/SkillsView";
 import { Spotlight } from "@/components/desktop/Spotlight";
 
 const projectsData = [
-  { id: 'project-01', name: 'Enigma', title: 'Enigma', description: 'An open-source, portable cybersecurity toolkit built on ESP32 for ethical wireless security testing. Supports Wi-Fi monitoring, iPhone BLE spamming, RFID/NFC access control, and real-time CLI control for researchers and students.', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
-  { id: 'project-02', name: 'WPT', title: 'Web Penetration Testing Tool (WPT)', description: 'A comprehensive web application security scanner. Performs DNS enumeration, SSL/TLS analysis, WAF detection, API endpoint discovery, JavaScript and cookie security analysis, and form validation testing for vulnerability identification.', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
-  { id: 'project-03', name: 'ForgeVault', title: 'ForgeVault', description: 'A production-level CLI tool for secure file management. Offers automated file recovery, SHA-256 encryption/decryption, and detailed file metadata analysis, with robust error handling and logging.', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
-  { id: 'project-04', name: 'Keylogger', title: 'Keylogger', description: 'Python-based Windows keylogger capturing keystrokes, storing them in obfuscated logs, and emailing the results. Conceals activity by showing a benign image while running in the background.', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
-  { id: 'project-05', name: 'Password Extractor', title: 'Password Extractor', description: 'Python script for extracting saved browser credentials, system info, and clipboard data on Windows. Encrypts and sends reports to a trusted email before securely deleting traces.', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
+  { id: 'project-01', name: 'Enigma', title: 'Enigma', description: 'An open-source, portable cybersecurity toolkit built on ESP32 for ethical wireless security testing. Supports Wi-Fi monitoring, iPhone BLE spamming, RFID/NFC access control, and real-time CLI control for researchers and students.', files: [{ name: 'README.md', type: 'file' }, { name: 'https://github.com/Akashcp111/Enigma', type: 'site' }] },
+  { id: 'project-02', name: 'WPT', title: 'Web Penetration Testing Tool (WPT)', description: 'A comprehensive web application security scanner. Performs DNS enumeration, SSL/TLS analysis, WAF detection, API endpoint discovery, JavaScript and cookie security analysis, and form validation testing for vulnerability identification.', files: [{ name: 'README.md', type: 'file' }, { name: 'https://github.com/Dawn-Fighter/WPT', type: 'site' }] },
+  { id: 'project-03', name: 'ForgeVault', title: 'ForgeVault', description: 'A production-level CLI tool for secure file management. Offers automated file recovery, SHA-256 encryption/decryption, and detailed file metadata analysis, with robust error handling and logging.', files: [{ name: 'README.md', type: 'file' }, { name: 'https://github.com/Dawn-Fighter/Forgecrypt', type: 'site' }] },
+  { id: 'project-04', name: 'Keylogger', title: 'Keylogger', description: 'Python-based Windows keylogger capturing keystrokes, storing them in obfuscated logs, and emailing the results. Conceals activity by showing a benign image while running in the background.', files: [{ name: 'README.md', type: 'file' }, { name: 'https://github.com/Dawn-Fighter/pass_ex', type: 'site' }] },
+  { id: 'project-05', name: 'Password Extractor', title: 'Password Extractor', description: 'Python script for extracting saved browser credentials, system info, and clipboard data on Windows. Encrypts and sends reports to a trusted email before securely deleting traces.', files: [{ name: 'README.md', type: 'file' }, { name: 'https://github.com/Dawn-Fighter/pass_ex', type: 'site' }] },
 ];
 
 const certificationsData = [
@@ -364,17 +364,19 @@ const Index = () => {
                                 key={f.name}
                                 className="text-center group space-y-2"
                                 onClick={() => {
-                                  if (f.name === 'README.md') {
+                                  if (f.type === 'file') {
                                     setReadmeContent({ title: project.title, description: project.description });
                                     setOpenWindows(prev => ({ ...prev, readme: true }));
                                     onFocus('readme');
+                                  } else if (f.type === 'site') {
+                                    window.open(f.name, '_blank', 'noreferrer');
                                   }
                                 }}
                               >
                                 <div className="w-24 h-20 flex items-center justify-center">
                                   {f.type === 'site' ? <img src="/site.png" alt="site icon" className="h-12 w-12 object-contain" /> : <img src="/file.png" alt="file icon" className="h-12 w-12 object-contain" />}
                                 </div>
-                                <span className="text-sm text-foreground">{f.name}</span>
+                                <span className="text-sm text-foreground">{f.type === 'site' ? 'View on GitHub' : f.name}</span>
                               </button>
                             ))}
                           </div>
