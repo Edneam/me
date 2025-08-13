@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 import { InteractiveText } from "@/components/desktop/InteractiveText";
 import { Rnd } from "react-rnd";
 import { SkillsView } from "@/components/views/SkillsView";
-import { Spotlight, Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/desktop/Spotlight";
+import { Spotlight } from "@/components/desktop/Spotlight";
 import { FinderCommand } from "@/components/desktop/FinderCommand";
 
 const projectsData = [
@@ -200,6 +200,19 @@ const Index = () => {
     { id: 'socials', name: 'Socials', icon: Globe },
   ];
 
+  const spotlightCommands = [
+    ...sidebarItems.map(item => ({
+        id: item.id,
+        name: item.name,
+        action: () => onOpen(item.id as AppId),
+    })),
+    {
+        id: 'spotify',
+        name: 'Open Spotify',
+        action: () => onOpen('spotify'),
+    }
+  ];
+
   const randomDockItems = useMemo(() => {
     const allRandomImages = [
       { id: 'rand1', label: 'App 1', imgSrc: '/random/YtLyrfz2kFN2QhkzBWG6TrATw.png' }, { id: 'rand2', label: 'App 2', imgSrc: '/random/VeljykK560qBRDkQkYyhx8ChI.png' },
@@ -361,37 +374,7 @@ const Index = () => {
         </div>
       </div>
 
-      <Spotlight open={spotlightOpen} onOpenChange={setSpotlightOpen}>
-        <CommandInput placeholder="Type a command or search..." />
-        <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandGroup heading="Navigation">
-            {sidebarItems.map((item) => (
-              <CommandItem
-                key={item.id}
-                onSelect={() => {
-                  onOpen(item.id);
-                  setSpotlightOpen(false);
-                }}
-              >
-                <item.icon className="mr-2 h-4 w-4" />
-                <span>{item.name}</span>
-              </CommandItem>
-            ))}
-          </CommandGroup>
-          <CommandGroup heading="Actions">
-              <CommandItem
-                onSelect={() => {
-                  onOpen('spotify');
-                  setSpotlightOpen(false);
-                }}
-              >
-                <Music className="mr-2 h-4 w-4" />
-                <span>Open Spotify</span>
-              </CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </Spotlight>
+      <Spotlight open={spotlightOpen} onOpenChange={setSpotlightOpen} commands={spotlightCommands} />
     </div>
   );
 };
