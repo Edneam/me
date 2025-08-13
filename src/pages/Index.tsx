@@ -303,7 +303,7 @@ const Index = () => {
                   ))}
                 </nav>
               </aside>
-              <div className="flex-1">
+              <div className="flex-1 overflow-y-auto">
                 {activeView === 'about' && <div className="p-6"><article className="prose prose-invert max-w-none"><h2>Hello! 👋</h2><p>Enthusiastic entry-level penetration tester with certifications in networking, penetration testing, and vulnerability management. Completed Google Cybersecurity course and Penetration Tester certification. Strong communicator with an analytical mindset, eager to contribute to securing IT environments.</p></article></div>}
                 {activeView === 'education' && (
                   <div className="p-6">
@@ -323,24 +323,24 @@ const Index = () => {
                 )}
                 {activeView === 'resume' && <div className="h-full w-full p-1"><iframe title="Resume" src="/Chethas-CV.pdf" className="w-full h-full rounded-md" /></div>}
                 {activeView === 'projects' && (
-                  <section className="h-full">
+                  <section className="h-full overflow-y-auto">
                     {!drilledDownProjectId ? (
-                      <div className="p-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                      <div className="p-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
                         {projectsData.map(p => (
                           <button 
                             key={p.id} 
                             onClick={() => setDrilledDownProjectId(p.id)} 
-                            className="text-center group space-y-1 flex flex-col items-center"
+                            className="text-center group space-y-2 flex flex-col items-center"
                             aria-label={`Open project ${p.name}`}
                           >
-                            <div className="w-16 h-14 flex items-center justify-center">
+                            <div className="w-20 h-16 flex items-center justify-center">
                               <img 
                                 src="/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" 
                                 alt="folder icon" 
-                                className="h-10 w-10 object-contain group-hover:scale-105 transition-transform" 
+                                className="h-12 w-12 object-contain group-hover:scale-105 transition-transform" 
                               />
                             </div>
-                            <span className="text-xs text-foreground rounded px-1 py-0.5 bg-transparent group-hover:bg-[hsl(var(--selection))] group-hover:text-[hsl(var(--selection-foreground))] transition-colors">
+                            <span className="text-sm text-foreground rounded px-2 py-0.5 bg-transparent group-hover:bg-[hsl(var(--selection))] group-hover:text-[hsl(var(--selection-foreground))] transition-colors">
                               {p.name}
                             </span>
                           </button>
@@ -359,7 +359,7 @@ const Index = () => {
                               <h3 className="font-semibold">{project.title}</h3>
                             </div>
                           </div>
-                          <div className="p-6 grid grid-cols-2 gap-8 place-items-center content-start flex-1">
+                          <div className="p-6 grid grid-cols-2 gap-8 place-items-center content-start flex-1 overflow-y-auto">
                             {project.files.map(f => (
                               <button
                                 key={f.name}
@@ -387,8 +387,8 @@ const Index = () => {
                   </section>
                 )}
                 {activeView === 'certs' && (
-                  <div className="p-6 h-full">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="p-6 h-full overflow-y-auto">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       {certificationsData.map((cert, index) => (
                         <div key={index} className="group rounded-lg overflow-hidden border border-white/10 transition-transform duration-300 hover:scale-105 hover:shadow-xl hover:border-white/20">
                           <div className="aspect-video bg-black/10 flex items-center justify-center">
@@ -398,9 +398,9 @@ const Index = () => {
                               className="w-full h-full object-cover"
                             />
                           </div>
-                          <div className="p-3">
-                            <h3 className="font-semibold text-sm">{cert.title}</h3>
-                            <p className="text-xs text-muted-foreground">{cert.date}</p>
+                          <div className="p-4">
+                            <h3 className="font-semibold text-base">{cert.title}</h3>
+                            <p className="text-sm text-muted-foreground">{cert.date}</p>
                           </div>
                         </div>
                       ))}
@@ -503,9 +503,11 @@ const Index = () => {
             zIndex={zIndexFor('readme')}
             defaultSize={{ width: 500, height: 300 }}
           >
-            <div className="p-4">
-              <h2 className="text-lg font-bold mb-2">{readmeContent.title}</h2>
-              <p className="text-sm text-muted-foreground">{readmeContent.description}</p>
+            <div className="p-6">
+              <article className="prose prose-invert max-w-none">
+                <h2>{readmeContent.title}</h2>
+                <p>{readmeContent.description}</p>
+              </article>
             </div>
           </FinderWindow>
         )}

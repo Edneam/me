@@ -80,7 +80,7 @@ export const FinderWindow = forwardRef<Rnd, FinderWindowProps>(({
         </header>
 
         {/* Window Content */}
-        <main className={cn("flex-1 overflow-hidden bg-transparent", contentClassName)}>
+        <main className={cn("flex-1 overflow-auto bg-transparent", contentClassName)}>
           {children}
         </main>
       </div>
