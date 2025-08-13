@@ -1,5 +1,5 @@
 import { useMemo, useState, useRef, useEffect } from "react";
-import { Folder, FileText, User, Github, Linkedin, Globe, Trash2, GraduationCap, X, Compass, Star, Settings } from "lucide-react";
+import { Folder, FileText, User, Github, Linkedin, Globe, Trash2, GraduationCap, X, Compass, Star, Settings, ArrowLeft } from "lucide-react";
 import { DesktopIcon } from "@/components/desktop/DesktopIcon";
 import { FinderWindow } from "@/components/desktop/FinderWindow";
 import { Dock } from "@/components/desktop/Dock";
@@ -68,10 +68,16 @@ const Index = () => {
   const [activeView, setActiveView] = useState<AppId>('about');
   const [zOrder, setZOrder] = useState<WindowId[]>([]);
   const [spotifyPosition, setSpotifyPosition] = useState<Position>();
-  const [activeProjectId, setActiveProjectId] = useState(projectsData[0].id);
+  const [drilledDownProjectId, setDrilledDownProjectId] = useState<string | null>(null);
 
   const spotifyRef = useRef<Rnd | null>(null);
   const dockRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (activeView !== 'projects') {
+      setDrilledDownProjectId(null);
+    }
+  }, [activeView]);
 
   useEffect(() => {
     if (!openWindows.spotify) return;
@@ -146,8 +152,6 @@ const Index = () => {
     { id: 'socials', name: 'Socials', icon: Globe },
   ];
 
-  const activeProject = useMemo(() => projectsData.find(p => p.id === activeProjectId) || projectsData[0], [activeProjectId]);
-
   const randomDockItems = useMemo(() => {
     const allRandomImages = [
       { id: 'rand1', label: 'App 1', imgSrc: '/random/YtLyrfz2kFN2QhkzBWG6TrATw.png' }, { id: 'rand2', label: 'App 2', imgSrc: '/random/VeljykK560qBRDkQkYyhx8ChI.png' },
@@ -196,7 +200,59 @@ const Index = () => {
                 {activeView === 'about' && <div className="p-6"><article className="prose prose-invert max-w-none"><h2>Hello! 👋</h2><p>I'm a multidisciplinary creator who loves building delightful digital experiences. This portfolio mimics a macOS desktop—drag icons, open windows, and explore.</p><p>I focus on clean interfaces, smooth motion, and a premium feel. Have a look around and reach out if you'd like to collaborate.</p></article></div>}
                 {activeView === 'education' && <div className="p-6"><section className="space-y-6"><div className="relative pl-6"><span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" /><h3>M.S. in Design</h3><p className="text-sm text-muted-foreground">University Name • 2022 – 2024</p></div><div className="relative pl-6"><span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" /><h3>B.S. in Computer Science</h3><p className="text-sm text-muted-foreground">University Name • 2018 – 2022</p></div></section></div>}
                 {activeView === 'resume' && <div className="h-full w-full p-1"><iframe title="Resume" src="/resume.pdf" className="w-full h-full rounded-md" /></div>}
-                {activeView === 'projects' && <section className="flex h-full"><aside className="w-56 bg-card border-r border-border p-2 rounded-bl-md"><div className="text-xs uppercase tracking-wider text-muted-foreground mt-4 mb-2 px-2">Projects</div><ul className="space-y-1">{projectsData.map(p => <li key={p.id} onClick={() => setActiveProjectId(p.id)} className={cn("flex items-center gap-2 px-2 py-1 rounded text-foreground cursor-pointer", activeProjectId === p.id ? 'bg-secondary font-semibold' : 'hover:bg-secondary/60 font-medium')}><Folder className="h-4 w-4 text-muted-foreground" /><span className="text-sm">{p.name}</span></li>)}</ul></aside><div className="flex-1"><div className="px-6 py-4 border-b border-border"><h3>{activeProject.title} ({activeProject.name})</h3><p className="text-sm text-muted-foreground">{activeProject.description}</p></div><div className="p-6 grid grid-cols-2 gap-8 place-items-center content-start">{activeProject.files.map(f => <button key={f.name} className="text-center group space-y-2"><div className="w-24 h-20 flex items-center justify-center">{f.type === 'site' ? <Compass className="h-12 w-12 text-blue-500" /> : <img src="/file.png" alt="file icon" className="h-12 w-12 object-contain" />}</div><span className="text-sm text-foreground">{f.name}</span></button>)}</div></div></section>}
+                {activeView === 'projects' && (
+                  <section className="h-full overflow-y-auto">
+                    {!drilledDownProjectId ? (
+                      <div className="p-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
+                        {projectsData.map(p => (
+                          <button 
+                            key={p.id} 
+                            onClick={() => setDrilledDownProjectId(p.id)} 
+                            className="text-center group space-y-2 flex flex-col items-center"
+                            aria-label={`Open project ${p.name}`}
+                          >
+                            <div className="w-24 h-20 flex items-center justify-center">
+                              <img 
+                                src="/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" 
+                                alt="folder icon" 
+                                className="h-16 w-16 object-contain group-hover:scale-105 transition-transform" 
+                              />
+                            </div>
+                            <span className="text-sm text-foreground rounded px-2 py-0.5 bg-transparent group-hover:bg-[hsl(var(--selection))] group-hover:text-[hsl(var(--selection-foreground))] transition-colors">
+                              {p.name}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    ) : (() => {
+                      const project = projectsData.find(p => p.id === drilledDownProjectId);
+                      if (!project) return null;
+                      return (
+                        <div className="h-full flex flex-col">
+                          <div className="px-4 py-2 border-b border-border flex items-center gap-2 shrink-0">
+                            <Button variant="ghost" size="icon" onClick={() => setDrilledDownProjectId(null)} aria-label="Go back to projects">
+                              <ArrowLeft className="h-4 w-4" />
+                            </Button>
+                            <div>
+                              <h3 className="font-semibold">{project.title} ({project.name})</h3>
+                              <p className="text-sm text-muted-foreground">{project.description}</p>
+                            </div>
+                          </div>
+                          <div className="p-6 grid grid-cols-2 gap-8 place-items-center content-start flex-1 overflow-y-auto">
+                            {project.files.map(f => (
+                              <button key={f.name} className="text-center group space-y-2">
+                                <div className="w-24 h-20 flex items-center justify-center">
+                                  {f.type === 'site' ? <Compass className="h-12 w-12 text-blue-500" /> : <img src="/file.png" alt="file icon" className="h-12 w-12 object-contain" />}
+                                </div>
+                                <span className="text-sm text-foreground">{f.name}</span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })()}
+                  </section>
+                )}
                 {activeView === 'certs' && <div className="p-6"><section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{[1, 2, 3].map(i => <div key={i} className="glass-panel rounded-lg p-3 flex flex-col gap-3"><img src="/placeholder.svg" alt={`Certificate ${i}`} className="w-full aspect-video object-cover rounded" loading="lazy" /><div className="flex items-center justify-between"><span className="font-medium">Certificate ${i}</span><Button size="sm" variant="secondary" asChild><a href="#" download>Download</a></Button></div></div>)}</section></div>}
                 {activeView === 'skills' && <div className="p-6"><section className="space-y-4"><div className="flex flex-wrap gap-2">{['React', 'TypeScript', 'Tailwind', 'Figma', 'Node', 'Supabase', 'Framer Motion', 'Accessibility', 'Testing'].map(s => <Badge key={s} className="bg-secondary text-foreground border-border">{s}</Badge>)}</div></section></div>}
                 {activeView === 'socials' && <div className="p-6"><section className="space-y-4"><p className="text-sm text-muted-foreground">Find me online at these links:</p><div className="flex flex-wrap gap-3"><Button asChild><a href="#" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4 mr-2" /> LinkedIn</a></Button><Button variant="secondary" asChild><a href="#" target="_blank" rel="noreferrer"><Github className="h-4 w-4 mr-2" /> GitHub</a></Button><Button variant="secondary" asChild><a href="#" target="_blank" rel="noreferrer"><Globe className="h-4 w-4 mr-2" /> Website</a></Button></div></section></div>}
