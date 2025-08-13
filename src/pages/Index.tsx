@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { InteractiveText } from "@/components/desktop/InteractiveText";
 import { Rnd } from "react-rnd";
-import { Progress } from "@/components/ui/progress";
+import { TerminalView } from "@/components/TerminalView";
 import { Spotlight, Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/desktop/Spotlight";
 
 const projectsData = [
@@ -337,28 +337,7 @@ const Index = () => {
                     </div>
                   </div>
                 )}
-                {activeView === 'skills' && (
-                  <div className="p-8 h-full overflow-y-auto">
-                    <div className="mb-8">
-                        <h2 className="text-2xl font-bold">Core Competencies</h2>
-                        <p className="text-muted-foreground">A look at my technical and professional skills.</p>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {Object.entries(skillsData).map(([category, skills]) => (
-                        <div key={category} className="bg-card/50 border border-border rounded-lg p-5 flex flex-col transition-all hover:border-primary/50 hover:shadow-lg">
-                          <h3 className="text-base font-semibold text-foreground mb-4 tracking-widest uppercase">{category}</h3>
-                          <div className="flex flex-wrap gap-2">
-                            {skills.map(skill => (
-                              <Badge key={skill.name} variant="secondary" className="px-3 py-1 text-sm">
-                                {skill.name}
-                              </Badge>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                {activeView === 'skills' && <TerminalView skills={skillsData} />}
                 {activeView === 'socials' && <div className="p-6"><section className="space-y-4"><p className="text-sm text-muted-foreground">Find me online at these links:</p><div className="flex flex-wrap gap-3"><Button variant="ghost" asChild><a href="#" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4 mr-2" /> LinkedIn</a></Button><Button variant="ghost" asChild><a href="#" target="_blank" rel="noreferrer"><Github className="h-4 w-4 mr-2" /> GitHub</a></Button><Button variant="ghost" asChild><a href="#" target="_blank" rel="noreferrer"><Globe className="h-4 w-4 mr-2" /> Website</a></Button></div></section></div>}
               </div>
             </section>
