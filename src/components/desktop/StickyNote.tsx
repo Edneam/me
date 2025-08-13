@@ -47,7 +47,7 @@ export const StickyNote = () => {
       size={{ width: NOTE_WIDTH, height: NOTE_HEIGHT }}
       bounds="parent"
       enableResizing={false}
-      className="rounded-md shadow-2xl overflow-hidden z-10 cursor-grab active:cursor-grabbing transition-transform duration-200 ease-in-out hover:scale-105 hover:-rotate-2"
+      className="rounded-md shadow-2xl overflow-hidden z-10 cursor-pointer active:cursor-grabbing transition-transform duration-200 ease-in-out hover:scale-105 hover:-rotate-2"
       style={{
         transition: isDragging ? 'none' : 'transform 0.2s ease-in-out, all 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
       }}
