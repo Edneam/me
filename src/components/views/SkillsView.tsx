@@ -52,7 +52,7 @@ export const SkillsView = ({ skills }: SkillsViewProps) => {
               <div className="rounded-md bg-blue-500/20 p-2 shrink-0">
                 <Icon className="h-6 w-6 text-blue-300" />
               </div>
-              <div className="flex-1">
+              <div className="flex-1 min-w-0">
                 <h3 className="font-semibold text-foreground">{category}</h3>
               </div>
             </button>
