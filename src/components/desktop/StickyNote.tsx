@@ -1,8 +1,8 @@
 import { Rnd } from "react-rnd";
 import { useState, useEffect } from "react";
 
-const NOTE_WIDTH = 260;
-const NOTE_HEIGHT = 280;
+const NOTE_WIDTH = 320;
+const NOTE_HEIGHT = 240;
 const PADDING_X = 40;
 const PADDING_Y = 50; // Below TopBar
 
@@ -47,7 +47,7 @@ export const StickyNote = () => {
       size={{ width: NOTE_WIDTH, height: NOTE_HEIGHT }}
       bounds="parent"
       enableResizing={false}
-      className="rounded-md shadow-xl overflow-hidden z-10 cursor-grab active:cursor-grabbing transition-transform duration-200 ease-in-out hover:scale-105 hover:-rotate-2"
+      className="rounded-md shadow-2xl overflow-hidden z-10 cursor-grab active:cursor-grabbing transition-transform duration-200 ease-in-out hover:scale-105 hover:-rotate-2"
       style={{
         transition: isDragging ? 'none' : 'transform 0.2s ease-in-out, all 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
       }}

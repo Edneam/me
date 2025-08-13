@@ -55,7 +55,7 @@ const projectsData = [
   },
 ];
 
-const STICKY_NOTE_RECT = { x: 40, y: 50, width: 260, height: 280 };
+const STICKY_NOTE_RECT = { x: 40, y: 50, width: 320, height: 240 };
 const ICON_SIZE = { width: 100, height: 110 };
 const TOP_BAR_HEIGHT = 40;
 const DOCK_HEIGHT = 100;
