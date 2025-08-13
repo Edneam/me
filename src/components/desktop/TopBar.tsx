@@ -22,6 +22,7 @@ export const TopBar = ({ onOpen }: TopBarProps) => {
   const menuItems = [
     { label: 'About', action: () => onOpen('about') },
     { label: 'Projects', action: () => onOpen('projects') },
+    { label: 'Resume', action: () => onOpen('resume') },
     { label: 'Contact', action: () => onOpen('socials') },
   ];
 
