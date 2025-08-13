@@ -338,20 +338,20 @@ const Index = () => {
                   </div>
                 )}
                 {activeView === 'skills' && (
-                  <div className="p-6 h-full overflow-y-auto">
-                    <div className="space-y-10">
+                  <div className="p-8 h-full overflow-y-auto">
+                    <div className="mb-8">
+                        <h2 className="text-2xl font-bold">Core Competencies</h2>
+                        <p className="text-muted-foreground">A look at my technical and professional skills.</p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                       {Object.entries(skillsData).map(([category, skills]) => (
-                        <div key={category}>
-                          <h3 className="text-lg font-bold tracking-widest uppercase text-muted-foreground mb-4">{category}</h3>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                        <div key={category} className="bg-card/50 border border-border rounded-lg p-5 flex flex-col transition-all hover:border-primary/50 hover:shadow-lg">
+                          <h3 className="text-base font-semibold text-foreground mb-4 tracking-widest uppercase">{category}</h3>
+                          <div className="flex flex-wrap gap-2">
                             {skills.map(skill => (
-                              <div key={skill.name}>
-                                <div className="flex justify-between items-baseline mb-1">
-                                  <span className="font-medium text-foreground/90">{skill.name}</span>
-                                  <span className="text-sm text-muted-foreground">{skill.level}%</span>
-                                </div>
-                                <Progress value={skill.level} className="h-2 bg-white/10 [&>div]:bg-gradient-to-r [&>div]:from-blue-400 [&>div]:to-purple-500" />
-                              </div>
+                              <Badge key={skill.name} variant="secondary" className="px-3 py-1 text-sm">
+                                {skill.name}
+                              </Badge>
                             ))}
                           </div>
                         </div>
