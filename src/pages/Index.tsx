@@ -102,7 +102,7 @@ const generateRandomPosition = (existingPositions: Position[]): Position => {
 };
 
 const Index = () => {
-  type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials";
+  type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials" | "spotify";
   type AboutView = 'about' | 'education' | 'resume';
 
   const [open, setOpen] = useState<Record<AppId, boolean>>({
@@ -113,6 +113,7 @@ const Index = () => {
     education: false,
     resume: false,
     socials: false,
+    spotify: false,
   });
 
   const [zOrder, setZOrder] = useState<AppId[]>(["about"]);
@@ -461,6 +462,27 @@ const Index = () => {
           </FinderWindow>
         )}
 
+        {open.spotify && (
+          <FinderWindow
+            id="spotify"
+            title="Lofi Beats"
+            onClose={onClose}
+            onFocus={onFocus}
+            zIndex={zIndexFor("spotify")}
+            defaultSize={{ width: 380, height: 460 }}
+          >
+            <iframe
+              title="Spotify Playlist"
+              src="https://open.spotify.com/embed/playlist/37i9dQZF1DX8Uebhn9wzrS?utm_source=generator&theme=0"
+              width="100%"
+              height="100%"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              className="rounded-md"
+            ></iframe>
+          </FinderWindow>
+        )}
+
         <Dock
           items={[
             { id: "about", label: "About", imgSrc: "/about.ico", onClick: () => onOpen("about") },
@@ -470,6 +492,7 @@ const Index = () => {
             { id: "education", label: "Education", imgSrc: "/edu.png", onClick: () => onOpen("education") },
             { id: "resume", label: "Resume", imgSrc: "/resu.png", onClick: () => onOpen("resume") },
             { id: "socials", label: "Socials", imgSrc: "/socials.png", onClick: () => onOpen("socials") },
+            { id: "spotify", label: "Spotify", imgSrc: "/spotify.ico", onClick: () => onOpen("spotify") },
             ...randomDockItems,
           ]}
         />
