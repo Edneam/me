@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { InteractiveText } from "@/components/desktop/InteractiveText";
 import { Rnd } from "react-rnd";
 import { Progress } from "@/components/ui/progress";
-import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import { Spotlight, Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/desktop/Spotlight";
 
 const projectsData = [
   { id: 'project-01', name: 'Enigma', title: 'Enigma', description: 'Open-source ESP32 cybersecurity toolkit (Wi-Fi, BLE, RFID testing).', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
@@ -101,7 +101,7 @@ const Index = () => {
   const [zOrder, setZOrder] = useState<WindowId[]>([]);
   const [spotifyPosition, setSpotifyPosition] = useState<Position>();
   const [drilledDownProjectId, setDrilledDownProjectId] = useState<string | null>(null);
-  const [openCommand, setOpenCommand] = useState(false);
+  const [spotlightOpen, setSpotlightOpen] = useState(false);
 
   const spotifyRef = useRef<Rnd | null>(null);
   const dockRef = useRef<HTMLDivElement | null>(null);
@@ -110,7 +110,7 @@ const Index = () => {
     const down = (e: KeyboardEvent) => {
       if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
-        setOpenCommand((open) => !open)
+        setSpotlightOpen((open) => !open)
       }
     }
     document.addEventListener("keydown", down)
@@ -390,7 +390,7 @@ const Index = () => {
         </div>
       </div>
 
-      <CommandDialog open={openCommand} onOpenChange={setOpenCommand}>
+      <Spotlight open={spotlightOpen} onOpenChange={setSpotlightOpen}>
         <CommandInput placeholder="Type a command or search..." />
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
@@ -400,7 +400,7 @@ const Index = () => {
                 key={item.id}
                 onSelect={() => {
                   onOpen(item.id);
-                  setOpenCommand(false);
+                  setSpotlightOpen(false);
                 }}
               >
                 <item.icon className="mr-2 h-4 w-4" />
@@ -412,7 +412,7 @@ const Index = () => {
               <CommandItem
                 onSelect={() => {
                   onOpen('spotify');
-                  setOpenCommand(false);
+                  setSpotlightOpen(false);
                 }}
               >
                 <Music className="mr-2 h-4 w-4" />
@@ -420,7 +420,7 @@ const Index = () => {
               </CommandItem>
           </CommandGroup>
         </CommandList>
-      </CommandDialog>
+      </Spotlight>
     </div>
   );
 };
