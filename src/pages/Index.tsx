@@ -93,10 +93,10 @@ const generateRandomPosition = (existingPositions: Position[]): Position => {
 
 const Index = () => {
   type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials";
-  type WindowId = "finder" | "spotify" | "aboutText" | "image1" | "image2";
+  type WindowId = "finder" | "spotify" | "aboutText" | "image1" | "image2" | "readme";
   type OpenableId = AppId | WindowId | 'about-splash';
 
-  const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false, aboutText: false, image1: false, image2: false });
+  const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false, aboutText: false, image1: false, image2: false, readme: false });
   const [activeView, setActiveView] = useState<AppId>('about');
   const [zOrder, setZOrder] = useState<WindowId[]>([]);
   const [spotifyPosition, setSpotifyPosition] = useState<Position>({ x: 100, y: 100 });
@@ -104,12 +104,14 @@ const Index = () => {
   const [drilledDownProjectId, setDrilledDownProjectId] = useState<string | null>(null);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [isSpotifyLoading, setIsSpotifyLoading] = useState(false);
+  const [readmeContent, setReadmeContent] = useState<{ title: string; description: string } | null>(null);
 
   const aboutTextRef = useRef<Rnd | null>(null);
   const image1Ref = useRef<Rnd | null>(null);
   const image2Ref = useRef<Rnd | null>(null);
   const finderRef = useRef<Rnd | null>(null);
   const spotifyRef = useRef<Rnd | null>(null);
+  const readmeRef = useRef<Rnd | null>(null);
   const dockRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -197,6 +199,10 @@ const Index = () => {
     if (id === 'aboutText' || id === 'image1' || id === 'image2') {
       setOpenWindows(prev => ({ ...prev, aboutText: false, image1: false, image2: false, spotify: false }));
       setZOrder(prev => prev.filter(w => !['aboutText', 'image1', 'image2', 'spotify'].includes(w)));
+    } else if (id === 'readme') {
+      setOpenWindows(prev => ({ ...prev, [id]: false }));
+      setZOrder(prev => prev.filter(w => w !== id));
+      setReadmeContent(null);
     } else {
       setOpenWindows(prev => ({ ...prev, [id]: false }));
       setZOrder(prev => prev.filter(w => w !== id));
@@ -355,7 +361,17 @@ const Index = () => {
                           </div>
                           <div className="p-6 grid grid-cols-2 gap-8 place-items-center content-start flex-1 overflow-y-auto">
                             {project.files.map(f => (
-                              <button key={f.name} className="text-center group space-y-2">
+                              <button
+                                key={f.name}
+                                className="text-center group space-y-2"
+                                onClick={() => {
+                                  if (f.name === 'README.md') {
+                                    setReadmeContent({ title: project.title, description: project.description });
+                                    setOpenWindows(prev => ({ ...prev, readme: true }));
+                                    onFocus('readme');
+                                  }
+                                }}
+                              >
                                 <div className="w-24 h-20 flex items-center justify-center">
                                   {f.type === 'site' ? <img src="/site.png" alt="site icon" className="h-12 w-12 object-contain" /> : <img src="/file.png" alt="file icon" className="h-12 w-12 object-contain" />}
                                 </div>
@@ -474,6 +490,24 @@ const Index = () => {
               onLoad={() => setIsSpotifyLoading(false)}
             ></iframe>
           </Rnd>
+        )}
+
+        {openWindows.readme && readmeContent && (
+          <FinderWindow
+            ref={readmeRef}
+            id="readme"
+            onClose={() => onClose('readme')}
+            onFocus={() => onFocus('readme')}
+            zIndex={zIndexFor('readme')}
+            defaultSize={{ width: 500, height: 300 }}
+          >
+            <div className="p-6">
+              <article className="prose prose-invert max-w-none">
+                <h2>{readmeContent.title}</h2>
+                <p>{readmeContent.description}</p>
+              </article>
+            </div>
+          </FinderWindow>
         )}
 
         <Dock ref={dockRef} items={[
