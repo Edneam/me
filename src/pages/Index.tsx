@@ -13,6 +13,7 @@ import { Rnd } from "react-rnd";
 import { SkillsView } from "@/components/views/SkillsView";
 import { SocialsView } from "@/components/views/SocialsView";
 import { Spotlight } from "@/components/desktop/Spotlight";
+import { LoginPage } from "@/pages/Login";
 
 const projectsData = [
   { id: 'project-01', name: 'Enigma', title: 'Enigma', description: 'An open-source, portable cybersecurity toolkit built on ESP32 for ethical wireless security testing. Supports Wi-Fi monitoring, iPhone BLE spamming, RFID/NFC access control, and real-time CLI control for researchers and students.', files: [{ name: 'README.md', type: 'file' }, { name: 'https://github.com/Akashcp111/Enigma', type: 'site' }] },
@@ -96,6 +97,22 @@ const Index = () => {
   type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials";
   type WindowId = "finder" | "spotify" | "aboutText" | "image1" | "image2" | "readme";
   type OpenableId = AppId | WindowId | 'about-splash';
+
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+
+  useEffect(() => {
+    const hasVisited = localStorage.getItem('hasVisited');
+    if (hasVisited === 'true') {
+      setIsLoggedIn(true);
+    }
+    setTimeout(() => setIsCheckingAuth(false), 200);
+  }, []);
+
+  const handleLogin = () => {
+    localStorage.setItem('hasVisited', 'true');
+    setIsLoggedIn(true);
+  };
 
   const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false, aboutText: false, image1: false, image2: false, readme: false });
   const [activeView, setActiveView] = useState<AppId>('about');
@@ -266,6 +283,19 @@ const Index = () => {
     const shuffled = allRandomImages.sort(() => 0.5 - Math.random());
     return shuffled.slice(0, 4).map(item => ({ ...item, onClick: () => console.log(`${item.label} clicked`) }));
   }, []);
+
+  if (isCheckingAuth) {
+    return (
+      <div className="min-h-screen w-full flex items-center justify-center bg-cover bg-center" style={{ backgroundImage: "url(/wallpaper.png)" }}>
+        <div className="absolute inset-0 bg-black/20 backdrop-blur-2xl" />
+        <Loader2 className="h-12 w-12 text-white animate-spin z-10" />
+      </div>
+    );
+  }
+
+  if (!isLoggedIn) {
+    return <LoginPage onLogin={handleLogin} />;
+  }
 
   return (
     <div className="min-h-screen relative overflow-hidden bg-cover bg-center" style={{ backgroundImage: "url(/wallpaper.png)" }}>
