@@ -54,6 +54,53 @@ const projectsData = [
   },
 ];
 
+const STICKY_NOTE_RECT = { x: 40, y: 50, width: 260, height: 280 };
+const ICON_SIZE = { width: 100, height: 110 };
+const TOP_BAR_HEIGHT = 40;
+const DOCK_HEIGHT = 100;
+
+type Rect = { x: number; y: number; width: number; height: number };
+type Position = { x: number; y: number };
+
+const checkCollision = (rect1: Rect, rect2: Rect) => {
+  const padding = 15;
+  return (
+    rect1.x < rect2.x + rect2.width + padding &&
+    rect1.x + rect1.width + padding > rect2.x &&
+    rect1.y < rect2.y + rect2.height + padding &&
+    rect1.y + rect1.height + padding > rect2.y
+  );
+};
+
+const generateRandomPosition = (existingPositions: Position[]): Position => {
+  let pos: Position;
+  let collision: boolean;
+  const screenWidth = typeof window !== 'undefined' ? window.innerWidth : 1280;
+  const screenHeight = typeof window !== 'undefined' ? window.innerHeight : 800;
+  let attempts = 0;
+
+  do {
+    const x = Math.random() * (screenWidth - ICON_SIZE.width);
+    const y = TOP_BAR_HEIGHT + Math.random() * (screenHeight - ICON_SIZE.height - TOP_BAR_HEIGHT - DOCK_HEIGHT);
+    pos = { x: Math.round(x), y: Math.round(y) };
+
+    const newIconRect = { ...pos, ...ICON_SIZE };
+    collision = checkCollision(newIconRect, STICKY_NOTE_RECT);
+
+    if (!collision) {
+      for (const existingPos of existingPositions) {
+        if (checkCollision(newIconRect, { ...existingPos, ...ICON_SIZE })) {
+          collision = true;
+          break;
+        }
+      }
+    }
+    attempts++;
+  } while (collision && attempts < 100);
+
+  return pos;
+};
+
 const Index = () => {
   type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials";
   type AboutView = 'about' | 'education' | 'resume';
@@ -88,10 +135,6 @@ const Index = () => {
   const onFocus = (id: string) => setZOrder((prev) => [...prev.filter((w) => w !== id), id as AppId]);
 
   const zIndexFor = (id: AppId) => 20 + zOrder.indexOf(id);
-  const getPos = (xp: number, yp: number) => ({
-    x: Math.round(((typeof window !== 'undefined' ? window.innerWidth : 1280) - 100) * xp),
-    y: Math.round(((typeof window !== 'undefined' ? window.innerHeight : 800) - 120) * yp),
-  });
 
   const viewTitles: Record<AboutView, string> = {
     about: 'About Me',
@@ -99,17 +142,24 @@ const Index = () => {
     resume: 'Resume.pdf',
   };
 
-  const icons = useMemo(
-    () => [
-      { id: "about" as AppId, label: "About Me", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.07, 0.20) },
-      { id: "projects" as AppId, label: "Projects", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.32, 0.22) },
-      { id: "certs" as AppId, label: "Certifications", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.75, 0.26) },
-      { id: "skills" as AppId, label: "Skills", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.20, 0.56) },
-      { id: "education" as AppId, label: "Education", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.52, 0.62) },
-      { id: "resume" as AppId, label: "Resume.pdf", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.84, 0.44) },
-      { id: "socials" as AppId, label: "Socials", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png", Icon: undefined, pos: getPos(0.68, 0.74) },
-    ], []
-  );
+  const icons = useMemo(() => {
+    const iconData = [
+      { id: "about" as AppId, label: "About Me", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
+      { id: "projects" as AppId, label: "Projects", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
+      { id: "certs" as AppId, label: "Certifications", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
+      { id: "skills" as AppId, label: "Skills", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
+      { id: "education" as AppId, label: "Education", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
+      { id: "resume" as AppId, label: "Resume.pdf", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
+      { id: "socials" as AppId, label: "Socials", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
+    ];
+
+    const positions: Position[] = [];
+    return iconData.map(icon => {
+      const pos = generateRandomPosition(positions);
+      positions.push(pos);
+      return { ...icon, pos };
+    });
+  }, []);
 
   const sidebarFavorites: { name: string; icon: any; id: AppId | 'trash' }[] = [
     { name: 'About Me', icon: User, id: 'about' },
@@ -166,7 +216,7 @@ const Index = () => {
 
       <div className="relative h-screen w-full">
         {icons.map((it) => (
-          <DesktopIcon key={it.id} id={it.id} label={it.label} Icon={it.Icon} imgSrc={(it as any).imgSrc} defaultPosition={it.pos} onOpen={() => onOpen(it.id)} />
+          <DesktopIcon key={it.id} id={it.id} label={it.label} imgSrc={it.imgSrc} defaultPosition={it.pos} onOpen={() => onOpen(it.id as AppId)} />
         ))}
 
         <StickyNote />
