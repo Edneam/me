@@ -24,7 +24,7 @@ const certificationsData = [
   {
     title: 'Certified Penetration Tester',
     date: 'Jun–Jul 2025',
-    imgSrc: '/placeholder.svg',
+    imgSrc: '/redteam.jpg',
   },
   {
     title: 'Google Cybersecurity Specialisation',
