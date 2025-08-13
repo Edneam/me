@@ -55,12 +55,12 @@ export const StickyNote = () => {
       <div className="h-full bg-[hsl(var(--stickynote))] text-black/80 p-3">
         <div className="mb-2 font-semibold">To‑Do</div>
         <ul className="text-sm space-y-1 list-disc list-inside">
-          <li>Ship this portfolio</li>
+          <li className="line-through">Ship this portfolio</li>
           <li>Drink Black Coffee</li>
           <li>Update projects</li>
           <li>Explore new tools</li>
-          <li>My Girlfriend</li>
-          <li>69 seconds of thinking</li>
+          <li className="line-through">My Girlfriend</li>
+          <li className="line-through">69 seconds of thinking</li>
         </ul>
       </div>
     </Rnd>
