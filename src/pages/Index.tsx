@@ -61,6 +61,10 @@ const TOP_BAR_HEIGHT = 40;
 const DOCK_HEIGHT = 100;
 const SPOTIFY_WINDOW_SIZE = { width: 320, height: 300 };
 
+// Define a rectangle for the central text area to avoid icon overlap
+const CENTRAL_TEXT_WIDTH = 600;
+const CENTRAL_TEXT_HEIGHT = 250;
+
 type Rect = { x: number; y: number; width: number; height: number };
 type Position = { x: number; y: number };
 
@@ -81,13 +85,23 @@ const generateRandomPosition = (existingPositions: Position[]): Position => {
   const screenHeight = typeof window !== 'undefined' ? window.innerHeight : 800;
   let attempts = 0;
 
+  // Define the central "no-go" zone for icons, calculated dynamically
+  const centralTextRect = {
+    width: CENTRAL_TEXT_WIDTH,
+    height: CENTRAL_TEXT_HEIGHT,
+    x: (screenWidth / 2) - (CENTRAL_TEXT_WIDTH / 2),
+    y: (screenHeight / 2) - (CENTRAL_TEXT_HEIGHT / 2),
+  };
+
   do {
     const x = Math.random() * (screenWidth - ICON_SIZE.width);
     const y = TOP_BAR_HEIGHT + Math.random() * (screenHeight - ICON_SIZE.height - TOP_BAR_HEIGHT - DOCK_HEIGHT);
     pos = { x: Math.round(x), y: Math.round(y) };
 
     const newIconRect = { ...pos, ...ICON_SIZE };
-    collision = checkCollision(newIconRect, STICKY_NOTE_RECT);
+    
+    // Check for collision with sticky note AND the central text area
+    collision = checkCollision(newIconRect, STICKY_NOTE_RECT) || checkCollision(newIconRect, centralTextRect);
 
     if (!collision) {
       for (const existingPos of existingPositions) {
