@@ -14,9 +14,9 @@ const LIFT_AMOUNT = 10; // Max pixels to lift characters
 
 // HSL color values from index.css for interpolation
 // .dark --foreground: 210 40% 96%;
-// .dark --accent: var(--neon); --neon: 265 85% 62%;
+// New accent color will be a brighter, whiter shade
 const FOREGROUND_HSL = { h: 210, s: 40, l: 96 };
-const ACCENT_HSL = { h: 265, s: 85, l: 62 };
+const ACCENT_HSL = { h: 210, s: 15, l: 100 }; // Changed from purple to a bright, near-white grey
 
 export const InteractiveText: React.FC<InteractiveTextProps> = ({ text, className }) => {
   const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
