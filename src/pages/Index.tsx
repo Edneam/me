@@ -175,9 +175,8 @@ const Index = () => {
                 <ul className="space-y-1">
                   {sidebarFavorites.map((item) => (
                     <li 
-                      key={item.name} 
-                      onClick={() => { if (item.id !== 'trash') { onOpen(item.id as AppId) } }}
-                      className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer"
+                      key={item.name}
+                      className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90"
                     >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
@@ -215,9 +214,8 @@ const Index = () => {
                 <ul className="space-y-1">
                   {sidebarFavorites.map((item) => (
                     <li 
-                      key={item.name} 
-                      onClick={() => { if (item.id !== 'trash') { onOpen(item.id as AppId) } }}
-                      className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer"
+                      key={item.name}
+                      className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90"
                     >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
@@ -335,9 +333,8 @@ const Index = () => {
                 <ul className="space-y-1">
                   {sidebarFavorites.map((item) => (
                     <li 
-                      key={item.name} 
-                      onClick={() => { if (item.id !== 'trash') { onOpen(item.id as AppId) } }}
-                      className="flex items-center gap-2 px-2 py-1 rounded hover:bg-secondary/60 text-foreground/90 cursor-pointer"
+                      key={item.name}
+                      className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90"
                     >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
