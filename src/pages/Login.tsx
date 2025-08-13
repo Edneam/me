@@ -31,13 +31,13 @@ export const LoginPage = ({ onLogin }: LoginPageProps) => {
   }, [isLoading]);
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-cover bg-center" style={{ backgroundImage: "url(/img3.jpg)" }}>
+    <div className="min-h-screen w-full flex items-center justify-center bg-cover bg-center" style={{ backgroundImage: "url(/wallpaper.png)" }}>
       <div className="absolute inset-0 bg-black/20 backdrop-blur-2xl" />
       <div className="relative z-10 flex flex-col items-center text-center text-white animate-enter">
         <img
-          src="/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png"
+          src="/img3.jpg"
           alt="Profile"
-          className="h-28 w-28 rounded-full border-4 border-white/50 shadow-2xl mb-4"
+          className="h-28 w-28 rounded-full border-4 border-white/50 shadow-2xl mb-4 object-cover"
         />
         <h1 className="text-3xl font-semibold">Chethas Dileep</h1>
         <p className="text-sm text-white/80 mb-6">Press Enter to continue</p>
