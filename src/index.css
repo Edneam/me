@@ -118,7 +118,7 @@ All colors MUST be HSL.
       linear-gradient(to bottom, hsl(var(--grid) / 0.35) 1px, transparent 1px);
     background-size: 40px 40px;
   }
-  .glass-panel { @apply bg-card/70 backdrop-blur-xl border border-border/60; }
+  .glass-panel { @apply bg-white/10 backdrop-blur-2xl border border-white/20; }
   .icon-glow { box-shadow: var(--shadow-glow); }
   .hover-scale { @apply transition-transform duration-200 hover:scale-105; }
   .story-link > * { @apply relative inline-block; }

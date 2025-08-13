@@ -229,22 +229,22 @@ const Index = () => {
         {openWindows.finder && (
           <FinderWindow id="finder" title={viewTitles[activeView]} onClose={() => onClose('finder')} onFocus={() => onFocus('finder')} zIndex={zIndexFor("finder")} contentClassName="p-0" defaultSize={{ width: 800, height: 520 }}>
             <section className="flex h-full">
-              <aside className="w-56 bg-secondary/20 border-r border-border p-2 rounded-bl-md hidden sm:block">
+              <aside className="w-56 bg-white/5 border-r border-white/10 p-2 rounded-bl-md hidden sm:block">
                 <div className="text-xs uppercase tracking-wider text-muted-foreground mb-2 px-2">Favorites</div>
                 <ul className="space-y-1">
                   {sidebarItems.map((item) => (
-                    <li key={item.id} onClick={() => setActiveView(item.id)} className={cn("flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-secondary/60 cursor-pointer", activeView === item.id && "bg-secondary font-semibold")}>
+                    <li key={item.id} onClick={() => setActiveView(item.id)} className={cn("flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-white/5 cursor-pointer", activeView === item.id && "bg-white/10 font-semibold")}>
                       <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
                     </li>
                   ))}
-                  <li className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-secondary/60 cursor-pointer">
+                  <li className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-white/5 cursor-pointer">
                     <Trash2 className="h-4 w-4 text-muted-foreground" />
                     <span className="text-sm font-medium">Trash</span>
                   </li>
                 </ul>
               </aside>
-              <div className="flex-1 bg-card">
+              <div className="flex-1 bg-transparent">
                 {activeView === 'about' && <div className="p-6"><article className="prose prose-invert max-w-none"><h2>Hello! 👋</h2><p>Enthusiastic entry-level penetration tester with certifications in networking, penetration testing, and vulnerability management. Completed Google Cybersecurity course and Penetration Tester certification. Strong communicator with an analytical mindset, eager to contribute to securing IT environments.</p></article></div>}
                 {activeView === 'education' && (
                   <div className="p-6">

@@ -41,7 +41,7 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(({ items, withDefaults
         ref={dockRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="rounded-[28px] px-3 py-2 border border-border/60 shadow-2xl backdrop-blur-2xl bg-card/70 flex items-end gap-2"
+        className="glass-panel rounded-[28px] px-3 py-2 shadow-2xl flex items-end gap-2"
       >
         {allItems.map(({ id, label, Icon, imgSrc, onClick }, i) => {
           let scale = 1;

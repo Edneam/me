@@ -30,7 +30,7 @@ export const TopBar = ({ onOpen }: TopBarProps) => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-[70]">
-      <div className="w-full backdrop-blur-2xl bg-card/70 border-b border-border/60 px-4 h-9 flex items-center justify-between">
+      <div className="w-full bg-white/10 backdrop-blur-2xl border-b border-white/20 px-4 h-9 flex items-center justify-between">
         <div className="flex items-center gap-4 text-sm">
           <img src="/app.ico" alt="Logo" className="h-4 w-4" />
           {menuItems.map((item) => (
