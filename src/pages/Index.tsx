@@ -249,7 +249,10 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen desktop-grid relative overflow-hidden">
+    <div
+      className="min-h-screen relative overflow-hidden bg-cover bg-center"
+      style={{ backgroundImage: "url(/wallpaper.png)" }}
+    >
       <TopBar onOpen={(id) => onOpen(id as any)} />
       <h1 className="sr-only">Interactive Mac Desktop Portfolio</h1>
       <ParticleBackground />
@@ -289,7 +292,7 @@ const Index = () => {
                   {sidebarFavorites.map((item) => (
                     <li 
                       key={item.name}
-                      onClick={() => { if (item.id !== 'trash') { setAboutView(item.id as AboutView) } }}
+                      onClick={() => { if (item.id !== 'trash') { onOpen(item.id as AppId) } }}
                       className={cn(
                         "flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-secondary/60 cursor-pointer",
                         aboutView === item.id && "bg-secondary/80"
