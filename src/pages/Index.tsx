@@ -170,7 +170,7 @@ const Index = () => {
       <TopBar onOpen={(id) => onOpen(id as any)} />
       <h1 className="sr-only">Interactive Mac Desktop Portfolio</h1>
       <ParticleBackground />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center z-0">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 flex flex-col items-center">
         <InteractiveText text="welcome to my" className="text-2xl text-foreground select-none mb-4" />
         <InteractiveText text="portfolio." className="text-9xl font-serif italic text-foreground select-none" />
       </div>
