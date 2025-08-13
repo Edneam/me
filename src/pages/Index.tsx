@@ -56,6 +56,7 @@ const projectsData = [
 
 const Index = () => {
   type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials";
+  type AboutView = 'about' | 'education' | 'resume';
 
   const [open, setOpen] = useState<Record<AppId, boolean>>({
     about: true,
@@ -68,8 +69,12 @@ const Index = () => {
   });
 
   const [zOrder, setZOrder] = useState<AppId[]>(["about"]);
+  const [aboutView, setAboutView] = useState<AboutView>('about');
 
   const onOpen = (id: AppId) => {
+    if (id === 'about') {
+      setAboutView('about');
+    }
     setOpen((prev) => ({ ...prev, [id]: true }));
     setZOrder((prev) => [...prev.filter((w) => w !== id), id]);
   };
@@ -87,6 +92,12 @@ const Index = () => {
     x: Math.round(((typeof window !== 'undefined' ? window.innerWidth : 1280) - 100) * xp),
     y: Math.round(((typeof window !== 'undefined' ? window.innerHeight : 800) - 120) * yp),
   });
+
+  const viewTitles: Record<AboutView, string> = {
+    about: 'About Me',
+    education: 'Education',
+    resume: 'Resume.pdf',
+  };
 
   const icons = useMemo(
     () => [
@@ -163,11 +174,12 @@ const Index = () => {
         {open.about && (
           <FinderWindow
             id="about"
-            title="About Me"
+            title={viewTitles[aboutView]}
             onClose={onClose}
             onFocus={onFocus}
             zIndex={zIndexFor("about")}
             contentClassName="p-0"
+            defaultSize={{ width: 800, height: 520 }}
           >
             <section className="flex h-full">
               <aside className="w-56 bg-secondary/20 border-r border-border p-2 rounded-bl-md hidden sm:block">
@@ -176,8 +188,11 @@ const Index = () => {
                   {sidebarFavorites.map((item) => (
                     <li 
                       key={item.name}
-                      onClick={() => { if (item.id !== 'trash') { onOpen(item.id as AppId) } }}
-                      className="flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-secondary/60 cursor-pointer"
+                      onClick={() => { if (item.id !== 'trash') { setAboutView(item.id as AboutView) } }}
+                      className={cn(
+                        "flex items-center gap-2 px-2 py-1 rounded text-foreground/90 hover:bg-secondary/60 cursor-pointer",
+                        aboutView === item.id && "bg-secondary/80"
+                      )}
                     >
                       <item.icon className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm font-medium">{item.name}</span>
@@ -185,16 +200,41 @@ const Index = () => {
                   ))}
                 </ul>
               </aside>
-              <div className="flex-1 p-6">
-                <article className="prose prose-invert max-w-none">
-                  <h2 className="text-xl font-semibold">Hello! 👋</h2>
-                  <p>
-                    I'm a multidisciplinary creator who loves building delightful digital experiences. This portfolio mimics a macOS desktop—drag icons, open windows, and explore.
-                  </p>
-                  <p>
-                    I focus on clean interfaces, smooth motion, and a premium feel. Have a look around and reach out if you'd like to collaborate.
-                  </p>
-                </article>
+              <div className="flex-1 bg-card">
+                {aboutView === 'about' && (
+                  <div className="p-6">
+                    <article className="prose prose-invert max-w-none">
+                      <h2 className="text-xl font-semibold">Hello! 👋</h2>
+                      <p>
+                        I'm a multidisciplinary creator who loves building delightful digital experiences. This portfolio mimics a macOS desktop—drag icons, open windows, and explore.
+                      </p>
+                      <p>
+                        I focus on clean interfaces, smooth motion, and a premium feel. Have a look around and reach out if you'd like to collaborate.
+                      </p>
+                    </article>
+                  </div>
+                )}
+                {aboutView === 'education' && (
+                  <div className="p-4">
+                    <section className="space-y-6">
+                      <div className="relative pl-6">
+                        <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" />
+                        <h3 className="font-semibold">M.S. in Design</h3>
+                        <p className="text-sm text-muted-foreground">University Name • 2022 – 2024</p>
+                      </div>
+                      <div className="relative pl-6">
+                        <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" />
+                        <h3 className="font-semibold">B.S. in Computer Science</h3>
+                        <p className="text-sm text-muted-foreground">University Name • 2018 – 2022</p>
+                      </div>
+                    </section>
+                  </div>
+                )}
+                {aboutView === 'resume' && (
+                  <div className="h-full w-full p-1">
+                    <iframe title="Resume" src="/resume.pdf" className="w-full h-full rounded-md" />
+                  </div>
+                )}
               </div>
             </section>
           </FinderWindow>
