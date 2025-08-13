@@ -31,7 +31,7 @@ export const LoginPage = ({ onLogin }: LoginPageProps) => {
   }, [isLoading]);
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-cover bg-center" style={{ backgroundImage: "url(/wallpaper.png)" }}>
+    <div className="min-h-screen w-full flex items-center justify-center bg-cover bg-center" style={{ backgroundImage: "url(/img3.jpg)" }}>
       <div className="absolute inset-0 bg-black/20 backdrop-blur-2xl" />
       <div className="relative z-10 flex flex-col items-center text-center text-white animate-enter">
         <img
