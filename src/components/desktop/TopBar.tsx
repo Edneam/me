@@ -38,6 +38,9 @@ export const TopBar = ({ onOpen }: TopBarProps) => {
           ))}
         </div>
         <div className="flex items-center gap-4 text-sm text-foreground/90">
+          <button aria-label="Control Center">
+            <img src="/control.ico" alt="Control Center" className="h-5 w-5" />
+          </button>
           <Wifi size={18} />
           <BatteryFull size={20} />
           <span>{currentTime}</span>
