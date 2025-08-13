@@ -1,14 +1,58 @@
 import { Rnd } from "react-rnd";
+import { useState, useEffect } from "react";
+
+const NOTE_WIDTH = 260;
+const NOTE_HEIGHT = 280;
+const PADDING_X = 40;
+const PADDING_Y = 50; // Below TopBar
 
 export const StickyNote = () => {
+  const getPinnedPosition = () => ({
+    x: window.innerWidth - NOTE_WIDTH - PADDING_X,
+    y: PADDING_Y,
+  });
+
+  const [position, setPosition] = useState(getPinnedPosition());
+  const [isDragging, setIsDragging] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (!isDragging) {
+        setPosition(getPinnedPosition());
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [isDragging]);
+
+  const handleDragStart = () => {
+    setIsDragging(true);
+  };
+
+  const handleDragStop = (e: any, d: { x: number; y: number }) => {
+    setIsDragging(false);
+    setPosition(getPinnedPosition());
+  };
+
   return (
     <Rnd
-      default={{ x: 24, y: 80, width: 260, height: 280 }}
+      position={position}
+      onDragStart={handleDragStart}
+      onDrag={(e, d) => {
+        if (isDragging) {
+          setPosition({ x: d.x, y: d.y });
+        }
+      }}
+      onDragStop={handleDragStop}
+      size={{ width: NOTE_WIDTH, height: NOTE_HEIGHT }}
       bounds="parent"
-      enableResizing={{ bottom: true, right: true, bottomRight: true }}
-      className="rounded-md shadow-xl overflow-hidden"
+      enableResizing={false}
+      className="rounded-md shadow-xl overflow-hidden z-30"
+      style={{
+        transition: isDragging ? 'none' : 'all 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
+      }}
     >
-      <div className="h-full bg-[hsl(var(--stickynote))] text-black/80 p-3">
+      <div className="h-full bg-[hsl(var(--stickynote))] text-black/80 p-3 transform transition-transform duration-200 ease-out hover:scale-105 cursor-grab active:cursor-grabbing">
         <div className="mb-2 font-semibold">To‑Do</div>
         <ul className="text-sm space-y-1 list-disc list-inside">
           <li>Ship this portfolio</li>
