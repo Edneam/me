@@ -57,6 +57,7 @@ const DOCK_HEIGHT = 100;
 const SPOTIFY_WINDOW_SIZE = { width: 500, height: 300 };
 const CENTRAL_TEXT_WIDTH = 600;
 const CENTRAL_TEXT_HEIGHT = 250;
+const FINDER_HEADER_HEIGHT = 36; // h-9 in tailwind -> 2.25rem -> 36px
 
 type Rect = { x: number; y: number; width: number; height: number };
 type Position = { x: number; y: number };
@@ -103,6 +104,8 @@ const Index = () => {
   const [drilledDownProjectId, setDrilledDownProjectId] = useState<string | null>(null);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
   const [isSpotifyLoading, setIsSpotifyLoading] = useState(false);
+  const [image1Size, setImage1Size] = useState<{ width: number; height: number } | null>(null);
+  const [image2Size, setImage2Size] = useState<{ width: number; height: number } | null>(null);
 
   const aboutTextRef = useRef<Rnd | null>(null);
   const image1Ref = useRef<Rnd | null>(null);
@@ -127,6 +130,28 @@ const Index = () => {
       setDrilledDownProjectId(null);
     }
   }, [activeView]);
+
+  useEffect(() => {
+    if (openWindows.image1 && openWindows.image2 && !image1Size && !image2Size) {
+      const img1 = new Image();
+      const img2 = new Image();
+
+      const promise1 = new Promise(resolve => {
+        img1.onload = () => resolve({ width: img1.naturalWidth, height: img1.naturalHeight + FINDER_HEADER_HEIGHT });
+      });
+      const promise2 = new Promise(resolve => {
+        img2.onload = () => resolve({ width: img2.naturalWidth, height: img2.naturalHeight + FINDER_HEADER_HEIGHT });
+      });
+
+      img1.src = '/img1.jpg';
+      img2.src = '/img2.jpg';
+
+      Promise.all([promise1, promise2]).then(([size1, size2]) => {
+        setImage1Size(size1 as any);
+        setImage2Size(size2 as any);
+      });
+    }
+  }, [openWindows.image1, openWindows.image2, image1Size, image2Size]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -196,6 +221,8 @@ const Index = () => {
     if (id === 'aboutText' || id === 'image1' || id === 'image2') {
       setOpenWindows(prev => ({ ...prev, aboutText: false, image1: false, image2: false, spotify: false }));
       setZOrder(prev => prev.filter(w => !['aboutText', 'image1', 'image2', 'spotify'].includes(w)));
+      setImage1Size(null);
+      setImage2Size(null);
     } else {
       setOpenWindows(prev => ({ ...prev, [id]: false }));
       setZOrder(prev => prev.filter(w => w !== id));
@@ -414,14 +441,14 @@ const Index = () => {
           </FinderWindow>
         )}
 
-        {openWindows.image1 && (
+        {openWindows.image1 && image1Size && (
           <FinderWindow
             ref={image1Ref}
             id="image1"
             onClose={() => onClose('image1')}
             onFocus={() => onFocus('image1')}
             zIndex={zIndexFor('image1')}
-            defaultSize={{ width: 350, height: 250 }}
+            defaultSize={image1Size}
             defaultPosition={{ x: (window.innerWidth / 2) + 60, y: (window.innerHeight / 2) - 200 }}
             contentClassName="p-0"
           >
@@ -429,14 +456,14 @@ const Index = () => {
           </FinderWindow>
         )}
 
-        {openWindows.image2 && (
+        {openWindows.image2 && image2Size && (
           <FinderWindow
             ref={image2Ref}
             id="image2"
             onClose={() => onClose('image2')}
             onFocus={() => onFocus('image2')}
             zIndex={zIndexFor('image2')}
-            defaultSize={{ width: 350, height: 250 }}
+            defaultSize={image2Size}
             defaultPosition={{ x: (window.innerWidth / 2) + 120, y: (window.innerHeight / 2) + 20 }}
             contentClassName="p-0"
           >
