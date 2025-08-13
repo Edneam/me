@@ -168,7 +168,7 @@ const Index = () => {
 
   const onOpen = (id: OpenableId, event?: React.MouseEvent<HTMLButtonElement>) => {
     if (id === 'about-splash') {
-      setSpotifySrc("https://open.spotify.com/embed/track/2X485T9Z5Ly0xyaghN73ed?utm_source=generator&theme=0");
+      setSpotifySrc("https://open.spotify.com/embed/track/7CyPwkp0oE8Ro9Dd5CUDjW?utm_source=generator&theme=0");
       setIsSpotifyLoading(true);
       setSpotifyPosition({ x: (window.innerWidth / 2) - 160, y: (window.innerHeight / 2) + 100 });
       setOpenWindows(prev => ({ ...prev, aboutText: true, image1: true, image2: true, spotify: true }));
