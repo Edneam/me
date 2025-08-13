@@ -1,5 +1,5 @@
 import { useMemo, useState, useRef, useEffect } from "react";
-import { Folder, FileText, User, Github, Linkedin, Globe, Trash2, GraduationCap, X, Compass, Star, Settings, ArrowLeft, Music } from "lucide-react";
+import { Folder, FileText, User, Github, Linkedin, Globe, Trash2, GraduationCap, X, Compass, Star, Settings, ArrowLeft, Music, Loader2 } from "lucide-react";
 import { DesktopIcon } from "@/components/desktop/DesktopIcon";
 import { FinderWindow } from "@/components/desktop/FinderWindow";
 import { Dock } from "@/components/desktop/Dock";
@@ -102,6 +102,7 @@ const Index = () => {
   const [spotifySrc, setSpotifySrc] = useState("https://open.spotify.com/embed/playlist/6hmFt2RtyzqWDponhjHOI7?utm_source=generator&theme=0");
   const [drilledDownProjectId, setDrilledDownProjectId] = useState<string | null>(null);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
+  const [isSpotifyLoading, setIsSpotifyLoading] = useState(false);
 
   const aboutTextRef = useRef<Rnd | null>(null);
   const image1Ref = useRef<Rnd | null>(null);
@@ -172,10 +173,12 @@ const Index = () => {
         setSpotifyPosition({ x, y });
       }
       setSpotifySrc("https://open.spotify.com/embed/playlist/6hmFt2RtyzqWDponhjHOI7?utm_source=generator&theme=0");
+      setIsSpotifyLoading(true);
       setOpenWindows(prev => ({ ...prev, spotify: true }));
       onFocus('spotify');
     } else if (id === 'about') {
       setSpotifySrc("https://open.spotify.com/embed/track/2X485T9Z5Ly0xyaghN73ed?utm_source=generator&theme=0");
+      setIsSpotifyLoading(true);
       setSpotifyPosition({ x: (window.innerWidth / 2) - 160, y: (window.innerHeight / 2) + 100 });
       setOpenWindows(prev => ({ ...prev, aboutText: true, image1: true, image2: true, spotify: true }));
       onFocus('aboutText');
@@ -452,8 +455,13 @@ const Index = () => {
             bounds="parent"
             style={{ zIndex: zIndexFor("spotify") }}
             onMouseDown={() => onFocus("spotify")}
-            className="rounded-lg overflow-hidden shadow-xl"
+            className="rounded-lg overflow-hidden shadow-xl bg-[#121212]"
           >
+            {isSpotifyLoading && (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Loader2 className="h-8 w-8 text-white animate-spin" />
+              </div>
+            )}
             <iframe
               title="Spotify"
               src={spotifySrc}
@@ -461,7 +469,8 @@ const Index = () => {
               height="100%"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               loading="lazy"
-              className="block"
+              className={cn("block transition-opacity duration-300", isSpotifyLoading ? "opacity-0" : "opacity-100")}
+              onLoad={() => setIsSpotifyLoading(false)}
             ></iframe>
           </Rnd>
         )}
