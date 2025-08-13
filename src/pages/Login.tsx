@@ -1,6 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface LoginPageProps {
   onLogin: () => void;
@@ -8,6 +9,14 @@ interface LoginPageProps {
 
 export const LoginPage = ({ onLogin }: LoginPageProps) => {
   const [isLoading, setIsLoading] = useState(false);
+  const displacementMapRef = useRef<SVGFEDisplacementMapElement | null>(null);
+
+  useEffect(() => {
+    const el = document.querySelector('#liquid-glass-filter feDisplacementMap');
+    if (el) {
+      displacementMapRef.current = el as SVGFEDisplacementMapElement;
+    }
+  }, []);
 
   const handleLoginAttempt = () => {
     if (isLoading) return;
@@ -16,6 +25,29 @@ export const LoginPage = ({ onLogin }: LoginPageProps) => {
       onLogin();
     }, 1000);
   };
+
+  useEffect(() => {
+    if (isLoading && displacementMapRef.current) {
+      let start: number | null = null;
+      const duration = 1000;
+
+      const animate = (timestamp: number) => {
+        if (!start) start = timestamp;
+        const progress = timestamp - start;
+        
+        const scale = Math.min((progress / duration) * 50, 50);
+        
+        displacementMapRef.current?.setAttribute('scale', String(scale));
+
+        if (progress < duration) {
+          requestAnimationFrame(animate);
+        } else {
+          displacementMapRef.current?.setAttribute('scale', '0');
+        }
+      };
+      requestAnimationFrame(animate);
+    }
+  }, [isLoading]);
 
   useEffect(() => {
     const handleKeyPress = (e: KeyboardEvent) => {
@@ -31,9 +63,18 @@ export const LoginPage = ({ onLogin }: LoginPageProps) => {
   }, [isLoading]);
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-cover bg-center" style={{ backgroundImage: "url(/wallpaper.png)" }}>
+    <div 
+      className={cn(
+        "min-h-screen w-full flex items-center justify-center bg-cover bg-center",
+        isLoading && "liquid-effect"
+      )} 
+      style={{ backgroundImage: "url(/wallpaper.png)" }}
+    >
       <div className="absolute inset-0 bg-black/20 backdrop-blur-2xl" />
-      <div className="relative z-10 flex flex-col items-center text-center text-white animate-enter">
+      <div className={cn(
+        "relative z-10 flex flex-col items-center text-center text-white transition-opacity duration-500",
+        isLoading ? "opacity-0" : "opacity-100 animate-enter"
+      )}>
         <img
           src="/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png"
           alt="Profile"
