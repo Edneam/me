@@ -12,7 +12,6 @@ import { InteractiveText } from "@/components/desktop/InteractiveText";
 import { Rnd } from "react-rnd";
 import { SkillsView } from "@/components/views/SkillsView";
 import { Spotlight } from "@/components/desktop/Spotlight";
-import { AboutWindow } from "@/components/windows/AboutWindow";
 
 const projectsData = [
   { id: 'project-01', name: 'Enigma', title: 'Enigma', description: 'Open-source ESP32 cybersecurity toolkit (Wi-Fi, BLE, RFID testing).', files: [{ name: 'README.md', type: 'file' }, { name: 'github.com/repo', type: 'site' }] },
@@ -94,9 +93,9 @@ const generateRandomPosition = (existingPositions: Position[]): Position => {
 
 const Index = () => {
   type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials";
-  type WindowId = "finder" | "spotify" | "about";
+  type WindowId = "finder" | "spotify" | "aboutText" | "image1" | "image2";
 
-  const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false, about: false });
+  const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false, aboutText: false, image1: false, image2: false });
   const [activeView, setActiveView] = useState<AppId>('about');
   const [zOrder, setZOrder] = useState<WindowId[]>([]);
   const [spotifyPosition, setSpotifyPosition] = useState<Position>();
@@ -148,8 +147,10 @@ const Index = () => {
       setOpenWindows(prev => ({ ...prev, spotify: true }));
       onFocus('spotify');
     } else if (id === 'about') {
-      setOpenWindows(prev => ({ ...prev, about: true }));
-      onFocus('about');
+      setOpenWindows(prev => ({ ...prev, aboutText: true, image1: true, image2: true }));
+      onFocus('aboutText');
+      onFocus('image1');
+      onFocus('image2');
     } else {
       setActiveView(id as AppId);
       setOpenWindows(prev => ({ ...prev, finder: true }));
@@ -355,12 +356,50 @@ const Index = () => {
           </FinderWindow>
         )}
 
-        {openWindows.about && (
-          <AboutWindow 
-            onClose={() => onClose('about')}
-            onFocus={() => onFocus('about')}
-            zIndex={zIndexFor('about')}
-          />
+        {openWindows.aboutText && (
+          <FinderWindow
+            id="aboutText"
+            onClose={() => onClose('aboutText')}
+            onFocus={() => onFocus('aboutText')}
+            zIndex={zIndexFor('aboutText')}
+            defaultSize={{ width: 500, height: 300 }}
+            defaultPosition={{ x: (window.innerWidth / 2) - 450, y: (window.innerHeight / 2) - 150 }}
+          >
+            <div className="p-6">
+              <article className="prose prose-invert max-w-none">
+                <h2>Hello! 👋</h2>
+                <p>Enthusiastic entry-level penetration tester with certifications in networking, penetration testing, and vulnerability management. Completed Google Cybersecurity course and Penetration Tester certification. Strong communicator with an analytical mindset, eager to contribute to securing IT environments.</p>
+              </article>
+            </div>
+          </FinderWindow>
+        )}
+
+        {openWindows.image1 && (
+          <FinderWindow
+            id="image1"
+            onClose={() => onClose('image1')}
+            onFocus={() => onFocus('image1')}
+            zIndex={zIndexFor('image1')}
+            defaultSize={{ width: 350, height: 250 }}
+            defaultPosition={{ x: (window.innerWidth / 2) + 60, y: (window.innerHeight / 2) - 200 }}
+            contentClassName="p-0"
+          >
+            <img src="/redteam.jpg" alt="Red Team certification" className="w-full h-full object-cover" />
+          </FinderWindow>
+        )}
+
+        {openWindows.image2 && (
+          <FinderWindow
+            id="image2"
+            onClose={() => onClose('image2')}
+            onFocus={() => onFocus('image2')}
+            zIndex={zIndexFor('image2')}
+            defaultSize={{ width: 350, height: 250 }}
+            defaultPosition={{ x: (window.innerWidth / 2) + 120, y: (window.innerHeight / 2) + 20 }}
+            contentClassName="p-0"
+          >
+            <img src="/google.png" alt="Google certification" className="w-full h-full object-cover" />
+          </FinderWindow>
         )}
 
         {openWindows.spotify && (
