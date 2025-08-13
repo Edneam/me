@@ -98,7 +98,8 @@ const Index = () => {
   const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false, aboutText: false, image1: false, image2: false });
   const [activeView, setActiveView] = useState<AppId>('about');
   const [zOrder, setZOrder] = useState<WindowId[]>([]);
-  const [spotifyPosition, setSpotifyPosition] = useState<Position>();
+  const [spotifyPosition, setSpotifyPosition] = useState<Position>({ x: 100, y: 100 });
+  const [spotifySrc, setSpotifySrc] = useState("https://open.spotify.com/embed/playlist/6hmFt2RtyzqWDponhjHOI7?utm_source=generator&theme=0");
   const [drilledDownProjectId, setDrilledDownProjectId] = useState<string | null>(null);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
 
@@ -144,13 +145,17 @@ const Index = () => {
         const y = (window.innerHeight - SPOTIFY_WINDOW_SIZE.height) / 2;
         setSpotifyPosition({ x, y });
       }
+      setSpotifySrc("https://open.spotify.com/embed/playlist/6hmFt2RtyzqWDponhjHOI7?utm_source=generator&theme=0");
       setOpenWindows(prev => ({ ...prev, spotify: true }));
       onFocus('spotify');
     } else if (id === 'about') {
-      setOpenWindows(prev => ({ ...prev, aboutText: true, image1: true, image2: true }));
+      setSpotifySrc("https://open.spotify.com/embed/track/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0");
+      setSpotifyPosition({ x: (window.innerWidth / 2) - 160, y: (window.innerHeight / 2) + 100 });
+      setOpenWindows(prev => ({ ...prev, aboutText: true, image1: true, image2: true, spotify: true }));
       onFocus('aboutText');
       onFocus('image1');
       onFocus('image2');
+      onFocus('spotify');
     } else {
       setActiveView(id as AppId);
       setOpenWindows(prev => ({ ...prev, finder: true }));
@@ -159,8 +164,13 @@ const Index = () => {
   };
 
   const onClose = (id: WindowId) => {
-    setOpenWindows(prev => ({ ...prev, [id]: false }));
-    setZOrder(prev => prev.filter(w => w !== id));
+    if (id === 'aboutText' || id === 'image1' || id === 'image2') {
+      setOpenWindows(prev => ({ ...prev, aboutText: false, image1: false, image2: false, spotify: false }));
+      setZOrder(prev => prev.filter(w => !['aboutText', 'image1', 'image2', 'spotify'].includes(w)));
+    } else {
+      setOpenWindows(prev => ({ ...prev, [id]: false }));
+      setZOrder(prev => prev.filter(w => w !== id));
+    }
   };
 
   const onFocus = (id: WindowId) => setZOrder(prev => [...prev.filter(w => w !== id), id]);
@@ -403,8 +413,27 @@ const Index = () => {
         )}
 
         {openWindows.spotify && (
-          <Rnd ref={spotifyRef} default={{ x: spotifyPosition?.x ?? 100, y: spotifyPosition?.y ?? 100, width: SPOTIFY_WINDOW_SIZE.width, height: SPOTIFY_WINDOW_SIZE.height }} minWidth={320} minHeight={300} bounds="parent" style={{ zIndex: zIndexFor("spotify") }} onMouseDown={() => onFocus("spotify")} className="rounded-lg overflow-hidden shadow-xl">
-            <iframe title="Spotify Playlist" src="https://open.spotify.com/embed/playlist/6hmFt2RtyzqWDponhjHOI7?utm_source=generator&theme=0" width="100%" height="100%" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" className="block"></iframe>
+          <Rnd
+            ref={spotifyRef}
+            position={spotifyPosition}
+            onDragStop={(e, d) => setSpotifyPosition({ x: d.x, y: d.y })}
+            size={{ width: SPOTIFY_WINDOW_SIZE.width, height: SPOTIFY_WINDOW_SIZE.height }}
+            minWidth={320}
+            minHeight={300}
+            bounds="parent"
+            style={{ zIndex: zIndexFor("spotify") }}
+            onMouseDown={() => onFocus("spotify")}
+            className="rounded-lg overflow-hidden shadow-xl"
+          >
+            <iframe
+              title="Spotify"
+              src={spotifySrc}
+              width="100%"
+              height="100%"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              className="block"
+            ></iframe>
           </Rnd>
         )}
 
