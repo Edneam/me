@@ -25,12 +25,12 @@ const certificationsData = [
   {
     title: 'Certified Penetration Tester',
     date: 'Jun–Jul 2025',
-    imgSrc: '/redteam.jpg',
+    imgSrc: '/img1.jpg',
   },
   {
     title: 'Google Cybersecurity Specialisation',
     date: 'Jun–Jul 2025',
-    imgSrc: '/google.png',
+    imgSrc: '/img2.jpg',
   },
 ];
 
@@ -425,7 +425,7 @@ const Index = () => {
             defaultPosition={{ x: (window.innerWidth / 2) + 60, y: (window.innerHeight / 2) - 200 }}
             contentClassName="p-0"
           >
-            <img src="/redteam.jpg" alt="Red Team certification" className="w-full h-full object-cover" />
+            <img src="/img1.jpg" alt="Image 1" className="w-full h-full object-cover" />
           </FinderWindow>
         )}
 
@@ -440,7 +440,7 @@ const Index = () => {
             defaultPosition={{ x: (window.innerWidth / 2) + 120, y: (window.innerHeight / 2) + 20 }}
             contentClassName="p-0"
           >
-            <img src="/google.png" alt="Google certification" className="w-full h-full object-cover" />
+            <img src="/img2.jpg" alt="Image 2" className="w-full h-full object-cover" />
           </FinderWindow>
         )}
 
