@@ -211,11 +211,11 @@ const Index = () => {
                             className="text-center group space-y-2 flex flex-col items-center"
                             aria-label={`Open project ${p.name}`}
                           >
-                            <div className="w-24 h-20 flex items-center justify-center">
+                            <div className="w-20 h-16 flex items-center justify-center">
                               <img 
                                 src="/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" 
                                 alt="folder icon" 
-                                className="h-16 w-16 object-contain group-hover:scale-105 transition-transform" 
+                                className="h-12 w-12 object-contain group-hover:scale-105 transition-transform" 
                               />
                             </div>
                             <span className="text-sm text-foreground rounded px-2 py-0.5 bg-transparent group-hover:bg-[hsl(var(--selection))] group-hover:text-[hsl(var(--selection-foreground))] transition-colors">
