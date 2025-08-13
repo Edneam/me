@@ -130,7 +130,7 @@ const Index = () => {
     if (id === 'spotify' && event) {
       const rect = event.currentTarget.getBoundingClientRect();
       const x = rect.left + rect.width / 2 - SPOTIFY_WINDOW_SIZE.width / 2;
-      const y = rect.top - SPOTIFY_WINDOW_SIZE.height - 10; // 10px gap
+      const y = rect.top - SPOTIFY_WINDOW_SIZE.height;
       setSpotifyPosition({ x, y });
     }
 
@@ -509,7 +509,7 @@ const Index = () => {
             { id: "education", label: "Education", imgSrc: "/edu.png", onClick: (id) => onOpen(id as AppId) },
             { id: "resume", label: "Resume", imgSrc: "/resu.png", onClick: (id) => onOpen(id as AppId) },
             { id: "socials", label: "Socials", imgSrc: "/socials.png", onClick: (id) => onOpen(id as AppId) },
-            { id: "spotify", label: "Music", imgSrc: "/apple.ico", onClick: (id, e) => onOpen(id as AppId, e) },
+            { id: "spotify", label: "Spotify", imgSrc: "/spot.ico", onClick: (id, e) => onOpen(id as AppId, e) },
             ...randomDockItems,
           ]}
         />
