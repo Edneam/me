@@ -148,7 +148,7 @@ const Index = () => {
     { id: 'certs', name: 'Certifications', icon: Star },
     { id: 'skills', name: 'Skills', icon: Settings },
     { id: 'education', name: 'Education', icon: GraduationCap },
-    { id: 'resume', name: 'Chethas-CV', icon: FileText },
+    { id: 'resume', name: 'Resume', icon: FileText },
     { id: 'socials', name: 'Socials', icon: Globe },
   ];
 
