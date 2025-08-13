@@ -40,12 +40,12 @@ const socialLinks: SocialLink[] = [
 
 export const SocialsView = () => {
   return (
-    <div className="h-full w-full overflow-y-auto p-8">
-      <div className="mb-8">
-        <h2 className="text-2xl font-bold">Connect With Me</h2>
-        <p className="text-muted-foreground">Find me on the web. I'm always open to new connections and collaborations.</p>
+    <div className="h-full w-full p-6">
+      <div className="mb-6">
+        <h2 className="text-xl font-bold">Connect With Me</h2>
+        <p className="text-muted-foreground text-sm">Find me on the web. I'm always open to new connections and collaborations.</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {socialLinks.map((link) => (
           <Card key={link.id} className="flex flex-col justify-between bg-black/10 border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
             <CardHeader>
