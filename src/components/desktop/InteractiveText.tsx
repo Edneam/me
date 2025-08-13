@@ -9,67 +9,96 @@ interface InteractiveTextProps {
 // Configuration for the effect
 const MAX_WEIGHT = 900;
 const MIN_WEIGHT = 300;
-const AFFECT_RADIUS = 75; // The radius in pixels around the cursor where the effect is active
+const AFFECT_RADIUS = 100; // The radius in pixels around the cursor where the effect is active
+const LIFT_AMOUNT = 10; // Max pixels to lift characters
+
+// HSL color values from index.css for interpolation
+// .dark --foreground: 210 40% 96%;
+// .dark --accent: var(--neon); --neon: 265 85% 62%;
+const FOREGROUND_HSL = { h: 210, s: 40, l: 96 };
+const ACCENT_HSL = { h: 265, s: 85, l: 62 };
 
 export const InteractiveText: React.FC<InteractiveTextProps> = ({ text, className }) => {
   const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [charStyles, setCharStyles] = useState<React.CSSProperties[]>([]);
+  const animationFrameRef = useRef<number>();
+
+  // Initialize styles
+  useEffect(() => {
+    charRefs.current = charRefs.current.slice(0, text.length);
+    const initialStyles = text.split('').map(() => ({
+      fontVariationSettings: `'wght' ${MIN_WEIGHT}`,
+      transform: 'translateY(0px)',
+      color: `hsl(${FOREGROUND_HSL.h}, ${FOREGROUND_HSL.s}%, ${FOREGROUND_HSL.l}%)`,
+      transition: 'font-variation-settings 0.2s ease-out, color 0.2s ease-out, transform 0.2s ease-out',
+    }));
+    setCharStyles(initialStyles);
+  }, [text]);
 
   // Main effect for handling mouse movement
   useEffect(() => {
-    // Initialize refs array for each character
-    charRefs.current = charRefs.current.slice(0, text.length);
-    
-    // Set initial styles for all characters
-    const initialStyles = text.split('').map(() => ({
-      fontVariationSettings: `'wght' ${MIN_WEIGHT}`,
-      color: 'inherit',
-      transition: 'font-variation-settings 0.1s ease-out, color 0.1s ease-out',
-    }));
-    setCharStyles(initialStyles);
-
     const handleMouseMove = (e: MouseEvent) => {
-      const mouseX = e.clientX;
-      const mouseY = e.clientY;
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
 
-      const newStyles = charRefs.current.map((ref) => {
-        // Default style if the ref isn't available yet
-        if (!ref) {
-          return { fontVariationSettings: `'wght' ${MIN_WEIGHT}`, color: 'inherit' };
-        }
+      animationFrameRef.current = requestAnimationFrame(() => {
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
 
-        const rect = ref.getBoundingClientRect();
-        const charCenterX = rect.left + rect.width / 2;
-        const charCenterY = rect.top + rect.height / 2;
+        const newStyles = charRefs.current.map((ref) => {
+          if (!ref) {
+            return {
+              fontVariationSettings: `'wght' ${MIN_WEIGHT}`,
+              transform: 'translateY(0px)',
+              color: `hsl(${FOREGROUND_HSL.h}, ${FOREGROUND_HSL.s}%, ${FOREGROUND_HSL.l}%)`,
+            };
+          }
 
-        // Calculate the distance from the mouse to the center of the character
-        const distance = Math.sqrt(
-          Math.pow(mouseX - charCenterX, 2) + Math.pow(mouseY - charCenterY, 2)
-        );
+          const rect = ref.getBoundingClientRect();
+          const charCenterX = rect.left + rect.width / 2;
+          const charCenterY = rect.top + rect.height / 2;
 
-        // Calculate proximity as a value from 0 to 1
-        const proximity = Math.max(0, 1 - distance / AFFECT_RADIUS);
+          const distance = Math.sqrt(
+            Math.pow(mouseX - charCenterX, 2) + Math.pow(mouseY - charCenterY, 2)
+          );
 
-        // Map proximity to font weight
-        const weight = MIN_WEIGHT + (MAX_WEIGHT - MIN_WEIGHT) * proximity;
-        
-        return {
-          fontVariationSettings: `'wght' ${Math.round(weight)}`,
-          color: 'inherit',
-          transition: 'font-variation-settings 0.1s ease-out, color 0.1s ease-out',
-        };
+          const proximity = Math.max(0, 1 - distance / AFFECT_RADIUS);
+          const easedProximity = proximity * proximity; // Use an easing function for a nicer falloff
+
+          // Interpolate font weight
+          const weight = MIN_WEIGHT + (MAX_WEIGHT - MIN_WEIGHT) * easedProximity;
+          
+          // Interpolate vertical lift
+          const lift = -LIFT_AMOUNT * easedProximity;
+
+          // Interpolate color
+          const h = FOREGROUND_HSL.h + (ACCENT_HSL.h - FOREGROUND_HSL.h) * easedProximity;
+          const s = FOREGROUND_HSL.s + (ACCENT_HSL.s - FOREGROUND_HSL.s) * easedProximity;
+          const l = FOREGROUND_HSL.l + (ACCENT_HSL.l - FOREGROUND_HSL.l) * easedProximity;
+          const color = `hsl(${h}, ${s}%, ${l}%)`;
+          
+          return {
+            fontVariationSettings: `'wght' ${Math.round(weight)}`,
+            transform: `translateY(${lift}px)`,
+            color: color,
+            transition: 'font-variation-settings 0.2s ease-out, color 0.2s ease-out, transform 0.2s ease-out',
+          };
+        });
+
+        setCharStyles(newStyles);
       });
-
-      setCharStyles(newStyles);
     };
 
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Cleanup the event listener when the component unmounts
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
     };
-  }, [text]);
+  }, []); // Removed `text` dependency as it's handled in another effect
 
   return (
     <div className={cn("flex justify-center", className)}>
