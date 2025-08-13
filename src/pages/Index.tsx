@@ -356,7 +356,6 @@ const Index = () => {
                             </Button>
                             <div>
                               <h3 className="font-semibold">{project.title}</h3>
-                              <p className="text-sm text-muted-foreground">{project.description}</p>
                             </div>
                           </div>
                           <div className="p-6 grid grid-cols-2 gap-8 place-items-center content-start flex-1 overflow-y-auto">
