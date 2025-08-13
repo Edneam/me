@@ -503,7 +503,7 @@ const Index = () => {
             { id: "education", label: "Education", imgSrc: "/edu.png", onClick: (id) => onOpen(id as AppId) },
             { id: "resume", label: "Resume", imgSrc: "/resu.png", onClick: (id) => onOpen(id as AppId) },
             { id: "socials", label: "Socials", imgSrc: "/socials.png", onClick: (id) => onOpen(id as AppId) },
-            { id: "spotify", label: "Spotify", imgSrc: "/spotify.ico", onClick: (id, e) => onOpen(id as AppId, e) },
+            { id: "spotify", label: "Spotify", imgSrc: "/spot.ico", onClick: (id, e) => onOpen(id as AppId, e) },
             ...randomDockItems,
           ]}
         />
