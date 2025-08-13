@@ -53,7 +53,7 @@ export const FinderWindow = ({
       className="glass-panel rounded-lg shadow-xl border overflow-hidden"
     >
       <div className="h-full w-full animate-fade-in">
-        <header className="finder-drag h-10 flex items-center gap-2 px-3 border-b bg-card/80">
+        <header className="finder-drag h-10 flex items-center gap-2 px-3 border-b bg-card/80 cursor-grab active:cursor-grabbing">
           <div className="flex items-center gap-2">
             <button aria-label="Close" onClick={() => onClose(id)} className="h-3 w-3 rounded-full bg-red-500/90 hover:brightness-110 transition" />
             <button aria-label="Minimize" className="h-3 w-3 rounded-full bg-yellow-400/90" />

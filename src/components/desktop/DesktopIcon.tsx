@@ -19,7 +19,7 @@ export const DesktopIcon = ({ id, label, Icon, imgSrc, defaultPosition = { x: 60
       bounds="parent"
       enableResizing={false}
       onDragStop={(_, data) => onDragStop?.(id, data.x, data.y)}
-      className="cursor-pointer select-none text-center"
+      className="cursor-grab active:cursor-grabbing select-none text-center"
     >
       <div
         onDoubleClick={() => onOpen(id)}
