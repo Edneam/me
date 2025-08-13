@@ -23,13 +23,11 @@ const projectsData = [
 const certificationsData = [
   {
     title: 'Certified Penetration Tester',
-    issuer: 'Red Team Academy',
     date: 'Jun–Jul 2025',
     imgSrc: '/placeholder.svg',
   },
   {
     title: 'Google Cybersecurity Specialisation',
-    issuer: 'Coursera',
     date: 'Jun–Jul 2025',
     imgSrc: '/placeholder.svg',
   },
@@ -298,7 +296,7 @@ const Index = () => {
                           </div>
                           <div className="p-4">
                             <h3 className="font-semibold text-base">{cert.title}</h3>
-                            <p className="text-sm text-muted-foreground">{cert.issuer} • {cert.date}</p>
+                            <p className="text-sm text-muted-foreground">{cert.date}</p>
                           </div>
                         </div>
                       ))}
