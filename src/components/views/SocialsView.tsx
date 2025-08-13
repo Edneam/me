@@ -15,8 +15,8 @@ const socialLinks: SocialLink[] = [
   {
     id: 'linkedin',
     platform: 'LinkedIn',
-    username: 'chethas-b',
-    url: 'https://www.linkedin.com/in/chethas-b/',
+    username: 'chethas-dileep-530722211',
+    url: 'https://www.linkedin.com/in/chethas-dileep-530722211/',
     description: 'Connect with me for professional networking and opportunities.',
     icon: Linkedin,
   },
@@ -31,7 +31,7 @@ const socialLinks: SocialLink[] = [
   {
     id: 'website',
     platform: 'Personal Site',
-    username: 'portfolio.dev',
+    username: 'edneam.site',
     url: '#',
     description: 'You are here! This is my interactive portfolio website.',
     icon: Globe,
