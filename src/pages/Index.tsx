@@ -478,7 +478,7 @@ const Index = () => {
             <div className="p-6">
               <article className="prose prose-invert max-w-none">
                 <h2>Hello! 👋</h2>
-                <p>I'm Chethas—a cybersecurity professional who believes the best defense is understanding how attacks work. From crafting custom pentesting tools to analyzing real-world vulnerabilities, I thrive on the challenge of outsmarting threats. With certifications in Google Cybersecurity and hands-on experience in network security, I bridge the gap between technical expertise and clear communication. My goal? Help organizations stay one step ahead of cyber threats.</p>
+                <p>I'm Chethas Dileep—a cybersecurity professional who believes the best defense is understanding how attacks work. From crafting custom pentesting tools to analyzing real-world vulnerabilities, I thrive on the challenge of outsmarting threats. With certifications in Google Cybersecurity and hands-on experience in network security, I bridge the gap between technical expertise and clear communication. My goal? Help organizations stay one step ahead of cyber threats.</p>
               </article>
             </div>
           </FinderWindow>
