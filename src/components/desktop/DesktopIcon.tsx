@@ -23,7 +23,7 @@ export const DesktopIcon = ({ id, label, Icon, imgSrc, defaultPosition = { x: 60
     >
       <div
         onDoubleClick={() => onOpen(id)}
-        className="group relative rounded-md px-2 py-3"
+        className="group relative rounded-md px-2 py-3 desktop-icon"
         aria-label={label}
       >
         <div className="relative mx-auto h-14 w-14">
@@ -43,8 +43,8 @@ export const DesktopIcon = ({ id, label, Icon, imgSrc, defaultPosition = { x: 60
             )}
           </div>
         </div>
-        <p className="mt-2 text-xs leading-tight">
-          <span className="inline-block rounded px-2 py-0.5 bg-transparent text-foreground/90 transition group-hover:bg-[hsl(var(--selection))] group-hover:text-[hsl(var(--selection-foreground))]">
+        <p className="mt-1 text-xs leading-tight font-medium text-center">
+          <span className="inline-block rounded px-2 py-1 bg-black/70 text-white shadow-sm transition-colors group-hover:bg-blue-600 group-hover:text-white">
             {label}
           </span>
         </p>

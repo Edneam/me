@@ -1,117 +1,112 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { cn } from '@/lib/utils';
+import React, { useRef, useEffect } from 'react';
+import { cn } from "@/lib/utils";
+import { motion, useMotionValue, useSpring, useTransform, MotionValue } from 'framer-motion';
 
 interface InteractiveTextProps {
   text: string;
   className?: string;
 }
 
-// Configuration for the effect
+// Configuration
+const AFFECT_RADIUS = 150; // Increased radius for smoother feel
 const MAX_WEIGHT = 900;
 const MIN_WEIGHT = 300;
-const AFFECT_RADIUS = 100; // The radius in pixels around the cursor where the effect is active
-const LIFT_AMOUNT = 10; // Max pixels to lift characters
+const LIFT_AMOUNT = 15; // Slightly more lift
 
-// HSL color values from index.css for interpolation
-// .dark --foreground: 210 40% 96%;
-// New accent color will be a darker grey shade
+// Colors
 const FOREGROUND_HSL = { h: 210, s: 40, l: 96 };
-const ACCENT_HSL = { h: 210, s: 15, l: 75 }; // Changed to a darker grey for contrast
+const ACCENT_HSL = { h: 210, s: 15, l: 75 };
+
+interface CharacterProps {
+  char: string;
+  mouseX: MotionValue<number>;
+  mouseY: MotionValue<number>;
+}
+
+const Character: React.FC<CharacterProps> = ({ char, mouseX, mouseY }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  // useSpring configuration for smooth physics
+  const springConfig = { damping: 15, stiffness: 200, mass: 0.5 };
+
+  const distance = useTransform<number, number>([mouseX, mouseY], ([x, y]) => {
+    if (!ref.current) return AFFECT_RADIUS;
+    const rect = ref.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    return Math.sqrt(Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2));
+  });
+
+  // Map distance to weight (closer = heavier)
+  const weightInput = useTransform(distance, [0, AFFECT_RADIUS], [MAX_WEIGHT, MIN_WEIGHT]);
+  const weight = useSpring(weightInput, springConfig);
+
+  // Map distance to lift (closer = higher)
+  const liftInput = useTransform(distance, [0, AFFECT_RADIUS], [-LIFT_AMOUNT, 0]);
+  const y = useSpring(liftInput, springConfig);
+
+  // Map distance to color
+  const colorH = useTransform(distance, [0, AFFECT_RADIUS], [ACCENT_HSL.h, FOREGROUND_HSL.h]);
+  const colorS = useTransform(distance, [0, AFFECT_RADIUS], [ACCENT_HSL.s, FOREGROUND_HSL.s]);
+  const colorL = useTransform(distance, [0, AFFECT_RADIUS], [ACCENT_HSL.l, FOREGROUND_HSL.l]);
+
+  // Smooth color transitions
+  const smoothH = useSpring(colorH, springConfig);
+  const smoothS = useSpring(colorS, springConfig);
+  const smoothL = useSpring(colorL, springConfig);
+
+  const color = useTransform(
+    [smoothH, smoothS, smoothL],
+    ([h, s, l]) => `hsl(${h}, ${s}%, ${l}%)`
+  );
+
+  return (
+    <motion.span
+      ref={ref}
+      style={{
+        fontWeight: weight,
+        y,
+        color,
+        display: 'inline-block',
+      }}
+      className="cursor-default"
+    >
+      {char === ' ' ? '\u00A0' : char}
+    </motion.span>
+  );
+};
 
 export const InteractiveText: React.FC<InteractiveTextProps> = ({ text, className }) => {
-  const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const [charStyles, setCharStyles] = useState<React.CSSProperties[]>([]);
-  const animationFrameRef = useRef<number>();
+  const mouseX = useMotionValue(Infinity);
+  const mouseY = useMotionValue(Infinity);
 
-  // Initialize styles
-  useEffect(() => {
-    charRefs.current = charRefs.current.slice(0, text.length);
-    const initialStyles = text.split('').map(() => ({
-      fontVariationSettings: `'wght' ${MIN_WEIGHT}`,
-      transform: 'translateY(0px)',
-      color: `hsl(${FOREGROUND_HSL.h}, ${FOREGROUND_HSL.s}%, ${FOREGROUND_HSL.l}%)`,
-      transition: 'font-variation-settings 0.2s ease-out, color 0.2s ease-out, transform 0.2s ease-out',
-    }));
-    setCharStyles(initialStyles);
-  }, [text]);
-
-  // Main effect for handling mouse movement
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      if (animationFrameRef.current) {
-        cancelAnimationFrame(animationFrameRef.current);
-      }
-
-      animationFrameRef.current = requestAnimationFrame(() => {
-        const mouseX = e.clientX;
-        const mouseY = e.clientY;
-
-        const newStyles = charRefs.current.map((ref) => {
-          if (!ref) {
-            return {
-              fontVariationSettings: `'wght' ${MIN_WEIGHT}`,
-              transform: 'translateY(0px)',
-              color: `hsl(${FOREGROUND_HSL.h}, ${FOREGROUND_HSL.s}%, ${FOREGROUND_HSL.l}%)`,
-            };
-          }
-
-          const rect = ref.getBoundingClientRect();
-          const charCenterX = rect.left + rect.width / 2;
-          const charCenterY = rect.top + rect.height / 2;
-
-          const distance = Math.sqrt(
-            Math.pow(mouseX - charCenterX, 2) + Math.pow(mouseY - charCenterY, 2)
-          );
-
-          const proximity = Math.max(0, 1 - distance / AFFECT_RADIUS);
-          const easedProximity = proximity * proximity; // Use an easing function for a nicer falloff
-
-          // Interpolate font weight
-          const weight = MIN_WEIGHT + (MAX_WEIGHT - MIN_WEIGHT) * easedProximity;
-          
-          // Interpolate vertical lift
-          const lift = -LIFT_AMOUNT * easedProximity;
-
-          // Interpolate color
-          const h = FOREGROUND_HSL.h + (ACCENT_HSL.h - FOREGROUND_HSL.h) * easedProximity;
-          const s = FOREGROUND_HSL.s + (ACCENT_HSL.s - FOREGROUND_HSL.s) * easedProximity;
-          const l = FOREGROUND_HSL.l + (ACCENT_HSL.l - FOREGROUND_HSL.l) * easedProximity;
-          const color = `hsl(${h}, ${s}%, ${l}%)`;
-          
-          return {
-            fontVariationSettings: `'wght' ${Math.round(weight)}`,
-            transform: `translateY(${lift}px)`,
-            color: color,
-            transition: 'font-variation-settings 0.2s ease-out, color 0.2s ease-out, transform 0.2s ease-out',
-          };
-        });
-
-        setCharStyles(newStyles);
-      });
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
     };
 
+    const handleMouseLeave = () => {
+      mouseX.set(Infinity);
+      mouseY.set(Infinity);
+    }
+
     window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      if (animationFrameRef.current) {
-        cancelAnimationFrame(animationFrameRef.current);
-      }
+      window.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, []); // Removed `text` dependency as it's handled in another effect
+  }, [mouseX, mouseY]);
 
   return (
-    <div className={cn("flex justify-center", className)}>
-      {text.split('').map((char, index) => (
-        <span
-          key={index}
-          ref={(el) => (charRefs.current[index] = el)}
-          style={charStyles[index]}
-          className="cursor-default"
-        >
-          {char === ' ' ? '\u00A0' : char}
-        </span>
-      ))}
+    <div className={cn("flex justify-center flex-wrap pointer-events-none", className)}>
+      <div className="pointer-events-auto flex">
+        {text.split('').map((char, index) => (
+          <Character key={index} char={char} mouseX={mouseX} mouseY={mouseY} />
+        ))}
+      </div>
     </div>
   );
 };

@@ -28,13 +28,13 @@ export const FinderWindow = forwardRef<Rnd, FinderWindowProps>(({
     if (defaultPosition) {
       return defaultPosition;
     }
-    
+
     const width = typeof defaultSize.width === 'number' ? defaultSize.width : 700;
     const height = typeof defaultSize.height === 'number' ? defaultSize.height : 460;
-    
+
     const x = Math.floor(Math.random() * Math.max(0, window.innerWidth - width - 40));
     const y = Math.floor(Math.random() * Math.max(0, window.innerHeight - height - 120));
-    
+
     return { x: x + 20, y: y + 40 };
   });
 
@@ -45,7 +45,7 @@ export const FinderWindow = forwardRef<Rnd, FinderWindowProps>(({
       minWidth={420}
       minHeight={280}
       bounds="parent"
-      enableResizing={{ top:true, right:true, bottom:true, left:true, topRight:true, bottomRight:true, bottomLeft:true, topLeft:true }}
+      enableResizing={{ top: true, right: true, bottom: true, left: true, topRight: true, bottomRight: true, bottomLeft: true, topLeft: true }}
       style={{ zIndex }}
       onMouseDown={() => onFocus?.(id)}
       className="bg-black/10 backdrop-blur-2xl border border-white/10 rounded-xl shadow-2xl overflow-hidden"
@@ -67,7 +67,7 @@ export const FinderWindow = forwardRef<Rnd, FinderWindowProps>(({
               disabled
               className="h-3.5 w-3.5 rounded-full bg-yellow-500 border border-yellow-600/50 flex items-center justify-center group"
             >
-              <svg className="h-2 w-2 text-black/60 opacity-0 group-hover:opacity-100 transition-opacity" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 4H7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/></svg>
+              <svg className="h-2 w-2 text-black/60 opacity-0 group-hover:opacity-100 transition-opacity" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 4H7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /></svg>
             </button>
             <button
               aria-label="Maximize"

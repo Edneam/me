@@ -10,14 +10,17 @@ export default defineConfig(({ mode }) => ({
     host: "::",
     port: 8080,
   },
-  plugins: [dyadComponentTagger(), 
-    react(),
-    mode === 'development' &&
-    componentTagger(),
+  plugins: [dyadComponentTagger(),
+  react(),
+  mode === 'development' &&
+  componentTagger(),
   ].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
+  },
+  build: {
+    chunkSizeWarningLimit: 1000,
   },
 }));

@@ -4,7 +4,7 @@ import { DesktopIcon } from "@/components/desktop/DesktopIcon";
 import { FinderWindow } from "@/components/desktop/FinderWindow";
 import { Dock } from "@/components/desktop/Dock";
 import { StickyNote } from "@/components/desktop/StickyNote";
-import { ParticleBackground } from "@/components/desktop/ParticleBackground";
+import LetterGlitch from "@/components/LetterGlitch";
 import { TopBar } from "@/components/desktop/TopBar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,8 +12,12 @@ import { InteractiveText } from "@/components/desktop/InteractiveText";
 import { Rnd } from "react-rnd";
 import { SkillsView } from "@/components/views/SkillsView";
 import { SocialsView } from "@/components/views/SocialsView";
+import { AboutView } from "@/components/views/AboutView";
 import { Spotlight } from "@/components/desktop/Spotlight";
 import { LoginPage } from "@/pages/Login";
+import { NewsWidget } from "@/components/desktop/NewsWidget";
+import { AnimeQuotesWidget } from "@/components/desktop/AnimeQuotesWidget";
+import { TypingAnimation } from "@/components/ui/typing-animation";
 
 const projectsData = [
   { id: 'project-01', name: 'Enigma', title: 'Enigma', description: 'An open-source, portable cybersecurity toolkit built on ESP32 for ethical wireless security testing. Supports Wi-Fi monitoring, iPhone BLE spamming, RFID/NFC access control, and real-time CLI control for researchers and students.', files: [{ name: 'README.md', type: 'file' }, { name: 'https://github.com/Akashcp111/Enigma', type: 'site' }] },
@@ -94,8 +98,8 @@ const generateRandomPosition = (existingPositions: Position[]): Position => {
 };
 
 const Index = () => {
-  type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials";
-  type WindowId = "finder" | "spotify" | "aboutText" | "image1" | "image2" | "readme";
+  type AppId = "about" | "projects" | "certs" | "skills" | "education" | "resume" | "socials" | "contact";
+  type WindowId = "finder" | "spotify" | "aboutText" | "image1" | "image2" | "readme" | "news";
   type OpenableId = AppId | WindowId | 'about-splash';
 
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -105,7 +109,7 @@ const Index = () => {
     setIsLoggedIn(true);
   };
 
-  const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false, aboutText: false, image1: false, image2: false, readme: false });
+  const [openWindows, setOpenWindows] = useState<Record<WindowId, boolean>>({ finder: false, spotify: false, aboutText: false, image1: false, image2: false, readme: false, news: false });
   const [activeView, setActiveView] = useState<AppId>('about');
   const [zOrder, setZOrder] = useState<WindowId[]>([]);
   const [spotifyPosition, setSpotifyPosition] = useState<Position>({ x: 100, y: 100 });
@@ -185,6 +189,9 @@ const Index = () => {
       onFocus('image1');
       onFocus('image2');
       onFocus('spotify');
+    } else if (id === 'news') {
+      setOpenWindows(prev => ({ ...prev, news: true }));
+      onFocus('news');
     } else if (id === 'spotify') {
       if (event) {
         const rect = event.currentTarget.getBoundingClientRect();
@@ -232,10 +239,21 @@ const Index = () => {
       { id: "resume" as AppId, label: "Chethas-CV.pdf", imgSrc: "/pdf.ico" },
       { id: "socials" as AppId, label: "Socials", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
     ];
-    const positions: Position[] = [];
-    return iconData.map(icon => {
-      const pos = generateRandomPosition(positions);
-      positions.push(pos);
+
+    // Position icons in left-center area
+    const gridStartX = 40;
+    const gridStartY = 520; // Moved lower on screen
+    const gridSpacingX = 120;
+    const gridSpacingY = 120;
+    const iconsPerRow = 4; // 4 icons per row
+
+    return iconData.map((icon, index) => {
+      const row = Math.floor(index / iconsPerRow);
+      const col = index % iconsPerRow;
+      const pos = {
+        x: gridStartX + (col * gridSpacingX),
+        y: gridStartY + (row * gridSpacingY)
+      };
       return { ...icon, pos };
     });
   }, []);
@@ -295,7 +313,14 @@ const Index = () => {
     >
       <TopBar onOpen={(id: AppId | WindowId) => onOpen(id)} />
       <h1 className="sr-only">Interactive Mac Desktop Portfolio</h1>
-      <ParticleBackground />
+      <div className="fixed inset-0 z-0 bg-black">
+        <LetterGlitch
+          glitchSpeed={50}
+          centerVignette={true}
+          outerVignette={false}
+          smooth={true}
+        />
+      </div>
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 flex flex-col items-center">
         <InteractiveText text="welcome to my" className="text-2xl text-foreground select-none mb-4" />
         <InteractiveText text="portfolio." className="text-9xl font-serif italic text-foreground select-none" />
@@ -303,6 +328,8 @@ const Index = () => {
       <div className="relative h-screen w-full">
         {desktopIcons.map((it) => <DesktopIcon key={it.id} id={it.id} label={it.label} imgSrc={it.imgSrc} defaultPosition={it.pos} onOpen={() => onOpen(it.id === 'about' ? 'about-splash' : it.id)} />)}
         <StickyNote />
+        <NewsWidget />
+        <AnimeQuotesWidget />
 
         {openWindows.finder && (
           <FinderWindow ref={finderRef} id="finder" onClose={() => onClose('finder')} onFocus={() => onFocus('finder')} zIndex={zIndexFor("finder")} contentClassName="p-0" defaultSize={{ width: 800, height: 520 }}>
@@ -328,7 +355,7 @@ const Index = () => {
                 </nav>
               </aside>
               <div className="flex-1 overflow-y-auto">
-                {activeView === 'about' && <div className="p-6"><article className="prose prose-invert max-w-none"><h2>Hello! 👋</h2><p>Enthusiastic entry-level penetration tester with certifications in networking, penetration testing, and vulnerability management. Completed Google Cybersecurity course and Penetration Tester certification. Strong communicator with an analytical mindset, eager to contribute to securing IT environments.</p></article></div>}
+                {activeView === 'about' && <AboutView onNavigate={(view) => setActiveView(view as 'about' | 'projects' | 'skills' | 'education' | 'contact')} />}
                 {activeView === 'education' && (
                   <div className="p-6">
                     <section className="space-y-6">
@@ -451,7 +478,7 @@ const Index = () => {
             <div className="p-6">
               <article className="prose prose-invert max-w-none">
                 <h2>Hello! 👋</h2>
-                <p>Enthusiastic entry-level penetration tester with certifications in networking, penetration testing, and vulnerability management. Completed Google Cybersecurity course and Penetration Tester certification. Strong communicator with an analytical mindset, eager to contribute to securing IT environments.</p>
+                <p>I'm Chethas—a cybersecurity professional who believes the best defense is understanding how attacks work. From crafting custom pentesting tools to analyzing real-world vulnerabilities, I thrive on the challenge of outsmarting threats. With certifications in Google Cybersecurity and hands-on experience in network security, I bridge the gap between technical expertise and clear communication. My goal? Help organizations stay one step ahead of cyber threats.</p>
               </article>
             </div>
           </FinderWindow>

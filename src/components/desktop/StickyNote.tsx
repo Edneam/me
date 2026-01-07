@@ -47,22 +47,31 @@ export const StickyNote = () => {
       size={{ width: NOTE_WIDTH, height: NOTE_HEIGHT }}
       bounds="parent"
       enableResizing={false}
-      className="rounded-md shadow-2xl overflow-hidden z-10 cursor-pointer active:cursor-grabbing transition-transform duration-200 ease-in-out hover:scale-105 hover:-rotate-2"
+      className="rounded-xl overflow-hidden z-10 cursor-pointer active:cursor-grabbing transition-transform duration-200 ease-in-out hover:scale-105 border border-white/10 shadow-2xl backdrop-blur-md"
       style={{
         transition: isDragging ? 'none' : 'transform 0.2s ease-in-out, all 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
       }}
     >
-      <div className="h-full bg-[hsl(var(--stickynote))] text-black/80 p-3">
-        <div className="mb-2 font-semibold">To‑Do</div>
-        <ul className="text-sm space-y-1 list-disc list-inside">
-          <li className="line-through">Ship this portfolio</li>
-          <li>Drink Black Coffee</li>
-          <li>Update projects</li>
-          <li>Explore new tools</li>
-          <li className="line-through">My Girlfriend</li>
-          <li className="line-through">69 seconds of thinking</li>
+      <div className="h-full bg-black/40 text-white/90 p-4">
+        <div className="mb-3 font-semibold flex items-center gap-2">
+          <div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
+          To‑Do
+        </div>
+        <ul className="text-sm space-y-2 font-mono">
+          <li className="flex items-center gap-2 opacity-50 line-through">
+            <span>[x]</span> Ship this portfolio
+          </li>
+          <li className="flex items-center gap-2">
+            <span>[ ]</span> Drink Black Coffee
+          </li>
+          <li className="flex items-center gap-2">
+            <span>[ ]</span> Update projects
+          </li>
+          <li className="flex items-center gap-2">
+            <span>[ ]</span> Explore new tools
+          </li>
         </ul>
       </div>
-    </Rnd>
+    </Rnd >
   );
 };
