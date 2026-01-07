@@ -29,7 +29,7 @@ export const StickyNote = () => {
     setIsDragging(true);
   };
 
-  const handleDragStop = (e: any, d: { x: number; y: number }) => {
+  const handleDragStop = (_e: unknown, d: { x: number; y: number }) => {
     setIsDragging(false);
     setPosition(getPinnedPosition());
   };

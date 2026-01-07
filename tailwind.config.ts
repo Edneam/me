@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
 	darkMode: ["class"],
@@ -19,9 +20,9 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-        cursive: ['"Dancing Script"', 'cursive'],
-        serif: ['"Playfair Display"', 'serif'],
-      },
+				cursive: ['"Dancing Script"', 'cursive'],
+				serif: ['"Playfair Display"', 'serif'],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -105,10 +106,10 @@ export default {
 					'0%': { transform: 'translateX(0)' },
 					'100%': { transform: 'translateX(100%)' }
 				},
-        'zoom-in': {
-          '0%': { transform: 'scale(1.2)', opacity: '0' },
-          '100%': { transform: 'scale(1)', opacity: '1' }
-        }
+				'zoom-in': {
+					'0%': { transform: 'scale(1.2)', opacity: '0' },
+					'100%': { transform: 'scale(1)', opacity: '1' }
+				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
@@ -121,9 +122,9 @@ export default {
 				'slide-out-right': 'slide-out-right 0.3s ease-out',
 				enter: 'fade-in 0.3s ease-out, scale-in 0.2s ease-out',
 				exit: 'fade-out 0.3s ease-out, scale-out 0.2s ease-out',
-        'zoom-in': 'zoom-in 0.5s ease-out'
+				'zoom-in': 'zoom-in 0.5s ease-out'
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [tailwindcssAnimate],
 } satisfies Config;

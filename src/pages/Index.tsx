@@ -172,6 +172,7 @@ const Index = () => {
 
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openWindows]);
 
   const onOpen = (id: OpenableId, event?: React.MouseEvent<HTMLButtonElement>) => {
@@ -239,7 +240,7 @@ const Index = () => {
     });
   }, []);
 
-  const sidebarItems: { id: AppId; name: string; icon: any }[] = [
+  const sidebarItems: { id: AppId; name: string; icon: React.ComponentType<{ className?: string }> }[] = [
     { id: 'about', name: 'About Me', icon: User },
     { id: 'projects', name: 'Projects', icon: Folder },
     { id: 'certs', name: 'Certifications', icon: Star },
@@ -251,14 +252,14 @@ const Index = () => {
 
   const spotlightCommands = [
     ...sidebarItems.map(item => ({
-        id: item.id,
-        name: item.name,
-        action: () => onOpen(item.id as AppId),
+      id: item.id,
+      name: item.name,
+      action: () => onOpen(item.id as AppId),
     })),
     {
-        id: 'spotify',
-        name: 'Open Spotify',
-        action: () => onOpen('spotify'),
+      id: 'spotify',
+      name: 'Open Spotify',
+      action: () => onOpen('spotify'),
     }
   ];
 
@@ -292,7 +293,7 @@ const Index = () => {
       }}
       style={{ backgroundImage: "url(/wallpaper.png)" }}
     >
-      <TopBar onOpen={(id) => onOpen(id as any)} />
+      <TopBar onOpen={(id: AppId | WindowId) => onOpen(id)} />
       <h1 className="sr-only">Interactive Mac Desktop Portfolio</h1>
       <ParticleBackground />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 flex flex-col items-center">
@@ -350,17 +351,17 @@ const Index = () => {
                     {!drilledDownProjectId ? (
                       <div className="p-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
                         {projectsData.map(p => (
-                          <button 
-                            key={p.id} 
-                            onClick={() => setDrilledDownProjectId(p.id)} 
+                          <button
+                            key={p.id}
+                            onClick={() => setDrilledDownProjectId(p.id)}
                             className="text-center group space-y-2 flex flex-col items-center"
                             aria-label={`Open project ${p.name}`}
                           >
                             <div className="w-20 h-16 flex items-center justify-center">
-                              <img 
-                                src="/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" 
-                                alt="folder icon" 
-                                className="h-12 w-12 object-contain group-hover:scale-105 transition-transform" 
+                              <img
+                                src="/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png"
+                                alt="folder icon"
+                                className="h-12 w-12 object-contain group-hover:scale-105 transition-transform"
                               />
                             </div>
                             <span className="text-sm text-foreground rounded px-2 py-0.5 bg-transparent group-hover:bg-[hsl(var(--selection))] group-hover:text-[hsl(var(--selection-foreground))] transition-colors">
@@ -415,9 +416,9 @@ const Index = () => {
                       {certificationsData.map((cert, index) => (
                         <div key={index} className="group rounded-lg overflow-hidden border border-white/10 transition-transform duration-300 hover:scale-105 hover:shadow-xl hover:border-white/20">
                           <div className="aspect-video bg-black/10 flex items-center justify-center">
-                            <img 
-                              src={cert.imgSrc} 
-                              alt={`${cert.title} preview`} 
+                            <img
+                              src={cert.imgSrc}
+                              alt={`${cert.title} preview`}
                               className="w-full h-full object-cover"
                             />
                           </div>
@@ -546,7 +547,7 @@ const Index = () => {
           { id: "spotify", label: "Spotify", imgSrc: "/spot.ico", onClick: (id, e) => onOpen(id as WindowId, e) },
           ...randomDockItems,
         ]} />
-        
+
         <div className="absolute bottom-28 left-1/2 -translate-x-1/2 text-xs text-muted-foreground/80 pointer-events-none">
           Press <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
             <span className="text-xs">⌘</span>K
