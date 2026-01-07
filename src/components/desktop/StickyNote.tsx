@@ -62,7 +62,7 @@ export const StickyNote = () => {
             <span>[x]</span> Ship this portfolio
           </li>
           <li className="flex items-center gap-2 opacity-50 line-through">
-            <span>[x]</span> Bag A curly baddie
+            <span>[x]</span> Bag a Brown Curly Baddie
           </li>
           <li className="flex items-center gap-2">
             <span>[ ]</span> Drink Black Coffee
