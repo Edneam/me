@@ -309,7 +309,7 @@ const Index = () => {
           setHasAnimatedIn(true);
         }
       }}
-      style={{ backgroundImage: "url(/wallpaper.png)" }}
+      style={{ backgroundImage: "url(/wallpaper.webp)" }}
     >
       <TopBar onOpen={(id: AppId | WindowId) => onOpen(id)} />
       <h1 className="sr-only">Interactive Mac Desktop Portfolio</h1>
