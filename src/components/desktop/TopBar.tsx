@@ -40,10 +40,10 @@ export const TopBar = ({ onOpen }: TopBarProps) => {
           ))}
         </div>
         <div className="flex items-center gap-4 text-sm text-foreground/90">
-          <img src="/wife.ico" alt="Wifi" className="h-5 w-5" />
-          <img src="/bat.ico" alt="Battery" className="h-5 w-5" />
-          <button aria-label="Control Center">
-            <img src="/control.ico" alt="Control Center" className="h-5 w-5" />
+          <img src="/wifi.ico" alt="WiFi Status" className="h-5 w-5" />
+          <img src="/bat.ico" alt="Battery Status" className="h-5 w-5" />
+          <button aria-label="Control Center" className="hover:opacity-80 transition-opacity">
+            <img src="/control.ico" alt="" className="h-5 w-5" />
           </button>
           <span>{currentDate} {currentTime}</span>
         </div>

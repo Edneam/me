@@ -23,6 +23,13 @@ interface CharacterProps {
   mouseY: MotionValue<number>;
 }
 
+/**
+ * Individual character component with interactive physics-based animations
+ * Characters respond to mouse proximity with weight, lift, and color changes
+ * @param char - Single character to render
+ * @param mouseX - Motion value tracking mouse X position
+ * @param mouseY - Motion value tracking mouse Y position
+ */
 const Character: React.FC<CharacterProps> = ({ char, mouseX, mouseY }) => {
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -76,6 +83,12 @@ const Character: React.FC<CharacterProps> = ({ char, mouseX, mouseY }) => {
   );
 };
 
+/**
+ * Interactive text component with mouse-proximity based character animations
+ * Each character animates independently based on distance from mouse cursor
+ * @param text - String to render with interactive effects
+ * @param className - Optional additional CSS classes
+ */
 export const InteractiveText: React.FC<InteractiveTextProps> = ({ text, className }) => {
   const mouseX = useMotionValue(Infinity);
   const mouseY = useMotionValue(Infinity);

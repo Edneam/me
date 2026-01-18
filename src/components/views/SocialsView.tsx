@@ -39,8 +39,8 @@ const socialLinks: SocialLink[] = [
   {
     id: 'email',
     platform: 'Email',
-    username: 'chethas@edneam.site',
-    url: 'mailto:chethas@edneam.site',
+    username: 'chethasdileepz@gmail.com',
+    url: 'mailto:chethasdileepz@gmail.com',
     description: 'Reach out to me directly via email for any inquiries.',
     icon: Mail,
   },

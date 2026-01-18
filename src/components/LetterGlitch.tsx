@@ -102,8 +102,10 @@ const LetterGlitch = ({
         }
 
         const { columns, rows } = calculateGrid(rect.width, rect.height);
+        // Clear immediately on resize
+        context.current?.clearRect(0, 0, rect.width, rect.height);
+        
         initializeLetters(columns, rows);
-
         drawLetters();
     };
 
@@ -212,7 +214,7 @@ const LetterGlitch = ({
         position: 'relative',
         width: '100%',
         height: '100%',
-        backgroundColor: '#000000',
+        backgroundColor: 'transparent',
         overflow: 'hidden'
     };
 

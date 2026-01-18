@@ -32,10 +32,14 @@ export const FinderWindow = forwardRef<Rnd, FinderWindowProps>(({
     const width = typeof defaultSize.width === 'number' ? defaultSize.width : 700;
     const height = typeof defaultSize.height === 'number' ? defaultSize.height : 460;
 
-    const x = Math.floor(Math.random() * Math.max(0, window.innerWidth - width - 40));
-    const y = Math.floor(Math.random() * Math.max(0, window.innerHeight - height - 120));
+    // Ensure window stays within viewport bounds with padding
+    const maxX = Math.max(40, window.innerWidth - width - 40);
+    const maxY = Math.max(60, window.innerHeight - height - 120);
 
-    return { x: x + 20, y: y + 40 };
+    const x = Math.max(20, Math.min(Math.floor(Math.random() * maxX), maxX));
+    const y = Math.max(40, Math.min(Math.floor(Math.random() * maxY), maxY));
+
+    return { x, y };
   });
 
   return (

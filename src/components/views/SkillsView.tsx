@@ -9,6 +9,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from 'recharts';
+import { skillsData as defaultSkillsData } from '@/config/content';
 
 interface Skill {
   name: string;
@@ -20,7 +21,7 @@ interface SkillsData {
 }
 
 interface SkillsViewProps {
-  skills: SkillsData;
+  skills?: SkillsData;
 }
 
 const categoryIcons: { [key: string]: React.ElementType } = {
@@ -29,7 +30,7 @@ const categoryIcons: { [key: string]: React.ElementType } = {
   "Professional Skills": Briefcase,
 };
 
-export const SkillsView = ({ skills }: SkillsViewProps) => {
+export const SkillsView = ({ skills = defaultSkillsData }: SkillsViewProps) => {
   // Flatten data for the radar chart
   const flatSkills = Object.values(skills).flat().map(skill => ({
     subject: skill.name,

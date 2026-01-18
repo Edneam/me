@@ -23,8 +23,16 @@ export const DesktopIcon = ({ id, label, Icon, imgSrc, defaultPosition = { x: 60
     >
       <div
         onDoubleClick={() => onOpen(id)}
-        className="group relative rounded-md px-2 py-3 desktop-icon"
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onOpen(id);
+          }
+        }}
+        className="group relative rounded-md px-2 py-3 desktop-icon focus:outline-none"
         aria-label={label}
+        tabIndex={0}
+        role="button"
       >
         <div className="relative mx-auto h-14 w-14">
           <div className="pointer-events-none absolute inset-0 rounded-md border border-foreground/20 bg-foreground/10 opacity-0 transition group-hover:opacity-100" />

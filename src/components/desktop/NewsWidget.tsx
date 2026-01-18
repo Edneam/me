@@ -42,6 +42,11 @@ const SECURITY_KEYWORDS = [
     'authentication', 'firewall', 'nsa', 'fbi', 'cve'
 ];
 
+/**
+ * Formats a Unix timestamp into a human-readable time-ago string
+ * @param timestamp - Unix timestamp in seconds
+ * @returns Formatted string like "5m ago", "2h ago", "3d ago"
+ */
 const formatTimeAgo = (timestamp: number): string => {
     const now = Date.now() / 1000;
     const diff = now - timestamp;
@@ -51,6 +56,11 @@ const formatTimeAgo = (timestamp: number): string => {
     return `${Math.floor(diff / 86400)}d ago`;
 };
 
+/**
+ * Checks if a story title contains security-related keywords
+ * @param title - Story title to check
+ * @returns true if title contains security keywords, false otherwise
+ */
 const isSecurityRelated = (title: string): boolean => {
     const lowerTitle = title.toLowerCase();
     return SECURITY_KEYWORDS.some(keyword => lowerTitle.includes(keyword));
@@ -61,22 +71,29 @@ export const NewsWidget = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    const fetchNews = async () => {
+    const fetchNews = async (signal?: AbortSignal) => {
         setLoading(true);
         setError(null);
 
         try {
             // Fetch top stories from Hacker News
-            const topStoriesRes = await fetch('https://hacker-news.firebaseio.com/v0/topstories.json');
+            const topStoriesRes = await fetch('https://hacker-news.firebaseio.com/v0/topstories.json', { signal });
             const topStoryIds: number[] = await topStoriesRes.json();
 
-            // Fetch only top 30 stories for faster performance
-            const storyPromises = topStoryIds.slice(0, 30).map(async (id) => {
-                const res = await fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`);
-                return res.json() as Promise<HNStory>;
-            });
+            // Batch fetch in chunks of 5 to avoid overwhelming the API
+            const BATCH_SIZE = 5;
+            const TOTAL_STORIES = 30;
+            const stories: HNStory[] = [];
 
-            const stories = await Promise.all(storyPromises);
+            for (let i = 0; i < TOTAL_STORIES && i < topStoryIds.length; i += BATCH_SIZE) {
+                const chunk = topStoryIds.slice(i, i + BATCH_SIZE);
+                const storyPromises = chunk.map(async (id) => {
+                    const res = await fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, { signal });
+                    return res.json() as Promise<HNStory>;
+                });
+                const chunkResults = await Promise.all(storyPromises);
+                stories.push(...chunkResults);
+            }
 
             // Filter for security-related stories
             const securityNews = stories
@@ -117,7 +134,6 @@ export const NewsWidget = () => {
             setNews(finalNews);
             setLoading(false);
         } catch (err) {
-            console.error('Failed to fetch news:', err);
             setError('Failed to load news');
             setLoading(false);
 
@@ -129,7 +145,9 @@ export const NewsWidget = () => {
     };
 
     useEffect(() => {
-        fetchNews();
+        const controller = new AbortController();
+        fetchNews(controller.signal);
+        return () => controller.abort();
     }, []);
 
     return (
@@ -153,9 +171,10 @@ export const NewsWidget = () => {
                         <span className="font-semibold text-white/90">Live Tech News</span>
                     </div>
                     <button
-                        onClick={fetchNews}
+                        onClick={() => fetchNews()}
                         className={cn("p-1.5 hover:bg-white/10 rounded-full transition-colors text-white/50 hover:text-white", loading && "animate-spin")}
                         title="Refresh Feed"
+                        aria-label="Refresh news feed"
                     >
                         <RefreshCcw className="h-3.5 w-3.5" />
                     </button>
@@ -189,7 +208,13 @@ export const NewsWidget = () => {
                                     variants={itemVariants}
                                     className="group/item border-b border-white/5 pb-4 last:border-0 last:pb-0"
                                 >
-                                    <a href={item.url} target="_blank" rel="noopener noreferrer" className="block">
+                                    <a 
+                                        href={item.url} 
+                                        target="_blank" 
+                                        rel="noopener noreferrer" 
+                                        className="block"
+                                        aria-label={`Read article: ${item.title}`}
+                                    >
                                         <h4 className="text-white/90 font-medium mb-1.5 text-sm group-hover/item:text-white transition-colors leading-snug">
                                             {item.title}
                                         </h4>

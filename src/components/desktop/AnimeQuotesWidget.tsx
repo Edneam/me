@@ -23,16 +23,12 @@ export const AnimeQuotesWidget = () => {
         try {
             const response = await fetch('https://yurippe.vercel.app/api/quotes?show=one piece,detective conan,black clover,code geass,attack on titan,death note&random=1');
 
-            console.log('API Response status:', response.status, response.statusText);
-
             if (!response.ok) {
                 const errorText = await response.text();
-                console.error('API Error Response:', errorText);
                 throw new Error(`API returned ${response.status}: ${errorText}`);
             }
 
             const data = await response.json();
-            console.log('API Response:', data);
 
             // API returns an array, get the first item
             const quoteData = Array.isArray(data) ? data[0] : data;
@@ -48,7 +44,6 @@ export const AnimeQuotesWidget = () => {
                 setIsRotating(false);
             }, 500);
         } catch (error) {
-            console.error('Failed to fetch anime quote:', error);
             setError('Failed to load quote');
             setIsLoading(false);
             setIsRotating(false);
@@ -83,6 +78,7 @@ export const AnimeQuotesWidget = () => {
                         disabled={isLoading}
                         className={cn("text-white/40 hover:text-white transition-colors p-1 rounded-full hover:bg-white/10 disabled:opacity-50", isRotating && "animate-spin")}
                         title="Next Quote"
+                        aria-label="Get next anime quote"
                     >
                         {isLoading ? <Loader2 className="h-3 w-3" /> : <RefreshCw className="h-3 w-3" />}
                     </button>

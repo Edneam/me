@@ -109,6 +109,10 @@ export default {
 				'zoom-in': {
 					'0%': { transform: 'scale(1.2)', opacity: '0' },
 					'100%': { transform: 'scale(1)', opacity: '1' }
+				},
+				'reverse-spin': {
+					from: { transform: 'rotate(360deg)' },
+					to: { transform: 'rotate(0deg)' }
 				}
 			},
 			animation: {
@@ -122,7 +126,11 @@ export default {
 				'slide-out-right': 'slide-out-right 0.3s ease-out',
 				enter: 'fade-in 0.3s ease-out, scale-in 0.2s ease-out',
 				exit: 'fade-out 0.3s ease-out, scale-out 0.2s ease-out',
-				'zoom-in': 'zoom-in 0.5s ease-out'
+				'zoom-in': 'zoom-in 0.5s ease-out',
+				'spin-slow': 'spin 3s linear infinite',
+				'reverse-spin': 'reverse-spin 3s linear infinite',
+				'ping-slow': 'ping 3s cubic-bezier(0, 0, 0.2, 1) infinite',
+				'scan': 'scan 2s linear infinite'
 			}
 		}
 	},

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, forwardRef, MouseEvent } from "react";
+import { useMemo, useRef, useState, forwardRef, MouseEvent, useCallback } from "react";
 import { LucideIcon } from "lucide-react";
 
 interface DockItem {
@@ -18,18 +18,24 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(({ items, withDefaults
   const dockRef = useRef<HTMLDivElement | null>(null);
   const iconRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [mouseX, setMouseX] = useState<number | null>(null);
+  const lastUpdateTime = useRef<number>(0);
 
   const allItems = useMemo(() => {
-    const defaultItems: DockItem[] = withDefaults ? [{ id: "_trash", label: "Trash", imgSrc: "/trash.png", onClick: (id) => console.log(`${id} clicked`) }] : [];
+    const defaultItems: DockItem[] = withDefaults ? [{ id: "_trash", label: "Trash", imgSrc: "/trash.png", onClick: () => {} }] : [];
     return [...items, ...defaultItems];
   }, [items, withDefaults]);
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+  // Throttled mouse move handler (~60fps)
+  const handleMouseMove = useCallback((e: MouseEvent<HTMLDivElement>) => {
+    const now = performance.now();
+    if (now - lastUpdateTime.current < 16) return; // ~60fps throttle
+    lastUpdateTime.current = now;
+
     if (dockRef.current) {
       const rect = dockRef.current.getBoundingClientRect();
       setMouseX(e.clientX - rect.left);
     }
-  };
+  }, []);
 
   const handleMouseLeave = () => {
     setMouseX(null);
@@ -73,8 +79,15 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(({ items, withDefaults
               key={id}
               ref={(el) => (iconRefs.current[i] = el)}
               onClick={(e) => onClick(id, e)}
-              className="group relative flex flex-col items-center gap-1 outline-none"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onClick(id);
+                }
+              }}
+              className="group relative flex flex-col items-center gap-1 outline-none focus:outline-none"
               aria-label={label}
+              tabIndex={0}
               style={{
                 transform: `translateY(${-lift}px)`,
                 transition: "transform 150ms ease-out",

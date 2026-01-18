@@ -1,166 +1,123 @@
 import { motion, useInView, useMotionValue, useSpring, animate } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { TypingAnimation } from '@/components/ui/typing-animation';
+import { Shield, Zap, MapPin, Terminal, Activity, Mail } from 'lucide-react';
 
 interface AboutViewProps {
     onNavigate?: (view: string) => void;
 }
 
-// Animated counter hook
-function useAnimatedCounter(target: number, duration: number = 2) {
-    const ref = useRef<HTMLSpanElement>(null);
-    const motionValue = useMotionValue(0);
-    const springValue = useSpring(motionValue, { duration: duration * 1000 });
-    const isInView = useInView(ref, { once: true });
-
-    useEffect(() => {
-        if (isInView) {
-            animate(motionValue, target, { duration });
-        }
-    }, [isInView, motionValue, target, duration]);
-
-    useEffect(() => {
-        springValue.on('change', (latest) => {
-            if (ref.current) {
-                ref.current.textContent = Math.round(latest).toString();
-            }
-        });
-    }, [springValue]);
-
-    return ref;
-}
-
 export const AboutView = ({ onNavigate }: AboutViewProps) => {
-    const projectsRef = useAnimatedCounter(5);
-    const toolsRef = useAnimatedCounter(3);
-    const certsRef = useAnimatedCounter(2);
-
     return (
-        <div className="p-6 h-full overflow-y-auto">
-            {/* Bento Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+        <div className="p-6 h-full overflow-y-auto no-scrollbar relative font-sans">
+            {/* Anime/Cyberpunk Grid Background */}
+            <div className="absolute inset-0 z-0 opacity-10 pointer-events-none" 
+                 style={{ 
+                   backgroundImage: 'linear-gradient(rgba(59,130,246,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.1) 1px, transparent 1px)', 
+                   backgroundSize: '40px 40px' 
+                 }} 
+            />
+            
+            <div className="flex flex-col items-center relative z-10 max-w-lg mx-auto">
+                
+                {/* Character Header */}
+                <div className="flex flex-col items-center mt-6 mb-8 relative">
+                    {/* Holographic Ring */}
+                    <div className="w-40 h-40 rounded-full border border-blue-500/30 flex items-center justify-center relative">
+                        <div className="absolute inset-0 rounded-full border-t border-l border-blue-400/50 animate-spin-slow" />
+                        <div className="absolute -inset-2 rounded-full border border-dashed border-white/10 animate-reverse-spin" />
+                        
+                        <div className="w-32 h-32 rounded-full overflow-hidden border-2 border-blue-500/50 relative z-10 bg-black">
+                           <img src="/img1.jpg" alt="Profile" className="w-full h-full object-cover" />
+                        </div>
+                        
+                        {/* Anime Status Tag */}
+                        <div className="absolute -bottom-3 bg-black border border-blue-500/50 px-3 py-1 rounded-sm flex items-center gap-2 shadow-[0_0_10px_rgba(59,130,246,0.4)]">
+                            <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
+                            <span className="text-[10px] font-mono text-blue-300 tracking-widest uppercase">Online</span>
+                        </div>
+                    </div>
+                    
+                    <div className="mt-6 text-center">
+                        <h2 className="text-3xl font-bold text-white mb-1 tracking-tight flex flex-col">
+                            <span className="text-sm font-mono text-blue-500/60 tracking-[0.2em] mb-1">PROFILE_ID: 〇六九</span>
+                            Chethas Dileep
+                        </h2>
+                        <p className="text-white/40 text-xs tracking-widest uppercase font-medium mt-1">
+                            セキュリティ専門家 // Cybersecurity
+                        </p>
+                    </div>
+                </div>
 
-                {/* Card 1: Large Intro - Spans 2 columns */}
-                <motion.div
+                {/* Stats Grid (RPG Style) */}
+                <div className="grid grid-cols-3 gap-3 mb-8 w-full">
+                    {[
+                        { label: "ROLE", val: "Red Team", icon: Shield },
+                        { label: "LOC", val: "India", icon: MapPin },
+                        { label: "EXP", val: "Lvl. 99", icon: Zap },
+                    ].map((stat, i) => (
+                        <div key={i} className="bg-[#1c1c1e] border border-white/10 rounded-xl p-3 flex flex-col items-center justify-center text-center group hover:border-blue-500/30 transition-colors">
+                            <stat.icon className="w-4 h-4 text-blue-500 mb-1 opacity-70 group-hover:opacity-100" />
+                            <span className="text-[9px] text-white/30 font-mono mb-0.5">{stat.label}</span>
+                            <span className="text-xs font-bold text-white">{stat.val}</span>
+                        </div>
+                    ))}
+                </div>
+
+                {/* Terminal Bio */}
+                <motion.div 
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="md:col-span-2 bg-black/20 backdrop-blur-2xl border border-white/10 rounded-xl p-8 hover:border-white/20 transition-colors relative overflow-hidden"
+                    transition={{ delay: 0.2 }}
+                    className="w-full flex-1"
                 >
-                    {/* Glass reflection */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
-
-                    <div className="relative z-10">
-                        <h2 className="text-3xl font-bold mb-6 text-white/90">About Me</h2>
-                        <div className="text-white/80 leading-relaxed text-lg">
-                            <TypingAnimation
-                                text="I'm Chethas—a cybersecurity professional who believes the best defense is understanding how attacks work. From crafting custom pentesting tools to analyzing real-world vulnerabilities, I thrive on the challenge of outsmarting threats. With certifications in Google Cybersecurity and hands-on experience in network security, I bridge the gap between technical expertise and clear communication. My goal? Help organizations stay one step ahead of cyber threats."
-                                speed={20}
-                                startDelay={300}
-                            />
+                    <div className="bg-black/40 backdrop-blur-md rounded-xl border border-white/10 overflow-hidden relative shadow-2xl">
+                        {/* Terminal Header */}
+                        <div className="h-8 bg-white/5 border-b border-white/5 flex items-center px-3 justify-between">
+                            <div className="flex gap-1.5">
+                                <div className="w-2.5 h-2.5 rounded-full bg-red-500/20" />
+                                <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/20" />
+                                <div className="w-2.5 h-2.5 rounded-full bg-green-500/20" />
+                            </div>
+                            <span className="text-[10px] font-mono text-white/30">bio.exe</span>
                         </div>
-                    </div>
-                </motion.div>
 
-                {/* Card 2: Stats */}
-                <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-xl p-8 hover:border-white/20 transition-all relative overflow-hidden group flex flex-col justify-center"
-                >
-                    <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
-
-                    <div className="relative z-10">
-                        <h3 className="text-xl font-semibold mb-6 text-white/90">By The Numbers</h3>
-                        <div className="space-y-6">
-                            <div>
-                                <div className="flex items-baseline gap-2">
-                                    <span ref={projectsRef} className="text-5xl font-bold text-white">0</span>
-                                    <span className="text-white/60 text-2xl">+</span>
-                                </div>
-                                <p className="text-base text-white/50 mt-1">Projects Built</p>
-                            </div>
-
-                            <div>
-                                <div className="flex items-baseline gap-2">
-                                    <span ref={toolsRef} className="text-5xl font-bold text-white">0</span>
-                                </div>
-                                <p className="text-base text-white/50 mt-1">Security Tools</p>
-                            </div>
-
-                            <div>
-                                <div className="flex items-baseline gap-2">
-                                    <span ref={certsRef} className="text-5xl font-bold text-white">0</span>
-                                </div>
-                                <p className="text-base text-white/50 mt-1">Certifications</p>
+                        <div className="p-6 font-mono text-sm leading-6 text-gray-300 relative">
+                            <div className="absolute top-0 left-0 w-[1px] h-full bg-gradient-to-b from-blue-500/0 via-blue-500/20 to-blue-500/0" />
+                            
+                            <p className="mb-4">
+                                <span className="text-blue-400">{">"}</span> System initialization...<br/>
+                                <span className="text-blue-400">{">"}</span> Loading objective: <span className="text-white">Defense through Offense.</span>
+                            </p>
+                            <p className="mb-4 text-white/80">
+                                I craft custom pentesting tools and dissect zero-day vulnerabilities. My mission is to outsmart threats before they manifest.
+                            </p>
+                            <div className="flex items-center gap-2 text-xs text-blue-400/60 mt-4 pt-4 border-t border-white/5">
+                                <Activity className="w-3 h-3" />
+                                <span>Scanning for vulnerabilities...</span>
                             </div>
                         </div>
                     </div>
                 </motion.div>
 
-                {/* Card 3: Top Skills */}
-                <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    className="bg-black/20 backdrop-blur-2xl border border-white/10 rounded-xl p-8 hover:border-white/20 transition-all relative overflow-hidden flex flex-col justify-center"
-                >
-                    <div className="absolute inset-0 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
-
-                    <div className="relative z-10 w-full">
-                        <h3 className="text-xl font-semibold mb-6 text-white/90">Core Skills</h3>
-                        <div className="space-y-6">
-                            {[
-                                { name: 'Penetration Testing', level: 85 },
-                                { name: 'Network Security', level: 80 },
-                                { name: 'Vulnerability Analysis', level: 90 }
-                            ].map((skill, idx) => (
-                                <div key={skill.name}>
-                                    <div className="flex justify-between mb-2">
-                                        <span className="text-base text-white/80">{skill.name}</span>
-                                        <span className="text-sm text-white/50">{skill.level}%</span>
-                                    </div>
-                                    <div className="h-2 bg-white/10 rounded-full overflow-hidden backdrop-blur-sm">
-                                        <motion.div
-                                            initial={{ width: 0 }}
-                                            animate={{ width: `${skill.level}%` }}
-                                            transition={{ duration: 1, delay: 0.5 + idx * 0.2, ease: "easeOut" }}
-                                            className="h-full bg-gradient-to-r from-purple-500 to-blue-500 rounded-full"
-                                        />
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </motion.div>
-
-
-
-                {/* Card 4: CTA Button - Spans 2 columns */}
-                <motion.div
+                {/* CTA */}
+                <motion.div 
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.4 }}
-                    className="md:col-span-2 bg-black/20 backdrop-blur-2xl border border-white/10 rounded-xl p-8 hover:border-white/20 transition-all relative overflow-hidden flex flex-col items-center justify-center min-h-[180px] group gap-4"
+                    transition={{ delay: 0.3 }}
+                    className="w-full mt-6"
                 >
-                    {/* Glass reflection */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent pointer-events-none" />
-
-                    <div className="relative z-10 text-center">
-                        <h3 className="text-xl text-white/90 font-light mb-1">Ready to explore?</h3>
-                        <p className="text-sm text-white/50">Dive into my projects and case studies</p>
-                    </div>
-
-                    <motion.button
-                        onClick={() => onNavigate?.('projects')}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="relative z-10 px-8 py-3 bg-white/10 hover:bg-white/20 backdrop-blur-xl rounded-xl border border-white/20 text-white font-medium transition-all shadow-lg text-base flex items-center gap-2 group-hover:gap-3"
+                    <a 
+                        href="mailto:chethasdileepz@gmail.com" 
+                        className="group relative w-full bg-white text-black p-4 rounded-xl font-bold flex items-center justify-center gap-3 overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] transition-shadow"
                     >
-                        View Projects <span className="transition-all">→</span>
-                    </motion.button>
+                        <div className="absolute inset-0 bg-blue-500 mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity" />
+                        <Mail className="w-4 h-4" />
+                        <span>INITIALIZE_CONTACT</span>
+                        <div className="w-1 h-4 bg-black animate-pulse" />
+                    </a>
                 </motion.div>
+
             </div>
         </div>
     );
