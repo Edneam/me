@@ -178,7 +178,7 @@ export const DesktopLayout = () => {
       { id: "certs" as AppId, label: "Certifications", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
       { id: "skills" as AppId, label: "Skills", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
       { id: "education" as AppId, label: "Education", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
-      { id: "resume" as AppId, label: "Chethas-CV.pdf", imgSrc: "/pdf.ico" },
+      { id: "resume" as AppId, label: "Chethas-dileep.pdf", imgSrc: "/pdf.ico" },
       { id: "socials" as AppId, label: "Socials", imgSrc: "/lovable-uploads/9859c055-06d2-4bb2-941b-8394087f1d3b.png" },
     ];
 
@@ -309,7 +309,7 @@ export const DesktopLayout = () => {
                     </section>
                   </div>
                 )}
-                {activeView === 'resume' && <div className="h-full w-full p-1"><iframe title="Resume" src="/Chethas-CV.pdf" className="w-full h-full rounded-md" /></div>}
+                {activeView === 'resume' && <div className="h-full w-full p-1"><iframe title="Resume" src="/Chethas-dileep.pdf" className="w-full h-full rounded-md" /></div>}
                 {activeView === 'projects' && (
                   <section className="h-full overflow-y-auto">
                     {!drilledDownProjectId ? (

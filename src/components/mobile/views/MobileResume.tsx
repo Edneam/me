@@ -1,7 +1,7 @@
 import { FileText, Download, ExternalLink } from "lucide-react";
 
 export const MobileResume = () => {
-  const resumeUrl = "/Chethas-CV.pdf";
+  const resumeUrl = "/Chethas-dileep.pdf";
   // Using Google Docs Viewer for better mobile rendering
   const viewerUrl = `https://docs.google.com/gview?url=${window.location.origin}${resumeUrl}&embedded=true`;
 
