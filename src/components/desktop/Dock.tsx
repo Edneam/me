@@ -45,6 +45,7 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(({ items, withDefaults
     <div ref={ref} className="pointer-events-auto fixed left-1/2 -translate-x-1/2 bottom-4 z-[60]">
       <div
         ref={dockRef}
+        data-tour="dock"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         className="glass-panel rounded-[28px] px-3 py-2 shadow-2xl flex items-end gap-2"

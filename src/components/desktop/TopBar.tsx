@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { TourBadge } from '@/components/desktop/TourBadge';
 
 interface TopBarProps {
   onOpen: (id: string) => void;
@@ -40,6 +41,7 @@ export const TopBar = ({ onOpen }: TopBarProps) => {
           ))}
         </div>
         <div className="flex items-center gap-4 text-sm text-foreground/90">
+          <TourBadge />
           <img src="/wifi.ico" alt="WiFi Status" className="h-5 w-5" />
           <img src="/bat.ico" alt="Battery Status" className="h-5 w-5" />
           <button aria-label="Control Center" className="hover:opacity-80 transition-opacity">

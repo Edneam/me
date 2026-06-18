@@ -16,6 +16,8 @@ import { AboutView } from "@/components/views/AboutView";
 import { Spotlight } from "@/components/desktop/Spotlight";
 import { NewsWidget } from "@/components/desktop/NewsWidget";
 import { AnimeQuotesWidget } from "@/components/desktop/AnimeQuotesWidget";
+import { Tour } from "@/components/desktop/Tour";
+import { startTour, resetTour } from "@/hooks/useTour";
 import { projectsData, certificationsData, skillsData } from "@/config/content";
 import { EDUCATION, PROFILE } from "@/config/profile";
 
@@ -251,6 +253,16 @@ export const DesktopLayout = () => {
       name: 'Download Resume',
       action: () => window.open(PROFILE.resumePath, '_blank', 'noreferrer'),
     },
+    {
+      id: 'show-tour',
+      name: 'Show tour',
+      action: () => startTour(),
+    },
+    {
+      id: 'reset-tour',
+      name: 'Reset tour state',
+      action: () => resetTour(),
+    },
   ];
 
   const randomDockItems: { id: string; label: string; imgSrc: string; onClick: () => void }[] = [];
@@ -283,7 +295,7 @@ export const DesktopLayout = () => {
         <InteractiveText text="portfolio." className="text-9xl font-serif italic text-foreground select-none" />
       </div>
       <div className="relative h-screen w-full">
-        {desktopIcons.map((it) => <DesktopIcon key={it.id} id={it.id} label={it.label} imgSrc={it.imgSrc} defaultPosition={it.pos} onOpen={() => onOpen(it.id === 'about' ? 'about-splash' : it.id)} />)}
+        {desktopIcons.map((it) => <DesktopIcon key={it.id} id={it.id} label={it.label} imgSrc={it.imgSrc} defaultPosition={it.pos} dataTour={it.id === 'about' ? 'about-icon' : undefined} onOpen={() => onOpen(it.id === 'about' ? 'about-splash' : it.id)} />)}
         <StickyNote />
         <NewsWidget />
         <AnimeQuotesWidget />
@@ -529,7 +541,7 @@ export const DesktopLayout = () => {
           ...randomDockItems,
         ]} />
 
-        <div className="absolute bottom-28 left-1/2 -translate-x-1/2 text-xs text-muted-foreground/80 pointer-events-none">
+        <div data-tour="spotlight-hint" className="absolute bottom-28 left-1/2 -translate-x-1/2 text-xs text-muted-foreground/80 pointer-events-none">
           Press <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
             <span className="text-xs">⌘</span>K
           </kbd> to search
@@ -537,6 +549,7 @@ export const DesktopLayout = () => {
       </div>
 
       <Spotlight open={spotlightOpen} onOpenChange={setSpotlightOpen} commands={spotlightCommands} />
+      <Tour />
     </div>
   );
 };

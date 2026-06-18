@@ -52,7 +52,7 @@ export const StickyNote = () => {
         transition: isDragging ? 'none' : 'transform 0.2s ease-in-out, all 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
       }}
     >
-      <div className="h-full bg-black/40 text-white/90 p-4">
+      <div data-tour="stickynote" className="h-full bg-black/40 text-white/90 p-4">
         <div className="mb-3 font-semibold flex items-center gap-2">
           <div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
           To‑Do

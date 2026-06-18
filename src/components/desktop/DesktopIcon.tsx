@@ -9,9 +9,11 @@ interface DesktopIconProps {
   defaultPosition?: { x: number; y: number };
   onOpen: (id: string) => void;
   onDragStop?: (id: string, x: number, y: number) => void;
+  /** Optional marker so the onboarding tour can find this icon. */
+  dataTour?: string;
 }
 
-export const DesktopIcon = ({ id, label, Icon, imgSrc, defaultPosition = { x: 60, y: 80 }, onOpen, onDragStop }: DesktopIconProps) => {
+export const DesktopIcon = ({ id, label, Icon, imgSrc, defaultPosition = { x: 60, y: 80 }, onOpen, onDragStop, dataTour }: DesktopIconProps) => {
   return (
     <Rnd
       // EDIT: Starting position/size of each desktop icon (drag to move at runtime)
@@ -22,6 +24,7 @@ export const DesktopIcon = ({ id, label, Icon, imgSrc, defaultPosition = { x: 60
       className="cursor-pointer active:cursor-grabbing select-none text-center"
     >
       <div
+        data-tour={dataTour}
         onDoubleClick={() => onOpen(id)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
