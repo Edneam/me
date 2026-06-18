@@ -33,7 +33,7 @@ export const LoginPage = ({ onLogin }: LoginPageProps) => {
       <div className="absolute inset-0 bg-black/20 backdrop-blur-2xl" />
       <div className="relative z-10 flex flex-col items-center text-center text-white animate-enter">
         <img
-          src="/img3.jpg"
+          src="/img3.webp"
           alt={PROFILE.name}
           loading="eager"
           decoding="async"

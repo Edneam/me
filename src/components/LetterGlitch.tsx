@@ -29,8 +29,9 @@ const LetterGlitch = ({
     const lettersAndSymbols = Array.from(characters);
 
     const fontSize = 16;
-    const charWidth = 10;
-    const charHeight = 20;
+    // Larger cell grid -> ~50% fewer cells across the canvas (cheaper updates + fillText calls).
+    const charWidth = 14;
+    const charHeight = 22;
 
     const getRandomChar = () => {
         return lettersAndSymbols[Math.floor(Math.random() * lettersAndSymbols.length)];
@@ -128,7 +129,8 @@ const LetterGlitch = ({
     const updateLetters = () => {
         if (!letters.current || letters.current.length === 0) return;
 
-        const updateCount = Math.max(1, Math.floor(letters.current.length * 0.05));
+        // 2.5% per tick (was 5%) — same vibe, half the work.
+        const updateCount = Math.max(1, Math.floor(letters.current.length * 0.025));
 
         for (let i = 0; i < updateCount; i++) {
             const index = Math.floor(Math.random() * letters.current.length);
@@ -186,12 +188,37 @@ const LetterGlitch = ({
         const canvas = canvasRef.current;
         if (!canvas) return;
 
+        // Respect reduced-motion: render a single static frame, no animation loop.
+        const reduceMotion =
+            typeof window !== 'undefined' &&
+            window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
         context.current = canvas.getContext('2d');
         resizeCanvas();
+
+        if (reduceMotion) {
+            drawLetters();
+            return () => {
+                /* nothing to tear down */
+            };
+        }
+
         animate();
 
-        let resizeTimeout: NodeJS.Timeout;
+        // Pause animation while the tab is hidden — saves CPU/battery noticeably.
+        const handleVisibility = () => {
+            if (document.hidden) {
+                if (animationRef.current) {
+                    cancelAnimationFrame(animationRef.current);
+                    animationRef.current = null;
+                }
+            } else if (animationRef.current === null) {
+                animate();
+            }
+        };
+        document.addEventListener('visibilitychange', handleVisibility);
 
+        let resizeTimeout: NodeJS.Timeout;
         const handleResize = () => {
             clearTimeout(resizeTimeout);
             resizeTimeout = setTimeout(() => {
@@ -200,12 +227,12 @@ const LetterGlitch = ({
                 animate();
             }, 100);
         };
-
         window.addEventListener('resize', handleResize);
 
         return () => {
             if (animationRef.current) cancelAnimationFrame(animationRef.current);
             window.removeEventListener('resize', handleResize);
+            document.removeEventListener('visibilitychange', handleVisibility);
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [glitchSpeed, smooth]);

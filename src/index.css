@@ -203,3 +203,15 @@ All colors MUST be HSL.
   80% { clip: rect(15px, 9999px, 65px, 0); }
   100% { clip: rect(50px, 9999px, 20px, 0); }
 }
+
+/* Calm everything down for users who asked for it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

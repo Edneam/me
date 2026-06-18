@@ -17,7 +17,7 @@ import { Spotlight } from "@/components/desktop/Spotlight";
 import { NewsWidget } from "@/components/desktop/NewsWidget";
 import { AnimeQuotesWidget } from "@/components/desktop/AnimeQuotesWidget";
 import { projectsData, certificationsData, skillsData } from "@/config/content";
-import { EDUCATION } from "@/config/profile";
+import { EDUCATION, PROFILE } from "@/config/profile";
 
 const STICKY_NOTE_RECT = { x: 40, y: 50, width: 320, height: 240 };
 const ICON_SIZE = { width: 100, height: 110 };
@@ -220,7 +220,37 @@ export const DesktopLayout = () => {
       id: 'spotify',
       name: 'Open Spotify',
       action: () => onOpen('spotify'),
-    }
+    },
+    ...projectsData.map(p => ({
+      id: `proj-${p.id}`,
+      name: `Open ${p.name} on GitHub`,
+      action: () => {
+        const site = p.files.find(f => f.type === 'site');
+        if (site) window.open(site.name, '_blank', 'noreferrer');
+      },
+    })),
+    {
+      id: 'copy-email',
+      name: 'Copy email address',
+      action: () => {
+        navigator.clipboard?.writeText(PROFILE.email);
+      },
+    },
+    {
+      id: 'open-github',
+      name: 'Open GitHub profile',
+      action: () => window.open(PROFILE.github.url, '_blank', 'noreferrer'),
+    },
+    {
+      id: 'open-linkedin',
+      name: 'Open LinkedIn',
+      action: () => window.open(PROFILE.linkedin.url, '_blank', 'noreferrer'),
+    },
+    {
+      id: 'download-resume',
+      name: 'Download Resume',
+      action: () => window.open(PROFILE.resumePath, '_blank', 'noreferrer'),
+    },
   ];
 
   const randomDockItems: { id: string; label: string; imgSrc: string; onClick: () => void }[] = [];
@@ -419,7 +449,7 @@ export const DesktopLayout = () => {
             defaultPosition={{ x: (window.innerWidth / 2) + 60, y: (window.innerHeight / 2) - 200 }}
             contentClassName="p-0"
           >
-            <img src="/img1.jpg" alt="Image 1" className="w-full h-full object-cover" />
+            <img src="/img1.webp" alt="Image 1" className="w-full h-full object-cover" />
           </FinderWindow>
         )}
 
@@ -434,7 +464,7 @@ export const DesktopLayout = () => {
             defaultPosition={{ x: (window.innerWidth / 2) + 120, y: (window.innerHeight / 2) + 20 }}
             contentClassName="p-0"
           >
-            <img src="/img2.jpg" alt="Image 2" className="w-full h-full object-cover" />
+            <img src="/img2.webp" alt="Image 2" className="w-full h-full object-cover" />
           </FinderWindow>
         )}
 

@@ -1,15 +1,12 @@
-import { ShieldCheck, CodeXml, Briefcase } from 'lucide-react';
+import { lazy, Suspense } from 'react';
+import { ShieldCheck, CodeXml, Briefcase, Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import {
-  Radar,
-  RadarChart,
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
-  ResponsiveContainer,
-  Tooltip,
-} from 'recharts';
 import { skillsData as defaultSkillsData } from '@/config/content';
+
+// Lazy-load the radar chart (recharts is ~80KB gzipped). Renders only when Skills tab opens.
+const SkillsRadar = lazy(() =>
+  import('./SkillsRadar').then(m => ({ default: m.SkillsRadar }))
+);
 
 interface Skill {
   name: string;
@@ -31,25 +28,11 @@ const categoryIcons: { [key: string]: React.ElementType } = {
 };
 
 export const SkillsView = ({ skills = defaultSkillsData }: SkillsViewProps) => {
-  // Flatten data for the radar chart
   const flatSkills = Object.values(skills).flat().map(skill => ({
     subject: skill.name,
     A: skill.level,
     fullMark: 100
   }));
-
-  // Custom tooltip for the chart
-  const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: { value: number }[]; label?: string }) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-popover border border-border p-2 rounded shadow-md text-sm text-popover-foreground">
-          <p className="font-semibold">{label}</p>
-          <p>Proficiency: {payload[0].value}%</p>
-        </div>
-      );
-    }
-    return null;
-  };
 
   return (
     <div className="h-full w-full overflow-y-auto p-6 md:p-8">
@@ -59,24 +42,15 @@ export const SkillsView = ({ skills = defaultSkillsData }: SkillsViewProps) => {
       </div>
 
       <div className="w-full h-[300px] mb-8 bg-black/20 rounded-lg border border-white/5 mx-auto">
-        <ResponsiveContainer width="100%" height="100%">
-          <RadarChart cx="50%" cy="50%" outerRadius="70%" data={flatSkills}>
-            <PolarGrid stroke="rgba(255,255,255,0.1)" />
-            <PolarAngleAxis
-              dataKey="subject"
-              tick={{ fill: 'rgba(255,255,255,0.7)', fontSize: 10 }}
-            />
-            <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-            <Radar
-              name="Skill Level"
-              dataKey="A"
-              stroke="hsl(var(--primary))"
-              fill="hsl(var(--primary))"
-              fillOpacity={0.3}
-            />
-            <Tooltip content={<CustomTooltip />} />
-          </RadarChart>
-        </ResponsiveContainer>
+        <Suspense
+          fallback={
+            <div className="h-full w-full flex items-center justify-center text-white/30">
+              <Loader2 className="h-5 w-5 animate-spin" />
+            </div>
+          }
+        >
+          <SkillsRadar data={flatSkills} />
+        </Suspense>
       </div>
 
       <div className="space-y-8">

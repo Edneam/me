@@ -26,7 +26,7 @@ export const MobileAbout = () => {
               <div className="absolute -inset-2 rounded-full border border-dashed border-white/10 animate-reverse-spin" />
               
               <div className="w-32 h-32 rounded-full overflow-hidden border-2 border-blue-500/50 relative z-10 bg-black">
-                 <img src="/img1.jpg" alt="Profile" className="w-full h-full object-cover" />
+                 <img src="/img1.webp" alt="Profile" className="w-full h-full object-cover" />
               </div>
               
               {/* Anime Status Tag */}
