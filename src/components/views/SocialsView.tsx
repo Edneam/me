@@ -1,6 +1,7 @@
 import { Github, Linkedin, Globe, ArrowUpRight, Mail } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { PROFILE } from '@/config/profile';
 
 interface SocialLink {
   id: string;
@@ -15,16 +16,16 @@ const socialLinks: SocialLink[] = [
   {
     id: 'linkedin',
     platform: 'LinkedIn',
-    username: 'chethas-dileep',
-    url: 'https://www.linkedin.com/in/chethas-dileep-530722211/',
+    username: PROFILE.linkedin.user,
+    url: PROFILE.linkedin.url,
     description: 'Connect with me for professional networking and opportunities.',
     icon: Linkedin,
   },
   {
     id: 'github',
     platform: 'GitHub',
-    username: 'Dawn-Fighter',
-    url: 'https://github.com/Dawn-Fighter',
+    username: PROFILE.github.user,
+    url: PROFILE.github.url,
     description: 'Explore my projects, code, and contributions on GitHub.',
     icon: Github,
   },
@@ -39,8 +40,8 @@ const socialLinks: SocialLink[] = [
   {
     id: 'email',
     platform: 'Email',
-    username: 'chethasdileepz@gmail.com',
-    url: 'mailto:chethasdileepz@gmail.com',
+    username: PROFILE.email,
+    url: `mailto:${PROFILE.email}`,
     description: 'Reach out to me directly via email for any inquiries.',
     icon: Mail,
   },

@@ -1,7 +1,8 @@
 import { motion, useInView, useMotionValue, useSpring, animate } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { TypingAnimation } from '@/components/ui/typing-animation';
-import { Shield, Zap, MapPin, Terminal, Activity, Mail } from 'lucide-react';
+import { Shield, Zap, MapPin, Terminal, Activity, Mail, Award, Folder } from 'lucide-react';
+import { PROFILE, STATS } from '@/config/profile';
 
 interface AboutViewProps {
     onNavigate?: (view: string) => void;
@@ -40,21 +41,21 @@ export const AboutView = ({ onNavigate }: AboutViewProps) => {
                     
                     <div className="mt-6 text-center">
                         <h2 className="text-3xl font-bold text-white mb-1 tracking-tight flex flex-col">
-                            <span className="text-sm font-mono text-blue-500/60 tracking-[0.2em] mb-1">PROFILE_ID: 〇六九</span>
-                            Chethas Dileep
+                            <span className="text-sm font-mono text-blue-500/60 tracking-[0.2em] mb-1">@{PROFILE.github.user.toLowerCase()}</span>
+                            {PROFILE.name}
                         </h2>
                         <p className="text-white/40 text-xs tracking-widest uppercase font-medium mt-1">
-                            セキュリティ専門家 // Cybersecurity
+                            {PROFILE.role}
                         </p>
                     </div>
                 </div>
 
-                {/* Stats Grid (RPG Style) */}
+                {/* Stats Grid (truthful) */}
                 <div className="grid grid-cols-3 gap-3 mb-8 w-full">
                     {[
-                        { label: "ROLE", val: "Red Team", icon: Shield },
-                        { label: "LOC", val: "India", icon: MapPin },
-                        { label: "EXP", val: "Lvl. 99", icon: Zap },
+                        { label: "ROLE", val: STATS.role, icon: Shield },
+                        { label: "LOC", val: STATS.location, icon: MapPin },
+                        { label: "SHIPPED", val: `${STATS.buildsShipped} repos`, icon: Folder },
                     ].map((stat, i) => (
                         <div key={i} className="bg-[#1c1c1e] border border-white/10 rounded-xl p-3 flex flex-col items-center justify-center text-center group hover:border-blue-500/30 transition-colors">
                             <stat.icon className="w-4 h-4 text-blue-500 mb-1 opacity-70 group-hover:opacity-100" />
@@ -90,7 +91,7 @@ export const AboutView = ({ onNavigate }: AboutViewProps) => {
                                 <span className="text-blue-400">{">"}</span> Loading objective: <span className="text-white">Defense through Offense.</span>
                             </p>
                             <p className="mb-4 text-white/80">
-                                I craft custom pentesting tools and dissect zero-day vulnerabilities. My mission is to outsmart threats before they manifest.
+                                {PROFILE.bio}
                             </p>
                             <div className="flex items-center gap-2 text-xs text-blue-400/60 mt-4 pt-4 border-t border-white/5">
                                 <Activity className="w-3 h-3" />
@@ -108,7 +109,7 @@ export const AboutView = ({ onNavigate }: AboutViewProps) => {
                     className="w-full mt-6"
                 >
                     <a 
-                        href="mailto:chethasdileepz@gmail.com" 
+                        href={`mailto:${PROFILE.email}`}
                         className="group relative w-full bg-white text-black p-4 rounded-xl font-bold flex items-center justify-center gap-3 overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] transition-shadow"
                     >
                         <div className="absolute inset-0 bg-blue-500 mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity" />

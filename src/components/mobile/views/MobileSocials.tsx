@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, Globe, ArrowUpRight, Copy, Check } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { PROFILE } from "@/config/profile";
 
 export const MobileSocials = () => {
   const [copied, setCopied] = useState(false);
@@ -15,42 +16,42 @@ export const MobileSocials = () => {
   };
 
   const socials = [
-    { 
+    {
       id: "github",
-      name: "GitHub", 
-      icon: Github, 
-      user: "@chethas", 
-      url: "https://github.com/Dawn-Fighter",
+      name: "GitHub",
+      icon: Github,
+      user: `@${PROFILE.github.user}`,
+      url: PROFILE.github.url,
       color: "bg-white",
       text: "text-white",
       border: "group-hover:border-white/50"
     },
-    { 
+    {
       id: "linkedin",
-      name: "LinkedIn", 
-      icon: Linkedin, 
-      user: "Chethas Dileep", 
-      url: "https://www.linkedin.com/in/chethas-dileep-530722211/",
+      name: "LinkedIn",
+      icon: Linkedin,
+      user: PROFILE.name,
+      url: PROFILE.linkedin.url,
       color: "bg-[#0077b5]",
       text: "text-[#0077b5]",
       border: "group-hover:border-[#0077b5]/50"
     },
-    { 
+    {
       id: "email",
-      name: "Email", 
-      icon: Mail, 
-      user: "chethasdileepz@gmail.com", 
-      url: "mailto:chethasdileepz@gmail.com",
+      name: "Email",
+      icon: Mail,
+      user: PROFILE.email,
+      url: `mailto:${PROFILE.email}`,
       color: "bg-[#ea4335]",
       text: "text-[#ea4335]",
       border: "group-hover:border-[#ea4335]/50"
     },
-    { 
+    {
       id: "web",
-      name: "Website", 
-      icon: Globe, 
-      user: "edneam.site", 
-      url: "https://edneam.site",
+      name: "Website",
+      icon: Globe,
+      user: "edneam.site",
+      url: PROFILE.site,
       color: "bg-[#10b981]",
       text: "text-[#10b981]",
       border: "group-hover:border-[#10b981]/50"

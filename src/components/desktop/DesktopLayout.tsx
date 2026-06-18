@@ -17,6 +17,7 @@ import { Spotlight } from "@/components/desktop/Spotlight";
 import { NewsWidget } from "@/components/desktop/NewsWidget";
 import { AnimeQuotesWidget } from "@/components/desktop/AnimeQuotesWidget";
 import { projectsData, certificationsData, skillsData } from "@/config/content";
+import { EDUCATION } from "@/config/profile";
 
 const STICKY_NOTE_RECT = { x: 40, y: 50, width: 320, height: 240 };
 const ICON_SIZE = { width: 100, height: 110 };
@@ -296,16 +297,13 @@ export const DesktopLayout = () => {
                 {activeView === 'education' && (
                   <div className="p-6">
                     <section className="space-y-6">
-                      <div className="relative pl-6">
-                        <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" />
-                        <h3>Bachelor in Computer Application</h3>
-                        <p className="text-sm text-muted-foreground">Yenepoya University, Bengaluru • Sep 2023 – Sep 2026</p>
-                      </div>
-                      <div className="relative pl-6">
-                        <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" />
-                        <h3>Higher Secondary Education (91% in Computer Science)</h3>
-                        <p className="text-sm text-muted-foreground">Palora Higher Secondary School, Kerala • Jun 2021 – Apr 2023</p>
-                      </div>
+                      {EDUCATION.map((edu) => (
+                        <div key={edu.degree} className="relative pl-6">
+                          <span className="absolute left-0 top-1.5 h-3 w-3 rounded-full bg-[hsl(var(--accent))]" />
+                          <h3>{edu.degree}{'grade' in edu && edu.grade ? ` (${edu.grade.replace('SCORE: ', '')} in Computer Science)` : ''}</h3>
+                          <p className="text-sm text-muted-foreground">{edu.school}, {edu.location} • {edu.date} · {edu.status === 'COMPLETED' ? 'Completed' : 'In progress'}</p>
+                        </div>
+                      ))}
                     </section>
                   </div>
                 )}
