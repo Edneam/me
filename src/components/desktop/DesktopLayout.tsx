@@ -223,18 +223,7 @@ export const DesktopLayout = () => {
     }
   ];
 
-  const randomDockItems = useMemo(() => {
-    const allRandomImages = [
-      { id: 'rand1', label: 'App 1', imgSrc: '/random/YtLyrfz2kFN2QhkzBWG6TrATw.png' }, { id: 'rand2', label: 'App 2', imgSrc: '/random/VeljykK560qBRDkQkYyhx8ChI.png' },
-      { id: 'rand3', label: 'App 3', imgSrc: '/random/1pORyCnfgAxpXWyCa1l7s8IJeK0.png' }, { id: 'rand4', label: 'App 4', imgSrc: '/random/pjjxP6KY1Ttnqhuqt9oF3QBfmE.png' },
-      { id: 'rand5', label: 'App 5', imgSrc: '/random/CwKoPLck9kD8CifRkrpug3socM.png' }, { id: 'rand6', label: 'App 6', imgSrc: '/random/mjYHu1WKSujuvzAuskfVJSx2w.png' },
-      { id: 'rand7', label: 'App 7', imgSrc: '/random/gi6dMq8dbjba0LyjZSuySu4X6zg.png' }, { id: 'rand8', label: 'App 8', imgSrc: '/random/ogWIDEJmWxA8SVRZpEe7gk35FcM.png' },
-      { id: 'rand9', label: 'App 9', imgSrc: '/random/qQISGOSSnz748TdrZn91l44R5u0.png' }, { id: 'rand10', label: 'App 10', imgSrc: '/random/y6Unx5f6vZ4SwFJ4bnDpnejmKM.png' },
-      { id: 'rand11', label: 'App 11', imgSrc: '/random/xxKf6tPzYecSWOavDJjUB0MtXw.png' }
-    ];
-    const shuffled = allRandomImages.sort(() => 0.5 - Math.random());
-    return shuffled.slice(0, 4).map(item => ({ ...item, onClick: () => {} }));
-  }, []);
+  const randomDockItems: { id: string; label: string; imgSrc: string; onClick: () => void }[] = [];
 
   return (
     <div

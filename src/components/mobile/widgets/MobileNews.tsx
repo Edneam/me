@@ -11,6 +11,13 @@ interface NewsItem {
     url: string;
 }
 
+interface AlgoliaHit {
+    objectID: string;
+    title: string;
+    url: string;
+    created_at_i: number;
+}
+
 const SECURITY_KEYWORDS = [
     'security', 'vulnerability', 'breach', 'hack', 'exploit',
     'malware', 'ransomware', 'encryption', 'privacy', 'cyber',
@@ -46,8 +53,8 @@ export const MobileNews = () => {
             const data = await response.json();
 
             const formattedNews = data.hits
-                .filter((item: any) => item.title && item.url) // Filter empty ones
-                .map((item: any) => ({
+                .filter((item: AlgoliaHit) => item.title && item.url)
+                .map((item: AlgoliaHit) => ({
                     id: item.objectID,
                     title: item.title,
                     source: "HACKER_NEWS",
